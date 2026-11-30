@@ -1,8 +1,10 @@
 # Building the two manuscripts
 
-The checked-in PDFs contain the unchanged r22 main paper (hexagon:2611.01515)
-and the r23 technical-companion update prepared for the next version of
-hexagon:2611.01504. The update adds the reciprocal archive citation. No TeX installation is needed to read them.
+The checked-in PDFs contain the r24 main paper (hexagon:2611.01515),
+clarifying the accelerated candidate-testing implementation, and the
+unchanged r23 technical-companion update prepared for the next version
+of hexagon:2611.01504. The companion adds the reciprocal archive citation.
+No TeX installation is needed to read them.
 The mathematical checks under `code/` do not require TeX either.
 
 ## Requirements

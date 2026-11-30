@@ -107,8 +107,10 @@ The composition and this accounting are proved here; we do not attribute
 the combined graph theorem to a publication that does not state it.
 It also uses its own listing order.
 
-Second, DPT's own candidate scan can be accelerated using Kociumaka's
-substring index. On a polynomially bounded integer alphabet, that index
+Second, an accelerated implementation of DPT's candidate scan uses
+Kociumaka's substring index. This changes how candidates are represented
+and tested; it is not merely a tighter analysis of DPT's original
+candidate-testing procedure. On a polynomially bounded integer alphabet, that index
 has deterministic linear preprocessing and linear word space. A word
 specified as the concatenation of $h$ substrings can be compared in
 $O(h)$ time, and its minimum rotation can be found in $O(h^2)$ time
@@ -127,14 +129,14 @@ the shared $O(n)$ preparation. Materialize only the accepted result.
 Periodicity is handled by comparing with a returned minimum rotation,
 not by requiring its starting position to be unique.
 
-This gives a precise answer to Q1: $O(n)$ full delay and $O(n)$ working
-words can be derived while retaining DPT's original child order.
-Parent and sibling queries, the disconnected component product, and
-the final unsuccessful search are included in the derivation. Neither
-DPT nor Kociumaka is claimed to state this combined theorem. Its short
-dependence on established string machinery also means that the broad
-linear-word bound should not carry the principal novelty claim of this
-response.
+Thus the accelerated implementation has $O(n)$ full delay and $O(n)$
+working words while retaining DPT's original child order. The
+graph-specific reduction to fragment queries and the full cost accounting
+are supplied here: they cover parent and sibling queries, the disconnected
+component product, and the final unsuccessful search. Neither DPT nor
+Kociumaka is claimed to state this combined theorem. Because the
+acceleration uses established string machinery, the broad linear-word
+bound is not the principal novelty claim of this response.
 
 The linear-\emph{bit} result has a different obligation. Succinct
 representations of functions and functional-graph labels are older

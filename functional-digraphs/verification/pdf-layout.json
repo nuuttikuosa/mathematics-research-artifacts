@@ -1,13 +1,16 @@
 {
   "status": "PASS",
-  "revision": "r23",
+  "revision": "r24",
   "documents": {
     "main": {
       "pages": 33,
-      "pdf_sha256": "23414b59b8135155efd215936a9b3a845ea3305e1ca5e240d81a052652cabc05",
+      "pdf_sha256": "e9f28493ae6d7ecf94bee835043a565e09df49825406eecca74ada2d52e638e5",
       "visually_inspected_pages": [
-        2,
-        3,
+        4,
+        6,
+        7,
+        8,
+        29,
         30
       ],
       "contact_sheet_pages": [
@@ -45,7 +48,7 @@
         32,
         33
       ],
-      "renderer": "Poppler, 110 dpi"
+      "renderer": "Poppler, 72 dpi contact sheets and 110 dpi detail pages"
     },
     "technical": {
       "pages": 211,
@@ -275,5 +278,5 @@
     }
   },
   "compilation_layout_warnings": [],
-  "scope": "Updated technical companion: clean compilation, complete contact-sheet review and detailed review of changed citation pages. Main PDF retained byte-identical to checked r22. Not a new proof audit."
+  "scope": "Main-paper implementation clarification: clean compilation, complete contact-sheet review and detailed review of affected pages. Technical PDF retained byte-identical to checked r23. Not a new proof audit."
 }

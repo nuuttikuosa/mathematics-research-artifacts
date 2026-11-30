@@ -1,7 +1,7 @@
 {
   "package": "Generation and indexing near functional digraphs",
-  "version": "r23",
-  "prepared_date": "2026-11-30",
+  "version": "r24",
+  "prepared_date": "2026-12-01",
   "author": "Nuutti Kuosa",
   "license": "CC0-1.0",
   "publication_status": "Main paper submitted as hexagon:2611.01515. Technical companion published as hexagon:2611.01504; reciprocal-citation update prepared for its next version.",
@@ -18,6 +18,7 @@
       "status": "submitted"
     }
   },
+  "revision_scope": "Main-paper clarification of the accelerated implementation and its attribution; mathematical statements and proofs unchanged.",
   "files": {
     ".gitattributes": {
       "bytes": 92,
@@ -236,8 +237,8 @@
       "sha256": "ce2388b1f4459c819b494e865bfa61596fb119116ef21ab686a056a0357775c8"
     },
     "docs/BUILD.md": {
-      "bytes": 3112,
-      "sha256": "a62a54ce838c45ca337b82af1994485a474d6f7aa9e1605827589e5028499c2b"
+      "bytes": 3177,
+      "sha256": "073b240ebce68d5db1fc1b63f5f1dd783c12930bd701e9ceeec4026effa991f6"
     },
     "docs/READING_GUIDE.md": {
       "bytes": 5191,
@@ -433,7 +434,7 @@
     },
     "manuscript/assembled_main/main_closing.tex": {
       "bytes": 8301,
-      "sha256": "0d95ceb5415a0f030ef1731cd9d8eed3513602b35094e9b88aeff37173cc1ae9"
+      "sha256": "eecec879a29e2ad92b3cad5f6b76fd21674ad5d1c395d0bd47d79fe16403ab1a"
     },
     "manuscript/assembled_main/main_e4.tex": {
       "bytes": 27570,
@@ -448,12 +449,12 @@
       "sha256": "d31ace4717c24b0feb7858c5a3091d028fba91dc218b18d50a5906f914e4e3b3"
     },
     "manuscript/assembled_main/main_intro.tex": {
-      "bytes": 10420,
-      "sha256": "20b54063f18cb76043b6458602b7f62770cc3a2e44a73ba4f32e17f6ffa93fe1"
+      "bytes": 10453,
+      "sha256": "38d16cc8c3262e595d3bbb188a368faaa82b625d983c2bbc50cd6d4f403ad66a"
     },
     "manuscript/assembled_main/main_literature.tex": {
-      "bytes": 33939,
-      "sha256": "e88f81ea8b0e647e01757b34d29964e2d16e88594b876b0521501deb46d9aaf7"
+      "bytes": 34137,
+      "sha256": "373faf4566c578ac5c27e7dfdd7a2d0bc8e578bb9e064af62c199cbba21ee9bf"
     },
     "manuscript/assembled_main/references.tex": {
       "bytes": 21987,
@@ -665,7 +666,7 @@
     },
     "manuscript/main_closing.tex": {
       "bytes": 8148,
-      "sha256": "11cdf678751f39ecbefd726fe7e612a9fa678d20d6dede6c163f3938a119e09e"
+      "sha256": "9ec8f391243d9a3d8a06f11c77b853e49b1a092930edbd664a489831c37c0653"
     },
     "manuscript/main_e4.tex": {
       "bytes": 27006,
@@ -680,12 +681,12 @@
       "sha256": "eeb06e905006809ebdfb06d81c9274f64975574c48916a07813639ec3c965f76"
     },
     "manuscript/main_intro.tex": {
-      "bytes": 10219,
-      "sha256": "28815aaa52343e2356156211b2d0b9c62173d52c480bd5bcde2aa0effd05d0eb"
+      "bytes": 10252,
+      "sha256": "90dc99f0f69b8fd3a4ed908f86f0f357fc96267ee50654e7e735af7fb6b90588"
     },
     "manuscript/main_literature.tex": {
-      "bytes": 33361,
-      "sha256": "ba050bd03c43097ab0f73670102c944209d5ff7f447619a044ba2480e227bcaf"
+      "bytes": 33557,
+      "sha256": "03992f705542752eb34fc1468c4748c688fa15a1b8a12740f441d7d28e73ee47"
     },
     "manuscript/preamble.tex": {
       "bytes": 2175,
@@ -708,16 +709,16 @@
       "sha256": "3ceda5ee6569857476483ea06ac3552de82ec7b79d27954680790daf89032e97"
     },
     "pdf/main.pdf": {
-      "bytes": 241779,
-      "sha256": "23414b59b8135155efd215936a9b3a845ea3305e1ca5e240d81a052652cabc05"
+      "bytes": 242019,
+      "sha256": "e9f28493ae6d7ecf94bee835043a565e09df49825406eecca74ada2d52e638e5"
     },
     "pdf/technical-appendices.pdf": {
       "bytes": 1163626,
       "sha256": "4878eb32b2383880be1fa4f65573f9c4c30f2221746f0066a7a2b6b75ceca547"
     },
     "README.md": {
-      "bytes": 4493,
-      "sha256": "580522e0c41513702197a228a74fe56b0d3ced0847344bfebf03a7b92fa16aff"
+      "bytes": 4656,
+      "sha256": "a38902e004ee5e2f6d9604113769b769b15d3133df8c64b44e129f1a98fcd478"
     },
     "tools/build_papers.py": {
       "bytes": 5493,
@@ -732,8 +733,8 @@
       "sha256": "b9b7a4a689eb3a44f3029d4e4de9ed79ba1fe0dcc30a84b9ba44332f7da913b4"
     },
     "verification/manuscript-build-check.json": {
-      "bytes": 1075,
-      "sha256": "e75f4071baee36020e630c8b899794e8511b37c2ecc128e71e11072eab937843"
+      "bytes": 1084,
+      "sha256": "db156cc4ac80db56f65c4dcae7e019c3adf101a6fdbf16c175df9df41bf57bd7"
     },
     "verification/numerical-results/archived/portable_test_checks.json": {
       "bytes": 11651,
@@ -836,16 +837,16 @@
       "sha256": "60cafd2814bcfb5e83a6bba4b9b63bb034a9143a9ff744662f5aea1f901af257"
     },
     "verification/pdf-layout.json": {
-      "bytes": 3982,
-      "sha256": "02bdfd07d446cf0a53823783167c805c7f54f3d4ff2fcd99faf78d6319a3e6e3"
+      "bytes": 4064,
+      "sha256": "b818cd93cafd8c1562276b3c88439b0bdaccc2f54b966f56096bd6871eac5bd4"
     },
     "verification/README.md": {
       "bytes": 722,
       "sha256": "cf03cfde116afa93a8345d8f445d018e9e1c3da7c19357521cdc8de83076cf9a"
     },
     "verification/source-consistency.json": {
-      "bytes": 229,
-      "sha256": "66cd7ad3792db8b8e3883d044a5ade947292620dc8fd42e97a6344980f4a7923"
+      "bytes": 235,
+      "sha256": "e256798f5806838d1d29471690cacc9e698869dc2ae9912095e3bdbcb3fc3f29"
     },
     "verification/tex-build.json": {
       "bytes": 397,

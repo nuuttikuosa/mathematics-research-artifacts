@@ -3,7 +3,7 @@
   "documents": {
     "hexagon_main": {
       "pages": 33,
-      "sha256": "23414b59b8135155efd215936a9b3a845ea3305e1ca5e240d81a052652cabc05",
+      "sha256": "e9f28493ae6d7ecf94bee835043a565e09df49825406eecca74ada2d52e638e5",
       "cited_references": 64
     },
     "technical_appendices": {
@@ -14,8 +14,8 @@
   },
   "source_archives": {
     "main": {
-      "file": "functional_digraphs_hexagon_main_sources_20261130_r22.zip",
-      "sha256": "8e6b1b8aa96ed597c07315310177f3eeba543364e9383cfc6880f575f629ca39",
+      "file": "functional_digraphs_hexagon_main_sources_20261201_r24.zip",
+      "sha256": "068b6412e08c01203e5a3d7636460067c59c45c3b0009078f2a9bef07b21170c",
       "files": 9,
       "independent_build_pixel_identical_at_72dpi": true
     },
@@ -26,5 +26,5 @@
       "independent_build_pixel_identical_at_72dpi": true
     }
   },
-  "scope": "Updated technical companion compiled and independently rebuilt. Main PDF and its nine-file source snapshot retain the checked r22 bytes."
+  "scope": "Main-paper explanation clarified and independently rebuilt. The technical companion and its 48-file source snapshot retain the checked r23 bytes."
 }
