@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "revision": "r18",
+  "pages": [
+    33,
+    211
+  ],
+  "rendered_text_unchanged_from_previous_revision": true,
+  "all_244_pages_pixel_identical_at_100dpi_to_previous_revision": true,
+  "scope": "Layout and rendered-text equivalence; mathematical statements unchanged."
+}

@@ -1,0 +1,457 @@
+\paragraph{Scope and antecedents.}
+This appendix separates the finite-slot argument from its graph application,
+strengthens the block-first index order of Appendix~\ref{sec:forward-core-indexing},
+and makes the oracle and bit costs explicit. Finite-group homomorphism/split
+methods, orbit representatives, increasing-letter fibres, and
+completion-count indexing are established techniques. In particular,
+Gr\"uner--Laue--Meringer's \emph{Algorithms for Group Actions Applied to
+Graph Generation}, Section~2, is a close methodological antecedent.
+The claim to check here is the stated implicit-alphabet interface and
+its complete bounds, rather than a new principle of orbit reduction.
+No historical priority is asserted.
+Gr\"uner's 1999 MATCH treatment, Satz~4.0.1 and Section~4.1,
+pp.~65--67, also gives a transporter in the homomorphism method:
+canonicalizing an input orbit, by itself, is not a new ingredient
+of the present rank algorithm. The weighted numerical fibre and
+its threshold counts are the part made explicit here.
+
+\subsection{Model: fixed slots, changing implicit letters}
+
+In the graph application, a slot records one place at which a kernel
+receives a decoration, such as an attached rooted tree or a subdivided
+edge. A slot type says
+which alphabet may supply that decoration. The abstract construction
+below first works with numerical letter positions; the actual decorated
+graphs are decoded only after those positions have been selected.
+
+There are $q$ slots with a type map $t:[q]\to[c]$, where unused types
+are removed and $c\le q$. A permutation group $\Gamma\le S_q$
+preserves every type. Its action is
+\[
+ (\gamma x)_i=x_{\gamma^{-1}(i)}.
+\]
+For each type $t$, the alphabet is a disjoint graded union
+\[
+ \mathcal A_t=\bigsqcup_{w\ge0}\mathcal A_{t,w},\qquad
+ a_{t,w}=|\mathcal A_{t,w}|<\infty.
+\]
+The target total weight is $N\ge0$. We truncate each alphabet to
+$0\le w\le N$; nonnegative weights justify this truncation. The weight
+zero class may have more than one letter. The number of slots is fixed,
+so zero weights cause neither infinite objects nor infinite recursion.
+
+Every grade has a prescribed bijection with
+$[0,a_{t,w})\cap\mathbb Z$. The alphabet order is \emph{size first}:
+$(w,\rank_{t,w}(a))$. Write
+\[
+ Q_t=\sum_{w=0}^N a_{t,w},\qquad
+ J=1+L+\lceil\log_2(N+1)\rceil+\lceil\log_2(q+1)\rceil,
+\]
+where $L\ge1$ bounds the bit length of every $a_{t,w}$.
+A letter can therefore be represented numerically by a type and an
+ordinal in $[0,Q_t)$. Grade boundaries convert ordinals to
+$(w,\rank_{t,w})$ without constructing a letter.
+
+The base oracles count a grade, recover a letter's weight and grade
+rank, and unrank a grade rank. Let $C_{\rm c},C_{\rm r},C_{\rm u}$ be
+uniform upper bounds on their respective bit times for weights at
+most $N$. Let $S_A$ bound their workspace and $E$ bound the bit length
+of an actual letter encoding. These are charged parameters, not
+unit-cost operations. If the oracles require reusable preprocessing,
+its time and space are added once. All numerical search candidates
+remain ordinal tokens: unranking actual letters at every trial is
+neither required nor charged as free.
+
+On a tuple of slots use ordinary lexicographic order in the fixed slot
+order $1,\ldots,q$. At a first differing slot both letters have the
+same type, so this comparison is unambiguous. Each orbit has one
+lexicographically least tuple. We seek its count, rank and unrank at
+total weight $N$, in this \emph{global slot-lex order}, not in an order
+that first lists equality types or vectors of weight budgets.
+
+\paragraph{Permitted restrictions.}
+The base class may retain an explicitly decidable set of joint weak
+order types. For each retained canonical type, it may additionally
+specify one ordinal interval for every ordered equality block.
+The intervals may depend on $N$ and the grade-count tables, provided
+their calculation is charged. The restrictions are interpreted on the
+unique canonical type and its increasing block values, hence define
+whole orbits. Let $D$ bound the bit cost of producing this information
+for one type. This does \emph{not} permit an arbitrary polynomial-time
+predicate on actual letters; Section~\ref{sec:limits} explains why.
+Let $S_D$ bound the workspace of this restriction procedure.
+The unrestricted problem sets every block interval to $[0,Q_t)$.
+
+\subsection{Symmetry becomes a finite disjoint partition}
+
+A tuple induces, separately for each type, an ordered partition of its
+slots into equality blocks, with blocks ordered by their letter values.
+The collection of these partitions is its joint weak order type $\tau$.
+Encode the blocks of each type by consecutive integers $1,2,\ldots,p_t$.
+The resulting typed packed word still has $q$ positions.
+
+\begin{lemma}[Canonical types and their fibres]
+\label{lem:types}
+There are at most $P=q^q$ joint weak order types when $q\ge1$.
+For every tuple $x$, comparison of $x$ and $\gamma x$ has the same sign
+as comparison of their packed words, for every $\gamma\in\Gamma$.
+Consequently the canonical tuples form a disjoint union over the
+canonical joint types. The fibre of a type consists of strictly
+increasing distinct letters assigned to the ordered blocks of each
+type. Its stabilizer produces no additional quotient of this fibre.
+\end{lemma}
+\begin{proof}
+If type $t$ occurs in $q_t$ slots, its packed words are a subset of
+$[q_t]^{q_t}$. Thus their total number is at most
+$\prod_tq_t^{q_t}\le q^q$. A type-preserving permutation sends an entry
+only to a slot of the same type. At the first unequal slot, comparing
+the original letters is exactly comparing their ordered block numbers.
+This proves the sign assertion, including ties.
+
+For a fixed canonical packed word, choose increasing actual letters
+for its ordered blocks. Replacing block numbers by these letters is
+injective and preserves all comparisons with group images. Hence
+every such choice gives one canonical tuple. Conversely, a canonical
+tuple uniquely determines both its packed word and its block values.
+A group element fixing the packed word only permutes occurrences of
+equal values; it fixes the actual tuple. We therefore divide by no
+stabilizer size, and in particular not by $|\Gamma|$.
+\end{proof}
+
+It is essential to minimize the \emph{joint} packed word under one group
+element. Sorting the types separately can introduce independent
+permutations that do not belong to $\Gamma$.
+
+\subsection{A prefix-counting lemma with interval constraints}
+
+Fix one type and let its ordered blocks have positive multiplicities
+$m_1,\ldots,m_p$. For each block $i$, require its letter to lie in a
+half-open ordinal interval $I_i=[\ell_i,u_i)$. Empty intervals reject
+the type. Singletons express a fixed letter, and an upper interval
+expresses a strict lexicographic threshold.
+
+Split every weight grade at all endpoints of the intervals $I_i$.
+After removing empty pieces, obtain consecutive segments
+$B_1,\ldots,B_s$, with cardinalities $b_j$ and weights $w_j$.
+There are at most
+\[
+                       s\le N+1+2p
+\]
+segments: each endpoint introduces at most one extra cut. For every
+block and every segment, either the whole segment belongs to its
+interval or the intersection is empty. This constancy is the reason
+for cutting at endpoints.
+
+\begin{lemma}[Increasing-block interval DP]
+\label{lem:interval-dp}
+The number of choices $x_1<\cdots<x_p$, with $x_i\in I_i$ and
+$\sum_i m_i\wt(x_i)=R$, for all $0\le R\le N$, is computable without
+listing alphabet letters. It uses
+$O(p^2(N+p+1)(N+1))$ arithmetic operations and
+$O(p(N+p+1)(N+1))$ integer cells.
+\end{lemma}
+\begin{proof}
+Let $F(j,i,R)$ count assignments to blocks $i,\ldots,p$ using segments
+$j,\ldots,s$. Its boundary is $F(s+1,p+1,0)=1$, with other impossible
+states equal to zero. Choosing $a$ letters from segment $B_j$ must fill
+the next $a$ consecutive blocks. If all these blocks allow that
+segment, there are exactly $\binom{b_j}{a}$ increasing choices.
+Therefore
+\begin{equation}
+ F(j,i,R)=\sum_{\substack{0\le a\le p-i+1\\
+              B_j\subseteq I_i\cap\cdots\cap I_{i+a-1}}}
+ \binom{b_j}{a}
+ F\left(j+1,i+a,R-w_j\sum_{h=i}^{i+a-1}m_h\right).
+ \label{eq:interval-dp}
+\end{equation}
+For $a=0$ the inclusion condition is vacuous and the sum of
+multiplicities is zero. Prefix sums of the $m_h$ give constant-time
+weight-cost queries. A scan of the allowed-block flags at each segment
+gives all admissible consecutive-block lengths, or they can be checked
+within the stated conservative bound.
+
+Every assignment has exactly one first-segment choice and one residual
+assignment, so the recurrence is a disjoint decomposition. Even when
+$w_j=0$, the segment index strictly increases. The stated state and
+transition bounds follow from $s=O(N+p+1)$.
+\end{proof}
+
+Run this DP for each type to obtain count arrays $C_t[R]$. Their
+sequential truncated convolution gives the total-weight counts of the
+joint fibre. This costs $O(c(N+1)^2)$ arithmetic operations. In
+particular, no vector of $c$ individual weight budgets is enumerated.
+The same conclusion holds if $c$ grows with $q$.
+
+\begin{lemma}[Canonical tuple prefix oracle]
+\label{lem:prefix}
+For prescribed slot intervals $J_1,\ldots,J_q$, the number of canonical
+admissible tuples of total weight $N$ satisfying $x_i\in J_i$ is
+computable by the preceding finite-type procedure.
+\end{lemma}
+\begin{proof}
+Enumerate canonical joint types. Intersect the base interval of each
+ordered block with all the intervals of the slots belonging to it.
+These intersections are again intervals. For a fixed type, apply
+Lemma~\ref{lem:interval-dp} and convolve the typed arrays. Sum the
+result over the disjoint canonical fibres of Lemma~\ref{lem:types}.
+The slot constraints need not be invariant under $\Gamma$: they are
+queries on the canonical representatives after the quotient has
+already been resolved. This avoids the invalid application of
+Burnside's lemma to a noninvariant lexicographic prefix set.
+\end{proof}
+
+\subsection{Global lexicographic ranking and an explicit bit bound}
+
+Let $g=|\Gamma|$ and suppose the group is specified by $r$ generators.
+A simple exhaustive closure stores its $g$ elements. Comparing a new
+element against the stored list gives the safe elementary bound
+\[
+                  T_G=O((r+1)g^2q\log(q+1)).
+\]
+This is deliberately not an optimal permutation-group algorithm.
+Since $g\le q!$, it has the desired parameter dependence. If the group
+is supplied explicitly, the closure cost can be omitted after its
+representation contract is established.
+
+Set
+\[
+ B=4+qJ,\qquad
+ A_0=c(N+1)C_{\rm c}+T_G.
+\]
+All relevant counts have $O(B)$ bits: the total number of labelled
+slot tuples is at most $\prod_iQ_{t(i)}\le((N+1)2^L)^q$.
+Partial DP counts and individual nonnegative summands obey the same
+bound. Binomial coefficients have lower argument at most $q$;
+successive multiplication and exact division computes them in
+polynomial bit time, even for exponentially large $b_j$.
+Using schoolbook arithmetic, one complete canonical prefix query has
+the conservative upper bound
+\begin{equation}
+ H=O\!\left(P\left[D+gqJ+
+             q^2(N+q+1)(N+1)B^2\right]\right),\qquad P=q^q.
+ \label{eq:H}
+\end{equation}
+The term $gqJ$ pays for canonicality comparisons and their ordinal
+bookkeeping; using packed words can only improve it.
+
+\begin{theorem}[Finite-slot implicit-alphabet indexing]
+\label{thm:slot-index}
+Under the stated assumptions, canonical orbits of total weight $N$
+admit exact counting and global slot-lex ranking and unranking.
+One may use the following bit-time bounds:
+\begin{align*}
+ T_{\rm count}&=O(A_0+H),\\
+ T_{\rm rank}&=O(A_0+qC_{\rm r}+gqJ+qH),\\
+ T_{\rm unrank}&=O(A_0+q(J+1)H+qC_{\rm u}).
+\end{align*}
+Their workspace, in bits including a decoded output but excluding
+read-only input, is bounded by
+\[
+ O\!\left(gq\log(q+1)+q(N+q+1)(N+1)B+qE+S_A+S_D\right),
+\]
+plus separately charged oracle preprocessing space. In particular, if
+$L,E,D$ and the base-oracle costs have uniform polynomial bounds in
+$N+1$ and the ordinary input length, with exponents independent of $q$,
+then the algorithms have
+$2^{O(q\log(q+1))}\poly(N+1)$ bit complexity, with the additional
+explicit dependence on the input and oracle costs displayed above.
+No polynomial dependence on the \emph{cardinality} $Q_t$ is present.
+\end{theorem}
+\begin{proof}
+Counting is Lemma~\ref{lem:prefix} with unconstrained slots.
+For ranking, encode the actual input letters by numerical tokens,
+minimize the tuple over $\Gamma$, and verify the class restrictions.
+For each position $i$, count canonical tuples agreeing with the target
+at positions $1,\ldots,i-1$ and having a smaller letter at position $i$.
+These first-difference classes are disjoint and exhaust the smaller
+tuples. Their counts are supplied by singleton prefix intervals and
+one strict upper interval in Lemma~\ref{lem:prefix}. There are $q$
+queries.
+
+For unranking, maintain a valid residual rank among canonical tuples
+extending the prefix already chosen. For the next slot let $G(a)$ be
+the number of extensions whose next ordinal is less than $a$, where
+$0\le a\le Q_t$. Then $G(0)=0$, $G(Q_t)$ is the number of extensions,
+and $G$ is nondecreasing. Choose the smallest ordinal $a$ for which
+$G(a+1)$ exceeds the residual rank, and subtract $G(a)$. This leaves
+exactly a valid rank in the block with next letter $a$. Binary search
+requires $O(J+1)$ prefix queries. After all $q$ slots have been selected,
+the residual block is a singleton. Decode precisely these $q$ letters.
+No trial ordinal invokes the base unrank algorithm.
+
+For each query, enumerate packed words and group comparisons rather
+than storing all canonical types. The group list, one joint type,
+one collection of DP tables, and numerical grade boundaries suffice.
+Summing the typed table sizes gives the asserted space bound, because
+$\sum_tp_t\le q$ and $\sum_tp_t^2\le q^2$. Sequential convolutions use
+less additional space. The bit and time estimates follow from
+\eqref{eq:H}. The case $q=0$ is handled separately: there is one empty
+tuple if $N=0$ and the restrictions accept it, and none otherwise.
+\end{proof}
+
+\paragraph{The difference between the two indexing orders.}
+The preliminary index in Appendix~\ref{sec:forward-core-indexing} orders kernels,
+joint types, weight allocations and decorations.
+The new prefix oracle removes the need for the joint-type-first and
+weight-budget-first order within a fixed kernel. It still uses those
+types internally to count, but the returned index is in ordinary
+lexicographic order of the entire canonical decoration vector. This
+does not assert adjacency-table lexicographic order for the expanded
+graph, nor the historical DPT generation order.
+
+\subsection{Graph specialization and one additional restriction}
+
+The decomposition in Appendix~\ref{sec:forward-core-indexing} provides, for positive branching excess
+$k$, an intrinsic forward multikernel with at most $3k$ vertex slots
+and $4k$ arc slots. Its group includes both vertex automorphisms and
+permutations of individual parallel arc slots. Vertex letters are
+rooted trees; arc letters are sequences of rooted trees. Their counts
+and numerical indices have polynomial-bit oracles as proved in Appendices~\ref{sec:weighted-cycle-oracle}--\ref{sec:restricted-indexing}.
+
+Treat the whole partial-functional background as \emph{one additional
+slot}, fixed by the group. Its alphabet includes the empty graph as a
+weight-zero letter. This gives $q\le7k+1$. It avoids making background
+weight a preliminary index key. For a parallel arc bundle, simplicity
+forbids assigning the unique empty sequence to two arcs in that bundle.
+For a fixed canonical weak type, if its first arc block contains such
+a pair, restrict that block to the ordinal interval excluding the
+empty letter. Positive equal sequences remain allowed. For loopless
+graphs, the same interval exclusion is imposed if the first block
+contains a kernel loop; the background alphabet excludes cycles of
+length one.
+
+The degree-capped alphabets in Appendix~\ref{sec:forward-core-refinements} have different vertex types indexed
+by core indegree. The group preserves them. The number of such types
+may grow with $k$, but the sequential convolutions above do not create
+an $N^{\#\mathrm{types}}$ factor. Exact sink and weak-component counts
+are imposed on the background alphabet using its constant number of
+marked-resource axes, as in Appendix~\ref{sec:forward-core-refinements}. If a required residual resource is
+negative, the relevant alphabet is empty.
+
+\begin{corollary}[Canonical decoration-vector lex order]
+For the class of simple digraphs with loops and sinks allowed and
+exact branching excess $k$, counting, ranking and unranking take
+$2^{O(k\log(k+1))}\poly(n+1)$ bit time and space in the following order:
+first the canonical multikernel, then the global lexicographic order
+of its canonical typed decoration vector, including the background
+as a fixed final slot. The optional weak-connectivity, loop,
+maximum-indegree, arc-count and weak-component-count restrictions
+retain this bound, with the appropriately restricted base alphabets.
+\end{corollary}
+\begin{proof}
+All graph isomorphism classes are exactly the kernel-group orbits of
+these admissible decorations, by the decomposition/expansion proof in Appendix~\ref{sec:forward-core-indexing}.
+Its finite kernel and group catalogues cost
+$2^{O(k\log(k+1))}$. Apply Theorem~\ref{thm:slot-index} to each kernel,
+and add the preceding kernel counts. The alphabet oracle costs and
+bit lengths are polynomial in $n$; the degree-cap and background
+resource constructions introduce only a fixed number of resource
+axes. When $k=0$, the background alone is the class, or the connected
+component alphabet in the connected variant. Thus its existing oracle
+handles that case directly.
+\end{proof}
+
+\begin{corollary}[A prescribed outdegree multiset]
+\label{cor:outdegree-profile}
+The same bit bound holds when the entire outdegree multiset is
+prescribed, provided its branching excess is $k$. This restriction
+can be combined with the preceding ones. A maximum-outdegree bound
+of at least one is handled by the same kernel-filter argument. For a
+zero maximum-outdegree bound, the only graph is the edgeless graph on
+the requested vertices; test its excess and the remaining restrictions
+directly instead of invoking the unrestricted background oracle.
+\end{corollary}
+\begin{proof}
+Let $b_d$ be the required number of vertices of outdegree $d$.
+Validate $\sum_db_d=n$ and
+$\sum_{d\ge2}(d-1)b_d=k$. All branch vertices belong to the forward
+core, and suppression preserves their outdegrees. Therefore retain
+exactly the kernels with $b_d$ vertices of outdegree $d$ for every
+$d\ge2$. Every other vertex introduced by a tree or a nonempty path
+has outdegree one, except sink components of the background. If the
+kernel has $s_K$ sinks, require exactly $b_0-s_K$ sink-tree components
+in the background. The number of outdegree-one vertices is then
+automatically $n-b_0-\sum_{d\ge2}b_d=b_1$.
+
+Thus a potentially long degree profile is checked by a kernel filter
+and the same single sink-resource counter; it does not add one DP
+coordinate per degree. Excesses or degree values inconsistent with a
+simple $n$-vertex graph are rejected. Reading the profile is charged
+as ordinary input cost. The construction otherwise satisfies the
+previous corollary's hypotheses.
+\end{proof}
+
+\subsection{Necessary hypotheses and explicit obstructions}
+\label{sec:limits}
+
+\begin{proposition}[A polynomial-time membership test is insufficient]
+Even for one slot and a trivial group, count/rank/unrank of the
+unrestricted graded alphabet plus a polynomial-time admissibility
+test does not imply polynomial-time counting of admissible objects,
+unless $\#\mathrm P=\mathrm{FP}$.
+\end{proposition}
+\begin{proof}
+Given a CNF formula $\varphi$ on $m$ variables, let its alphabet be all
+$m$-bit assignments, each of weight $m$. Count and binary rank/unrank
+are elementary. Declare a letter admissible exactly when it satisfies
+$\varphi$. Counting admissible one-slot tuples is $\#\mathrm{SAT}$.
+The formula length is part of the input. This is the familiar
+counting-hardness reduction, not a new hardness result.
+\end{proof}
+
+\begin{proposition}[Compatible grade orders do not suffice for type restrictions]
+Replacing size-first order by an arbitrary polynomial-time-comparable
+total order, even while retaining compatible count/rank/unrank in
+every grade, invalidates the finite-slot counting conclusion with its
+permitted restrictions on weak order types
+unless $\#\mathrm P=\mathrm{FP}$.
+\end{proposition}
+\begin{proof}
+For a CNF formula $\varphi$ on $m$ variables, take letters $A_x$ of
+weight one and $B_x$ of weight two, one of each for every $m$-bit
+assignment $x$. Order letters first by $x$ in binary order. Within
+the two-letter block for $x$, put $A_x<B_x$ exactly when
+$\varphi(x)$ holds. Comparison is polynomial time, and within each
+weight grade the induced order is simply binary order of $x$.
+Both grade counts are $M=2^m$ and all grade oracles are elementary.
+
+Use three slots, the trivial group, target weight five, and retain
+only weak type $122$: tuples $(u,v,v)$ with $u<v$. Weight forces
+$u=A_x$ and $v=B_y$. There are $\binom M2$ choices with $x<y$ and
+exactly $\#\mathrm{SAT}(\varphi)$ choices with $x=y$. Thus the answer
+minus $\binom M2$ is $\#\mathrm{SAT}(\varphi)$. The alphabet size is
+implicit, but its logarithm is only $m$. This counterexample concerns
+the finite-slot theorem, not the separate cycle theorem in Appendix~\ref{sec:weighted-cycle-oracle}, whose
+threshold automaton admits a different compatible-order extension.
+\end{proof}
+
+\paragraph{Why the cycle extension does not contradict this obstruction.}
+The reduction above uses the permitted restriction to one weak order
+type. It does not assert hardness of unrestricted orbit counting under
+arbitrary compatible grade orders: an unrestricted orbit count does not
+depend on the choice of total order. The cycle oracle compares an unknown
+letter only with fixed threshold letters, whose within-grade cut ranks
+are available by binary search. In the restricted finite-slot example,
+one must count pairs of unknown letters in a cross-grade order. It is
+this latter comparison that encodes the satisfying assignments. Thus the
+two statements have different counting tasks as well as different
+algorithms.
+
+\paragraph{Other boundaries.}
+Infinite zero-weight grades violate finiteness even with one slot.
+Negative weights defeat truncation at $N$ and require a different
+finite domain hypothesis. A type-changing group action requires
+explicit compatible bijections between alphabets, not merely similar
+count sequences. Polynomially long integer outputs are necessary:
+otherwise even writing a grade count defeats a polynomial-bit claim.
+If the number of independent resource axes grows with $q$, a direct
+multidimensional table may become $N^{\Theta(q)}$; the single total
+weight and the fixed-axis background refinements avoid this issue.
+
+\paragraph{Signed continuation.}
+Appendix~\ref{app:undirected-index}
+proves a signed slot version that can also apply a weight-preserving
+letter involution. It constructs the needed word-reversal orbit
+oracles and applies them to positive-excess undirected multikernels.
+This extra result is not included in Theorem~\ref{thm:slot-index}
+merely by calling a reversal test cheap.

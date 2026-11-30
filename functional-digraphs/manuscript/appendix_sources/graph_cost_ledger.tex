@@ -1,0 +1,251 @@
+\section{Explicit bit costs for directed graph indexing}
+\label{sec:graph-cost-ledger}
+
+This section instantiates the oracle costs in Theorem~\ref{thm:slot-index}.
+The bounds concern explicit elementary algorithms and schoolbook binary
+arithmetic, including exact division. They improve the earlier coarse
+ledger in this note; no optimality or publication-priority claim follows.
+The savings come from positive weights, sparse multiset factors, a scalar
+trace recurrence, and charging selected components by their actual sizes.
+
+\paragraph{Scope and conventions.}
+Put $x=n+2$ and $F(k)=2^{O(k\log(k+1))}$, allowing different absolute
+constants in different occurrences. Let $\lambda$ be the bit length of
+the supplied input before normalization. Reading it is charged separately.
+Degree bounds, component and arc counts are normalized to feasible ranges;
+an outdegree profile is explicitly read and checked. Impossible values of
+$k$ for a simple $n$-vertex graph are rejected.
+
+The class is the directed canonical-decoration-vector corollary of
+Theorem~\ref{thm:slot-index}, with any combination of weak connectedness,
+loop exclusion, maximum indegree, exact arc count, exact weak-component
+count, and prescribed outdegree multiset or maximum outdegree. A zero
+indegree or outdegree cap is handled directly: only an edgeless graph can
+qualify. For positive outdegree caps the kernel filter suffices. These
+numerical bounds do not include a height parameter. Undirected graphs
+receive their own ledger in Appendix~\ref{sec:ref-undirected-cost}.
+At $n=0$, the unrestricted class contains the empty graph precisely when
+$k=0$ and the other restrictions accept it; the connected class is empty.
+Empty classes have count zero and no valid rank.
+
+\begin{theorem}[Refined uniform bit costs for directed E6]
+\label{thm:graph-explicit-cost}
+For this class, fresh count, rank and unrank computations have respective
+bit times
+\[
+ O(\lambda+F(k)x^6\log x),\qquad
+ O(\lambda+F(k)x^7\log x),\qquad
+ O(\lambda+F(k)x^7\log x),
+\]
+and use $O(F(k)x^4)$ working bits, including a decoded output and excluding
+read-only input. In particular, pure polynomial degrees $7,8,8$ suffice; a common degree eight suffices.
+The order is canonical-kernel-first and then canonical-decoration-vector
+lexicographic order, as declared earlier, rather than adjacency-array order.
+
+For fixed $n,k$ and fixed restrictions, reusable preprocessing costs
+$O(\lambda+F(k)x^6\log x)$ time and $O(F(k)x^4)$ stored bits. Afterwards,
+a count computed from these tables costs $O(F(k)x^4)$; rank and unrank
+have the respective bounds above, with only the queried graph or rank
+charged to $\lambda$. Kernel-block counts can themselves be cached during
+preprocessing, making repeated count requests just integer retrieval and
+output. All base-oracle work is included in these statements.
+\end{theorem}
+
+\Needspace{10\baselineskip}
+\subsection{Weight-sensitive integer lengths and products}
+
+\begin{lemma}[Exponential weighted classes and intermediate integers]
+\label{lem:weighted-bit-bound}
+Capped rooted trees, words of rooted trees, their cycles or bracelets,
+and multisets of tree and unicyclic components have at most $C^w$ objects
+of total weight $w$, for an absolute constant $C$. Every coefficient in
+the nonnegative truncated counting algorithms used below, including
+their partial products and threshold-path tables, has $O(n)$ bits.
+\end{lemma}
+\begin{proof}
+There are at most $4^w$ rooted trees of size $w$: plane rooted trees
+already give an upper bound. A word of total positive weight $w$ has
+at most $2^{w-1}$ size compositions, and at most $4^w$ choices along any
+one composition. Thus $8^w$ bounds all such words together. Cycles and
+bracelets are quotients of words; free trees are bounded by rooted trees.
+The union of the tree and cyclic component alphabets has at most $16^w$
+objects. Sending a multiset to its sorted word embeds it into a sequence
+class, bounded in turn by $32^w$. Caps, parity and resource coordinates
+only restrict these classes. A tree forest also embeds into a rooted
+tree after adding one root.
+
+Partial multiset products and factors count subclasses of these forests
+or backgrounds. Each deterministic threshold path is specified by its
+start state and word. Every entry of $Q_u=D_u\otimes D_{\operatorname{rev}u}^{\mathsf T}$ is zero or one;
+the tensor automaton need not be deterministic from its starting state. State counts and the number of
+trace/Burnside summands are polynomial in $n$, adding $O(\log x)$ bits.
+The scalar recurrence in~\eqref{eq:cycle-renewal-P} counts reset-separated
+paths with uniquely determined reset positions, so obeys the same bound.
+In each convolution, nonnegative partial sums are bounded by the completed
+coefficient. To generate $\binom{a+h-1}{h}$, interleave multiplication by
+$a+h-1$ and exact division by $h$ at each step; the temporary numerator
+adds at most $O(\log x)$ bits to the next coefficient. Do not construct
+an unreduced factorial numerator. These observations cover intermediate
+integers, not just final answers.
+\end{proof}
+
+The lemma bounds counts and ordinals. It does not imply that every object
+encoding is short: we retain the safe encoding bound $E=O(x^2)$.
+
+\begin{lemma}[Sparse positive-weight multiset factors]
+\label{lem:harmonic-mset-cost}
+Suppose a truncated multiset product has a fixed number $s$ of resource
+coordinates, including total weight, each ranging from zero to $n$,
+and $O(1)$ factors for each positive weight $j\le n$. With $O(n)$-bit
+coefficients, it can be evaluated in $O(x^{s+3}\log x)$ bit time and
+$O(x^{s+1})$ bits of space. The same bound holds after intersecting
+each grade with a size-first ordinal tail.
+\end{lemma}
+\begin{proof}
+A weight-$j$ binomial factor has at most $\lfloor n/j\rfloor$ nonconstant
+terms. Across all factors this is $O(n\log x)$ terms. Multiplying them
+into a dense $O(x^s)$-cell table uses $O(x^{s+1}\log x)$ arithmetic
+operations. Schoolbook operations on $O(n)$-bit integers cost $O(x^2)$.
+Factor generation is smaller than this bound. Only the current product,
+next product and one factor are needed. An ordinal tail merely reduces
+some grade exponents; it introduces neither additional factors nor
+additional resource coordinates.
+\end{proof}
+
+\subsection{Reusable count tables}
+
+For a positive indegree bound $D$ (use $D=n$ if uncapped), write
+$u_j=|\mathcal U_{D,j}|$. Maintain
+\[
+ T(z,y)=\prod_{j=1}^{n-1}(1-z^j y)^{-u_j}
+       \pmod{z^n,y^{n+1}}.
+\]
+The coordinates count child vertices and children. Before inserting the
+factor of weight $j$, its exponent $u_j$ is already the sum of
+$[z^{j-1}y^h]T$ for $h\le D$ using earlier factors; later factors cannot
+affect that coefficient. Start with $u_1=1$. After the final product,
+prefix sums in $h$ give every root-capacity count
+\[
+ |\mathcal V_{D,d,w}|=\sum_{h=0}^{D-d}[z^{w-1}y^h]T
+ \quad(0\le d\le D,\ 1\le w\le n).
+\]
+The two-coordinate product and all these counts cost $O(x^5\log x)$
+time and $O(x^3)$ bits. No separate product is built for each root capacity.
+
+All word and cycle grade counts follow from the scalar powers through
+$n$ of $A(z)=\sum_{w\le n}|\mathcal V_{D,1,w}|z^w$, truncated at degree
+$n$, and the usual divisor sums. Repeated multiplication by $A$ takes
+$O(x^3)$ arithmetic operations; extracting every size/length coefficient
+and its divisor sum fits in the same bound, hence $O(x^5)$ bit time.
+Loop exclusion removes the length-one block. Length counts are cached
+so that selecting a length never requires a threshold query.
+
+Background components have at most two resource blocks per weight:
+$(w,1,1)$ for a tree and $(w,0,1)$ for a cyclic component, with coordinates
+vertices, sinks and components. Lemma~\ref{lem:harmonic-mset-cost} with
+$s=3$ gives $O(x^6\log x)$ time and $O(x^4)$ bits. Unconstrained resources
+are summed out; prefix sums make those sums reusable. The same table
+supplies the residual resources for every kernel. Finite kernel and
+automorphism catalogues add $F(k)$, establishing the preprocessing bound.
+
+\subsection{Queries and selected-component costs}
+
+For a trial multiset-tail ordinal, intersect each grade with the ordinal
+tail and recompute the truncated product with the resulting exponents.
+Grade boundaries suffice; no candidate tree or component is decoded.
+The cost ledger is
+\begin{center}
+\begin{tabular}{@{}P{.61\textwidth}P{.28\textwidth}@{}}
+\toprule
+Operation & Bit time \\
+\midrule
+Capped-tree multiset tail & $O(x^5\log x)$ \\
+Cycle threshold via~\eqref{eq:cycle-renewal-trace} & $O(x^6)$ \\
+Three-resource background tail & $O(x^6\log x)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The cycle row uses the exponential-grade specialization of the scalar
+trace recurrence, including its preprocessing and all required divisors.
+
+For a family of selected trees of total size at most $n$, all recursive
+child lists together contain at most $n$ entries. Tree-family ranking
+therefore makes $O(n)$ tail queries; unranking makes $O(n^2)$, since each
+chosen child takes $O(n)$ binary-search comparisons. It follows that tree
+and tree-word rank cost $O(x^6\log x)$ and unrank costs $O(x^7\log x)$.
+Only chosen children are recursively decoded. The weight-aware flat-word
+bound below must not be summed indiscriminately over recursive child lists:
+on a path the selected child-subtree sizes sum to $\Theta(n^2)$.
+We therefore retain this $O(x^7\log x)$ tree-family unranking bound.
+
+A cycle rank uses one threshold query after encoding its selected trees,
+hence $O(x^6\log x)$. For cycle unranking, apply
+Lemma~\ref{lem:weight-aware-unrank} to the size-first attached-tree
+alphabet. If the selected letters have weights $w_i$, then
+$\sum_iw_i\le n$ and their grade counts are at most $4^{w_i}$.
+The selected length block is already known from cached scalar counts.
+Only $O(n)$ threshold queries are needed, for $O(x^7)$ numerical time.
+Decoding the selected tree family costs $O(x^7\log x)$, which gives
+$O(x^7\log x)$ for the complete cycle unrank operation.
+
+A background is a flat nondecreasing word of positive-size components.
+Its component grade counts are bounded exponentially in their size by
+Lemma~\ref{lem:weighted-bit-bound}. Its outer rank needs $O(n)$ tail
+queries, and Lemma~\ref{lem:weight-aware-unrank} gives the same
+$O(n)$ bound for its outer unrank. This remains true with sink and
+component counters: they constrain the completions counted by a tail
+query, not the size-first order of the component alphabet. Empty grades
+are represented by cumulative ordinal boundaries; no trial component
+is decoded during numerical selection.
+
+Decoding or ranking the selected components introduces no extra factor
+$n$ on their worst-case bound: invoke each component routine at its own
+size $w_i$, where $\sum_iw_i\le n$. For $a\ge1$,
+\[
+ \sum_iw_i^a\log(w_i+2)\le n^a\log(n+2).
+\]
+Cached grade tables may be read only up to that local size. Thus background
+rank and unrank each cost $O(x^7\log x)$. The unique empty
+background is handled directly. Impossible resource combinations return
+zero without decoding.
+
+After preprocessing the uniform base-oracle bounds are consequently
+\[
+ C_{\rm c}=O(x),\quad C_{\rm r}=O(x^7\log x),\quad
+ C_{\rm u}=O(x^7\log x),\quad L=O(x),\quad E=O(x^2).
+\]
+Here $L$ bounds grade-count bit length, while $E$ bounds object encoding
+length. Reuse one temporary tail table and discard it before recursive
+decoding. Store numerical chosen-child tokens on the stack, rather than
+full DP tables. Likewise, do not retain every binary-search threshold's
+workspace in an unbounded memoization cache.
+
+\subsection{Substitution into the finite-slot theorem}
+
+There are $q\le7k+1$ slots, including the fixed background slot. The
+quantities $q^q$, the group size at most $q!$, and the number of kernels
+are absorbed by $F(k)$. Kernel filters and empty-word exclusions cost
+at most $F(k)x^2$ to prepare. Now $J=O(x+\log(q+1))$ and $B=4+qJ$ in
+the notation of~\eqref{eq:H}, so
+\[
+ H=O(F(k)x^4),\qquad A_0=O(F(k)x^2).
+\]
+Finite-slot numeric unranking costs $O(F(k)x^5)$, including its $J+1$
+binary-search factor, and its workspace costs $O(F(k)x^3)$ bits. These
+are below the base-oracle bounds. Summing preceding kernel blocks,
+normalizing the input graph, and expanding the selected decorations fit
+within the stated times. At $k=0$ the background or connected-component
+oracle applies directly. The $O(x^4)$-bit background tables dominate
+the nonparameter part of the workspace. This proves
+Theorem~\ref{thm:graph-explicit-cost}.
+
+\paragraph{Interpretation.}
+The previous $9,10,12$ degree ledger remains a valid but looser upper
+bound for its simpler accounting. The present $6,7,7$ powers with one
+logarithm, or pure degrees $7,8,8$, are quantitative refinements of the
+specified construction. Weight-aware flat-word selection improves unranking
+without changing the recursive tree-family bound. They use classical generating functions and
+trace identities, and do not assert fastest known indexing, a new
+general principle, or that the complete general-$k$ implementation has
+been benchmarked. The accompanying tests isolate the newly used oracle
+identities; the full graph bound is a proof composition.

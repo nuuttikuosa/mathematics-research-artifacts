@@ -1,0 +1,407 @@
+\subsection{Which original directions does the literature answer?}
+\label{sec:literature-answer-map}
+
+DPT's concluding section asks about smaller delay, CAT generation,
+cycle/tree restrictions, and extensions beyond uniform outdegree one
+\cite[Section~5]{DPT2024}. The labels Q1--Q4 are ours. Three statuses
+must be distinguished: an \emph{explicit earlier result}; a
+\emph{deduction proved here from earlier results}; and a
+\emph{contract not settled by the sources and arguments compared here}.
+The last status limits this comparison; it does not establish absence
+from the literature.
+
+\subsubsection{What is missing from the original account?}
+\label{sec:original-bibliography-coverage}
+
+The inspected DPT manuscript has thirteen pages and twenty-nine
+bibliographic entries. Its introduction presents efficient generation
+of functional-digraph isomorphism classes as a previously untreated
+direction. Its bibliography does cite Beyer--Hedetniemi, Booth,
+McKay, Meir--Moon and Uno. It therefore already covers
+tree generation, rotations and canonical enumeration. The specific
+omission is the earlier algorithmic work of Mart\'inez--Molinero on
+unlabelled cycles and mapping patterns, together with the recursive
+generation literature needed to compare the computational contracts
+\cite{MM2003,MM2004,MM2005,Molinero2005}. Mapping patterns are the
+same isomorphism classes as functional digraphs, not a neighbouring
+labelled problem.
+
+That omission makes a broad claim that efficient generation had not
+been studied too strong. It does \emph{not} by itself disprove DPT's
+specific quadratic-delay theorem, its workspace bound, or a priority
+claim restricted to that simultaneous contract and listing order.
+CAT and polynomial worst-case delay are different statements.
+Appendix~\ref{sec:clsresp-classical} identifies what the older cost
+models charge, rather than treating a shared combinatorial
+specification as proof of every algorithmic bound.
+
+The original list also lacks Kociumaka's internal-string result,
+Li--Ruskey's restricted-tree generation line, and fixed-content or
+fixed-density necklace generators. These are relevant missing
+comparisons, but their graph-level consequences still require the
+reductions below. We do not describe those consequences as theorems
+already explicitly stated by their authors. Nor does bibliographic
+absence tell us what DPT's authors knew. Later work is distinguished
+from pre-existing work: in particular, the 2024 all-rotation Lyndon
+factorization used for our actual-array theorem is not treated as an
+omission from the original May 2024 manuscript. The 2025--2026 citing
+papers are discussed separately in
+Appendix~\ref{sec:compact-later-literature}.
+
+\begin{longtable}{@{}P{.23\textwidth}P{.35\textwidth}P{.34\textwidth}@{}}
+\toprule
+Earlier source & What it supplies & What it does not supply by itself\\
+\midrule\endhead
+Mart\'inez--Molinero, 2003--2005 & Weighted cycles and recursive
+mapping-pattern generation & Our simultaneous full-delay, bit-space
+or actual-array contracts.\\[1ex]
+Kociumaka, 2016 & Constant-fragment rotation and comparison after
+linear preprocessing & The graph reduction, output order, or linear
+\emph{bit} workspace.\\[1ex]
+Li--Ruskey and fixed-density necklaces & Restricted trees and specific
+restricted cyclic words & Arbitrary intersections of restrictions
+without empty search blocks.\\[1ex]
+Ramon--Nijssen, 2009 & Polynomial delay under a suitable group action;
+exact excess follows by the seed specialization below & Small space,
+exact outdegree two, or the sharper quadratic/near-linear bounds.\\[1ex]
+Phylogenetic generators and binary mappings & Degree balance, finite
+cores and classical enumeration & The collision-pair condition for
+\emph{all} $4k$ equality cases of the five stated reductions.\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Derivations and computational boundaries}
+
+\paragraph{Q1: Can the quadratic delay be reduced?}
+\emph{Deduction from published tools.}
+Kociumaka's theorem gives linear preprocessing and linear-size storage
+for a text, followed by $O(h^2)$ minimum-rotation queries on a word
+specified as $h$ substrings; comparisons take $O(h)$ time
+\cite[CPM version, Theorem~23 and Observation~18]{Koc2016}. The algorithms are
+deterministic on a word RAM with a polynomially bounded integer alphabet.
+Each DPT candidate and its proposed parent can be described by a
+constant number of fragments of one $O(n)$-length text. Thus one index
+serves all $O(n)$ candidates: preprocessing plus their tests costs
+$O(n)$, instead of performing a fresh linear test for every candidate.
+Appendix~\ref{sec:koc-dpt-comparison} proves this reduction, including
+the original child order and the disconnected component product.
+The resulting bound is $O(n)$ full delay and $O(n)$ working words,
+with stateless linear-time successor/predecessor. Neither source is
+being credited with explicitly stating this combined graph theorem.
+Earlier tree and necklace algorithms also yield a separate quadratic
+composition, proved in Proposition~\ref{prop:clsresp-old-quadratic};
+that construction does not preserve DPT's order. Neither comparison
+alone proves CAT or a linear-bit space bound.
+
+For clarity, the shared text is not the list of all fully copied
+candidates. It contains the original delimited tree codes and the
+short headers needed for merging adjacent roots. A candidate is
+described by constantly many intervals, and so is the code obtained
+by undoing its proposed parent step. The index is built once for the
+current graph; each query reuses it. Scanning the original left-merge
+and right-merge positions preserves DPT's order. This is the missing
+algorithmic bridge between the string theorem and Q1; merely citing
+a fast minimum-rotation algorithm would leave the quadratic product
+of number of candidates and length of each test unchanged.
+
+The restored linear-bit result has a different proof obligation.
+Compact labels for functional-graph structure already occur in
+\cite{Konyagin2016}, and succinct representations of functions in
+\cite{Munro2012}. Static succinct tree navigation, including linear-bit
+construction workspace, is available from Navarro--Sadakane
+\cite{NS2014}. Combining such navigation with the unreduced DPT
+candidate scan already gives a derived quadratic-delay, linear-bit
+baseline. Theorem~\ref{thm:linear-bit-functional} combines a bounded
+number of candidate tests with a packed current state, reusable
+temporary indices, and stack-free traversal to obtain linear delay.
+It does not obtain a linear-bit bound by counting linear \emph{words}
+as bits. Nor does it include an ordinary $n$-word adjacency array in
+that bound. Its fixed-tree-multiset corollary uses the in-place
+support in Appendix~\ref{sec:inplace-necklaces}. Rytter's older
+constant-space KMP already yields the relevant maximum-prefix scan
+after the reduction proved in Lemma~\ref{lem:rytter-prefix-maximum};
+the specialized scan is therefore not a new general string theorem.
+
+\paragraph{Q2: Is constant amortized time possible?}
+\emph{Explicit antecedent, with a representation qualification.}
+Mart\'inez--Molinero's cycle algorithm generates cycles of objects from
+an admissible class at prescribed total weight in CAT. Their 2003
+report explicitly lists mapping patterns as
+$\operatorname{MSET}(\operatorname{Cyc}(\mathcal T))$, with $\mathcal T$
+the rooted-tree class \cite[Table~2, p.~5]{MM2003}; the published
+chapter is \cite{MM2004}. This antecedent concerns algorithms, not only
+counting. However, the generic
+report excludes count-table preprocessing and first-state construction
+from its iteration cost model \cite[Section~2.2]{MMGeneric2003}.
+The thesis discusses conventional representations and implements cycles
+through component pools and ordering words
+\cite[pp.~131--132, 144--146]{Molinero2005}.
+
+Consequently one must state what a visit exposes. The word-code
+construction proved here in Proposition~\ref{prop:clsresp-cfl-code}
+has $O(n+F_n)$ total work, $O(n)$ full delay and $O(n)$ working words;
+these simultaneous bounds are not quoted verbatim from the older
+framework. Decoding a complete adjacency array costs $O(n)$ per object.
+Copying such an array at every visit therefore cannot be CAT, whereas
+maintaining a mutable array in CAT requires a separate update
+analysis. The older antecedent answers the broad iteration question;
+it does not automatically settle each stronger output contract.
+
+The distinction can be seen directly from the specification. A
+connected functional graph is a cycle of rooted trees; an arbitrary
+one is a multiset of such cycles. Generation must handle unequal
+tree weights, repeated components and periodic cycle words. These
+operations are within the old framework, which is why a claim that
+functional-digraph CAT itself is new would be untenable. But a
+generic iterator may expose an ordering word and component objects.
+It remains to show how the outgoing target of every physical vertex
+is maintained, how a copy or reset of a nested iterator is charged,
+and how initial and terminal gaps are bounded. An earlier framework
+may admit such an implementation; the absence of that implementation
+from the compared statements is not an impossibility result.
+
+Appendix~\ref{sec:rotation-adjacency-cat} supplies the complete
+additional analysis. Within one necklace it sweeps the distinct
+rotations, updates the Chen--Fox--Lyndon factors through static Lyndon
+trees, and rewires only the affected tree roots. The word--cycle
+correspondence and all-rotation factorization are credited to their
+sources. Three separate charges are essential: root assignments
+within a rotation block, initialization over all forest contents,
+and replication over all repetition exponents and component products.
+The final bound is $O(n+F_n)$ work with a single actual target array,
+$O(n)$ working words and $O(n)$ full delay. No large table of ranks
+or counts is stored. This establishes the stronger contract here;
+historical priority of that combination remains unproved.
+
+The result concerns \emph{all} functional graphs. Rotation cuts can
+change the number of components, so discarding disconnected visits
+does not establish connected-only CAT. Nor does the result say that
+an observer can copy $n$ target entries in constant time.
+Corollary~\ref{cor:partial-adjacency-cat} gives the corresponding
+partial-function result by maintaining a sink-forest block beside
+the functional block and charging every restart. The structural
+decomposition itself is again classical.
+
+\paragraph{Q3: What about prescribed cycles and tree heights?}
+\emph{Explicit ingredients and some direct special-case deductions.}
+Li's thesis treats exact height and height bounds in Section~3.4,
+and a bound on the number of children in Section~3.5; Li--Ruskey's
+published summary also describes these extensions \cite{Li1996,LR1999}.
+The child-bound proof uses a jump to a suitable ancestor, not just
+rejection of an arbitrary tree iterator. We credit these explicit
+CAT results, without silently adding simultaneous arbitrary
+restrictions. Fixed-density necklace
+generation is also classical \cite{RS1999,SW2013}. For example, a
+connected functional digraph of depth at most one and cycle length
+$K$ is a cyclic sequence of rooted stars of sizes $s_1,\ldots,s_K$.
+Encoding it as $10^{s_1-1}\cdots10^{s_K-1}$ gives a binary necklace
+of length $n$ and density $K$.
+The old necklace algorithms therefore give code-level CAT for this
+graph subclass. This application is our deduction, not an asserted
+graph theorem in the necklace papers.
+
+In this example a one marks a cycle vertex and the following zeros
+count its incoming leaves. Rotating a binary representative to a one
+recovers the cyclic star sequence uniquely up to rotation. There is
+no reflection quotient: reversing a directed cycle is not an allowed
+change of its cyclic orientation while holding its decorations fixed.
+Thus binary fixed-density necklaces of length $n$ and density $K$
+answer this subclass directly. Ruskey--Sawada prove the CAT bound
+in their Theorem~4.7 \cite{RS1999}. When $n=K$, the graph is the pure
+cycle and has depth zero; for $n>K$, the subclass has exact depth one.
+This also shows why the meanings of ``height'', ``exact'' and
+``maximum'' matter in a graph application.
+
+The simultaneous, input-uniform statement needs more. The results in
+Appendix~\ref{rl:section} supply linear full delay and linear working
+words for exact cycle length and maximum distance to the cycle, and
+for the stated combinations of global resources. Their feasibility,
+restart and empty-class analyses are part of the proof. Maximum depth
+does not mean that every attached tree has that height. Nor can one
+intersect separate generators by rejection and retain their delay:
+arbitrarily many intervening outputs might be rejected. An arbitrary
+common predicate $P(\ell,h)$ has a separate $O(N^2)$ preprocessing
+contract for targets at most $N$, with its input storage additional.
+Uniform CAT under all these supplied restrictions is not established
+by this comparison.
+
+\paragraph{Q4: Can one move beyond functional digraphs?}
+The rooted-tree family of Nakano--Uno is an additional explicit
+canonical-parent antecedent: its constant-amortized, linear-space
+bound concerns trees of size at most $n$ and change output
+\cite[Sections~3--4, Theorem~1]{NakanoUno2003}.
+\emph{A partial response requiring the constructions in this note.}
+Ramon--Nijssen's framework~\cite{RN2009} yields polynomial-delay
+listing for $d^+(v)\le2$, with potentially exponential storage;
+Corollary~\ref{cor:outdegree-two-large-space} proves the directed
+application. Exact outdegree two is a different, nonmonotone condition.
+Here is why the application is legitimate and also limited. Fix the
+vertex set, start with its edgeless graph, and add one absent ordered
+pair at a time. Relabelling acts through the symmetric group. An arc
+has support of size at most two, and the property $d^+(v)\le2$ survives
+arc deletion. These facts meet the group-action and monotonicity
+conditions in the dense-augmentation framework
+\cite[Theorem~1 and Section~5.1]{RN2009}. This is our directed
+specialization, not a claim that that paper states the particular
+digraph corollary. Its retention of previously generated objects
+allows exponential storage. It therefore does not subsume our
+linear-space exact-excess result.
+
+Deleting an arc need not preserve $d^+(v)=2$. Filtering a monotone
+listing for equality is not an adequate repair: the level-order
+schedule analysed in Appendix~\ref{sec:monotone-outdegree} already visits
+exponentially many nonqualifying functional classes before reaching
+the required arc count. That example refutes the delay argument for
+that schedule, not the existence of a different efficient algorithm.
+Weak connectedness likewise is not monotone under deletion on a fixed
+vertex set. Such changes of contract require a new traversal proof.
+Exact excess has a stronger classical comparison: the intrinsic
+branch-arc seed gives a dense-augmentation specialization, and
+canonical seed traversal gives $O_k(n^3)$ full delay with $O_k(n)$
+working words (Propositions~\ref{prop:e4-rn-exact-seeds}
+and~\ref{prop:e4-cubic-seed-baseline}). A two-reduction positive-core
+construction with a loose $7k$ root bound and nonempty background
+fibres improves this to $O_k(n^2)$ full delay and $O_k(n)$ words
+(Proposition~\ref{prop:e4-quadratic-classical-baseline}). These
+deductions preserve the loop option and both degree caps, without
+requiring connectedness. Thus the disconnected quadratic guarantee
+is a short explicit adaptation of established methods. The residual
+comparisons are the nearly linear bound and the connected quadratic case.
+Theorems~\ref{thm:response-quadratic} and
+\ref{thm:response-nearlinear} provide the stated generation contracts
+(proved here as Theorems~\ref{thm:de4-both-caps-quadratic} and
+\ref{thm:e4-general-heavy-fibres}, respectively);
+Theorem~\ref{thm:response-indexing} adds direct numerical access.
+The undirected result is a further application, not a separately
+posed question in DPT. All these claims retain a parameter dependence.
+If every vertex has outdegree $d\ge2$, then $e_+(G)=(d-1)n$.
+Outdegree two means $k=n$; a fixed-parameter bound $F(k)n^c$
+need not be polynomial when $k=n$. Thus bounded-excess results give
+a precise extension of the functional setting, but do not settle
+efficient generation of the entire uniform-outdegree-two class.
+DPT's actual question is the broader extension direction; outdegree
+two is a useful boundary example, not a question quoted from DPT.
+
+The remaining work in E4 is concrete: a permitted reduction must
+preserve the target class; a canonical parent must be recoverable;
+the search at an exact size and exact excess must not follow long
+unreported paths; and the parent, child, initialization and exhaustion
+costs must fit the claimed resources. The projected-ray and
+nonempty-background-fibre constructions solve different parts of
+this problem. Dynamic strings, persistent comparisons and dynamic
+tree-isomorphism methods precede our nearly linear batch
+\cite{MSU1997,ABR1998,ABR2000,GKKLS2016}. The claim is their graph-specific
+compatibility, including the actual selected source leaf, not the
+invention of a dynamic-tree primitive. Appendix~\ref{sec:e4-heavy-rooted-batch}
+retains the conservative MSU implementation and supplies
+Proposition~\ref{prop:e4-abr-rooted-batch}, a deterministic specialization
+of the older ABR interface. This gives $O_k(n\log^3(n+2))$ full delay
+and $O_k(n\log^2(n+2))$ words for the possibly disconnected class.
+Signature dictionaries and all temporary versions are charged.
+This improvement is a use of earlier machinery, not a new dynamic-string
+principle or a proof of priority for the complete graph theorem.
+
+\subsubsection{What survives in the equality classification?}
+
+The restored E5 theorem is not another answer to Q4 for an entire
+unbounded-degree class. It describes the finite terminal roots of
+one particular reduction system. The elementary degree argument
+behind $4k$ has close antecedents in phylogenetic generator
+kernelization \cite{KS2014,CycleKiller2012,KLM2023}. Some of that
+literature explicitly permits cycles, so acyclicity alone is not a
+correct dividing line. After reversing arcs and suppressing every
+$(1,1)$ vertex in the \emph{multigraph} category, an E5 equality graph
+has $3k$ vertices and $4k$ arcs with the familiar binary degree balance.
+The arithmetic and the use of a finite kernel are not novel claims.
+
+What the degree arithmetic does not force is a parallel pair into
+every reticulation sink of that suppressed graph. Such pairs are
+forced here because a shortcut collision prevents suppression in the
+original simple digraph. The equality proof identifies every retained
+vertex, not merely one extremal family. It recovers an intrinsic
+$k$-vertex functional graph $F$ of indegree at most two and exactly
+$2-d^-_F(a)$ gadgets at each anchor $a$. The extraction is inverse to
+expansion up to isomorphism and preserves components. The explicit
+six-vertex counterexample in Appendix~\ref{sec:four-k-equality-restored}
+shows why saturating the old degree equations alone is insufficient.
+This reduction-specific characterization is the appropriate residual
+claim; it does not establish an optimal kernel among all reductions.
+
+The resulting strict-binary mapping class and its labelled enumeration
+are old. We use the formulas recorded by Cloutier--Holden, which credit
+earlier enumeration, rather than claiming new counts
+\cite{CloutierHolden2010}. The transfer requires care: the gadget
+expansion introduces permutations of identical deficits, so
+$\Aut(G)$ is generally not $\Aut(F)$. The appendix proves the
+factor $\prod_a(2-d^-_F(a))!$ and uses an intermediate strict-binary
+mapping for the labelled formulas. Its direct capped functional
+generator gives an efficient equality-stratum subcatalogue; it does
+not improve the parameter factor of the full E4 root enumeration.
+
+\subsubsection{Indexing is an additional question, not a hidden answer to Q1}
+
+DPT's conclusion asks about generation, not arbitrary numerical
+ranking and unranking. E6 extends that programme. Counting identities,
+Burnside's lemma, finite group actions and count-guided prefix search
+are classical. A generating function or a CAT iterator alone does
+not provide a polynomial-time rank: counting all smaller objects in
+the chosen order is an additional task. Conversely an index may use
+polynomially many bits with a high degree, and therefore need not
+improve a small-space sequential generator.
+
+For bracelets the closest comparison is especially important.
+Explicit-alphabet bracelet ranking and weighted-necklace ranking
+already occur in Adamson's work; the note does not claim their
+principles as new. The source audit in
+Appendix~\ref{sec:weighted-bracelet-oracle} identifies the exact
+published versions, their alphabet-size factors, and the product of
+numeric budgets in the weighted algorithm. A fixed number of weight
+coordinates alone does not turn a pseudopolynomial budget dependence
+into polynomial time in binary input length. On the other hand,
+one positive size weight with target $N$ is precisely a setting in
+which the older numeric-budget bound is relevant. That antecedent
+must not be dismissed using the general binary-input caveat.
+
+In the graph application, letters are rooted trees or other recursive
+objects, and there can be exponentially many letters of weight at
+most $N$. A literal execution of an algorithm that loops over that
+alphabet would incur exponential work. The alphabet-size factor alone
+does not preclude aggregating those operations, as the earlier-recursion
+comparison in Appendix~\ref{sec:bracelet-prior-compression} explains.
+The required interface computes weight counts and
+rank intervals without listing the alphabet. Reversal must respect
+incidences, reflections of length one and two must be interpreted
+correctly, and component multisets must combine with free trees and
+unicyclic components under $\kappa$. These are the proof interfaces
+and bit costs audited in Appendices~\ref{app:weighted}--\ref{app:undirected-index}.
+The positive prefix conversion in Appendix~\ref{sec:old-method-graph-contract}
+and the elementary bracelet baseline in
+Proposition~\ref{prop:bracelet-elementary-baseline} now give the
+qualitative graph index by an explicit standard-method composition.
+The residual content lies in the complete graph specialization and
+its quantified bounds, particularly the sparse improvement over the
+stated dense baseline. This does not establish superiority over every
+optimized older-method adaptation or historical priority.
+
+\subsubsection{How to interpret the comparison}
+
+The original literature account can thus be improved substantially
+without declaring the original paper or this response redundant.
+The broad CAT direction already has an algorithmic antecedent;
+linear delay has a short derivation from older string machinery;
+restricted generation has explicit old ingredients and direct
+subclasses; the extension direction has exact-excess seed adaptations
+and the quantitatively sharper parameterized contracts proved here.
+What remains potentially new must be tested at the level of an exact
+statement: output representation, allowed graph class, initialization
+and terminal gaps, memory model, input-uniform restrictions, and
+parameter dependence. A changed constant, a renamed classical
+primitive, or absence of a citation is not sufficient evidence.
+
+This is a documented comparison of the cited primary sources and
+the deductions shown here, not an exhaustive priority certification.
+In particular, older generic iterators might admit further adapters,
+and other reduction conventions might imply related equality classes.
+The separate review package lists those as explicit challenges.
+It preserves source-version and reading-scope records so that a
+reviewer can distinguish an inspected proof from a bibliographic lead.

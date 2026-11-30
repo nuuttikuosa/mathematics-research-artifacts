@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+%
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,mathtools}
+%
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{7mm}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+%
+\newcommand{\DocumentShortTitle}{Generation and indexing near functional digraphs}
+\makeatletter
+\def\ps@research{%
+  \def\@oddhead{\small\itshape\DocumentShortTitle\hfil\upshape\leftmark}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+  \let\@mkboth\markboth}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection}{}}
+\makeatother
+\pagestyle{research}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cyc}{\operatorname{Cyc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setcounter{tocdepth}{1}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\paragraph}{\Needspace{4\baselineskip}}{}{}
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{proof}{\Needspace{4\baselineskip}}
+\hypersetup{pdfauthor={Nuutti Kuosa},pdftitle={Technical appendices to Generation and indexing near functional digraphs},pdfsubject={Complete proofs, cost analyses and additional examples}}
+\newcommand{\mainref}[1]{\ref*{#1}}
+\input{assembled_supplement/external_labels.tex}
+\renewcommand{\DocumentShortTitle}{Technical appendices}
+\title{Technical appendices\\[1ex]
+\large Companion to Generation and indexing near functional digraphs}
+\author{Nuutti Kuosa}
+\date{30 November 2026}
+\makeatletter
+\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{3.4em}}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{3.4em}{4.2em}}
+\renewcommand*{\@pnumwidth}{2.2em}
+\renewcommand*{\@tocrmarg}{3.2em}
+\makeatother
+\begin{document}
+\maketitle
+\input{assembled_supplement/companion_reading_guide.tex}
+\normalsize
+\clearpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\appendix
+\renewcommand{\thesection}{S-\Alph{section}}
+
+\normalsize
+\section{Classical constructions and functional-digraph algorithms}
+\label{app:functional}
+\input{assembled_supplement/classic_response.tex}
+\input{assembled_supplement/linear_local.tex}
+\input{assembled_supplement/linear_arbitrary.tex}
+\input{assembled_supplement/inplace_support_restored.tex}
+\input{assembled_supplement/linear_bit_restored.tex}
+\input{assembled_supplement/rotation_adjacency_restored.tex}
+\input{assembled_supplement/partial_adjacency_restored.tex}
+\input{assembled_supplement/koc_comparison.tex}
+\input{assembled_supplement/restricted_generation.tex}
+\input{assembled_supplement/dpt_tree_conversion.tex}
+\input{assembled_supplement/dpt_order.tex}
+\input{assembled_supplement/dpt_normalization.tex}
+
+\clearpage
+
+\normalsize
+\section{Canonical reductions and exact-size generation}
+\label{app:reductions}
+\input{assembled_supplement/sparse_canon.tex}
+\input{assembled_supplement/vertex_parent.tex}
+\input{assembled_supplement/kernel_equality_restored.tex}
+\input{assembled_supplement/quadratic_excess.tex}
+\input{assembled_supplement/monotone_degree.tex}
+
+\clearpage
+
+\normalsize
+\section{The nearly linear generation construction}
+\label{app:nearlinear}
+\input{assembled_supplement/path_bounded_lce.tex}
+\input{assembled_supplement/heavy_rooted_batch.tex}
+\input{assembled_supplement/positive_component_application.tex}
+\input{assembled_supplement/capped_background_lemma.tex}
+\input{assembled_supplement/functional_background_fibres.tex}
+
+\clearpage
+
+\normalsize
+\section{Weighted alphabets and recursive indexing}
+\label{app:weighted}
+\input{assembled_supplement/weighted_cycle_index.tex}
+\input{assembled_supplement/recursive_index.tex}
+\input{assembled_supplement/restricted_index.tex}
+
+\clearpage
+
+\normalsize
+\section{Finite-slot actions and directed graph indexing}
+\label{app:directed-index}
+\input{assembled_supplement/typed_index.tex}
+\input{assembled_supplement/forward_core.tex}
+\input{assembled_supplement/forward_refinements.tex}
+\input{assembled_supplement/graph_cost_ledger.tex}
+\input{assembled_supplement/e6_prior_derivation.tex}
+
+\clearpage
+
+\normalsize
+\section{Reversal and the full undirected application}
+\label{app:undirected-index}
+\input{assembled_supplement/signed_index.tex}
+\input{assembled_supplement/free_tree_index.tex}
+\input{assembled_supplement/weighted_bracelet_index.tex}
+\input{assembled_supplement/undirected_background_index.tex}
+\input{assembled_supplement/undirected_graph_cost_ledger.tex}
+
+\clearpage
+
+\normalsize
+\section{Further worked examples}
+\label{app:examples}
+\input{assembled_supplement/e4_projection_walkthrough.tex}
+\input{assembled_supplement/worked_examples.tex}
+\input{assembled_supplement/e6_complete_example.tex}
+
+\clearpage
+
+\normalsize
+\section{Detailed source comparisons and local proof repairs}
+\label{app:source-audit}
+\input{assembled_supplement/baseline_linear_response.tex}
+\input{assembled_supplement/original_repairs.tex}
+\input{assembled_supplement/citing_work_intro.tex}
+\input{assembled_supplement/citing_algebra_response.tex}
+\input{assembled_supplement/citing_endofunctions_response.tex}
+\input{assembled_supplement/literature_answer_map.tex}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\label{sec:supplement-references}
+\markboth{References}{}
+\small
+\begin{thebibliography}{999}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\input{assembled_supplement/references.tex}
+\end{thebibliography}
+\end{document}

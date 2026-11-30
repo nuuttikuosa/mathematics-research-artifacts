@@ -1,0 +1,131 @@
+\section{Scope and further questions}
+\label{sec:compact-outlook}
+
+The generation and indexing results answer different computational
+questions. A full-delay generator can use little working memory while
+visiting every class, without ever knowing how many classes exist.
+An index prepares numerical counts and supports direct access, but its
+polynomial bit bound need not make it a competitive sequential
+generator. The indexing order is specified by kernels and decorations;
+it is not silently identified with either adjacency-array lexicographic
+order or the order of the original DPT generator.
+
+\paragraph{Contribution and attribution.}
+The closest predecessors account for much of the architecture: mapping
+patterns and recursive iterators; canonical construction and reverse
+search; finite kernels with tree decorations; group-action splitting;
+and count-based indexing. Dynamic strings and tree isomorphism also
+precede the batch construction. The graph-specific conclusions proved
+here require additional compatibility arguments: the actual canonical
+parent, exact-size continuation, all initialization and exhaustion gaps,
+implicit alphabet costs, incidence-compatible reversals, and the
+combination with an unrestricted background. Those combined statements
+are the appropriate objects for comparison with prior work. The source
+audit does not establish historical priority or optimality.
+
+The same-contract comparison sharpens this assessment. A short
+positive-core/background specialization already gives exact-excess
+generation with quadratic full delay and linear space in the possibly
+disconnected class. Its two elementary reductions have a loose $7k$
+root bound. The nearly linear bound and the connected quadratic
+variant are therefore the relevant residual E4 comparisons.
+The $O_k(n\log^3(n+2))$ delay and $O_k(n\log^2(n+2))$ space bounds
+use an explicit deterministic specialization of the 1998
+Alstrup--Brodal--Rauhe string interface \cite{ABR1998}.
+This strengthens the present implementation while narrowing its
+attribution: the improved backend is old; the graph queries and
+their full-delay composition are the additional arguments assessed here.
+A separate application of Nishimoto et al.\ also meets the same
+host-preparation budget \cite{Nishimoto2016}; the numerical graph
+bound therefore does not depend on a unique new string technique.
+The contracted-ray bijection, alternating output and background-fibre
+composition are elementary reductions; the complete fast child queries
+and cap-compatible continuations require the additional proofs here.
+The selected-leaf annotation and adaptive second batch implement the
+full-parent-code queries used here. An old-leaf trial can have another
+realization with the inserted leaf in the canonical deletion orbit;
+it does not establish universal necessity of this implementation.
+
+For E6 the classical split/count/code architecture can actually supply
+canonical prefixes and an exponent independent of the number of slots.
+Together with explicitly verified component closures it yields the
+qualitative graph index. We therefore treat that existence theorem as
+a fully worked-out adaptation and synthesis. The precise directed
+decomposition, restriction translations and sharp cost ledgers remain
+content to assess, but the absence of an identical older statement is
+not evidence of a new general indexing capability. The sparse bracelet
+analysis improves the explicit dense baseline. A shared-transfer
+evaluation of the older recurrence matches those numerical budgets
+under its stated algebraic interface, but an independent correct
+implementation of its anchored cells with those bounds remains
+unestablished. The scoped suffix-state obstruction and the classical
+periodic-omission corollary do not change the sparse bounds or exclude
+other aggregate counting adaptations. The high-level rank decomposition
+is already realized by the complete automaton construction.
+The compact-bit and mutable-array functional results are
+complementary resource syntheses. The $4k$ equality classification is a
+routine structural consequence for the specified reductions, retained
+for its explanatory use rather than as an independent novelty claim.
+
+\paragraph{Sharper generation bounds.}
+The general target of $O_k(n)$ full delay with $O_k(n)$ working words
+remains open within these constructions. The nearly linear theorem
+uses additional polylogarithmic space and does not impose weak
+connectedness. A more precise connected-case obstacle is now visible.
+The preferred-ray query in Appendix~\suppref{sec:de4-connected-rays} must
+compare fork candidates at many different lengths of one source chain.
+The proved batch lemma handles constant-size edits of a common host;
+it does not cover those unbounded unary extensions.
+
+A promising further primitive would share one long unary run among
+all candidates, together with the deletion of the actual canonically
+selected source leaf. Increasing a heavy child's size keeps it last in
+the size-first child order, suggesting short shared descriptions.
+The tied-source cases, complete parent comparison and resulting
+full-delay composition still require proof. We do not extend the
+connected theorem on the basis of this observation. Other unresolved
+generation contracts include strong connectivity, prescribed component
+count in the same small-space traversal, and uniform CAT under
+simultaneously supplied height and degree restrictions.
+
+\paragraph{Sharper indexing and implementation.}
+The parameter-independent polynomial degrees are explicit but
+conservative. Reducing them, or the parameter factor, is a separate
+algorithmic problem. So is indexing in an externally prescribed graph
+order. The background extension covers arbitrary tree and unicyclic
+components under $\kappa$, but does not address fixed net excess with
+unrestricted cancellation. The same-contract baselines above address
+qualitative adaptations of the older bracelet and kernel methods.
+The remaining bracelet comparison requires changing the counting
+organization, not just adding polynomially many deterministic match
+states to the literal canonical-suffix tree. Its exact residual repair
+has exponentially many states even for a fixed four-letter alphabet
+and one retained letter. Promising alternatives include aggregate
+symbolic recurrences or counting noncanonical words followed by a
+period or orbit correction. Such a construction must prove both the
+new semantic invariant and its numerical costs. The complete independent
+automaton proof used here already supplies one polynomial route.
+
+\paragraph{Implementation status.}
+The optimized nearly linear generator and a general-parameter graph
+index have not been implemented. Small reference implementations do not
+establish the quantitative time and workspace bounds; those claims rely
+on the explicit proofs and cost ledgers in the technical companion.
+The present paper states the main hypotheses, output contracts,
+conclusions and proof ideas, and its literature review explains the
+relevant prior answers independently of that companion.
+
+No formal proof-assistant verification is claimed.
+
+The supporting results have distinct roles. Appendix~\suppref{sec:linear-bit-functional}
+gives the linear-bit contract; Appendix~\suppref{sec:inplace-necklaces}
+supplies only the in-place support needed for its fixed-tree-multiset
+corollary. Appendix~\suppref{sec:rotation-adjacency-cat} proves actual-array
+CAT and its partial-function extension. Appendix~\suppref{sec:four-k-equality-restored}
+classifies every equality case of the stated $4k$ reduction bound.
+Their elementary primitives, generic generation frameworks and transferred
+binary-mapping counts are credited to earlier literature. The possible
+residual contributions concern the proved resource combinations;
+the reduction-specific equality characterization has an explanatory
+role. There is no separate priority claim for each numbered result.
+\label{page:main-end}

@@ -1,0 +1,236 @@
+\subsection{Worked examples of the two algorithmic interfaces}
+\label{sec:worked-interfaces}
+
+\paragraph{E4: which parent is being used?}
+The reduction forest and its projections are different search objects.
+The following names are explanatory; the appendices use $Q$ locally for
+the appropriate projected parent. The reduction parent $P$ also has a
+specified variant when both degree caps are imposed.
+The connected maps concern nonempty graphs and, when degree caps are
+imposed, positive caps; the zero-cap singleton cases are handled separately.
+\begin{center}
+\begin{tabular}{@{}P{.22\textwidth}P{.71\textwidth}@{}}
+\toprule
+Map & Domain and role \\
+\midrule
+$P$ & One canonical legal reduction of the current graph. It lowers
+vertex count and preserves excess. \\
+$Q_{\rm iso}$ & On isolate-free graphs: apply $P$, then remove isolated
+sinks. This consists of one or two original parent steps. \\
+$E$ & A preferred extension of a connected graph by one vertex,
+chosen so that $P(E(H))=H$. \\
+$\operatorname{Base}$ & Remove only preferred parent steps, in a
+batch, until the first member of the preferred ray is reached. \\
+$Q_{\rm ray}$ & On ray bases: $\operatorname{Base}(P(H))$.
+It may skip many original levels. \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of these maps is computable in $O_k(m+1)$ time on an $m$-vertex
+input. At target size $n$, an extremal child query in either projected
+forest costs $O_k((n+1)^2)$; the isolate projection has the sharper
+$O_k((m+1)^2)$ local bound.
+The full-delay proof needs that child bound as well as a fast parent.
+Projected depth counts projected edges, not removed vertices.
+
+\begin{example}[Two skipped reductions are one projected edge]
+Let $H$ be the two-vertex component $x\to y$, with $y$ a sink.
+The original reductions first remove $x$, then the isolated $y$.
+Thus $Q_{\rm iso}(H)$ is the empty graph: one projected edge removes
+two vertices. At target size five, $H$ represents one directed edge
+and three isolated sinks. The empty projected node represents five
+isolated sinks. Both are outputs; neither is merely a waiting state.
+This explains both the padding bijection and the need to maintain
+projected depth parity separately from vertex count.
+\end{example}
+
+\begin{example}[Contracting a long connected extension ray]
+Let $H(L,S)$ consist of one looped root and two directed pendant paths
+leading into it, of lengths $L\ge S\ge1$. Length counts vertices
+outside the root, so $|H(L,S)|=1+L+S$ and $e_+=0$.
+Use the uncapped source-chain extension. Starting from $H(5,2)$,
+batching reduces the uniquely longest chain to obtain $H(3,2)$.
+One final preferred-parent step yields $H(2,2)$, whose tied longest
+chains make it a base. Hence
+\[
+ \operatorname{Base}(H(5,2))=H(2,2),\qquad
+ E^3(H(2,2))\cong H(5,2).
+\]
+Moreover, $P(H(2,2))\cong H(2,1)$ and its base is $H(1,1)$.
+At target size eight these two bases represent different outputs:
+\[
+ H(2,2)\longmapsto H(5,2),\qquad
+ H(1,1)\longmapsto H(6,1).
+\]
+Symmetry of the two attachments makes the final equality test succeed
+in this example. In general a base can have a unique longest chain:
+when the lead is one, the test against $E(P(G))$ is still necessary.
+The projected search jumps between bases rather than walking all the
+unreported intermediate sizes. The example is also valid with indegree
+cap at least three; it does not illustrate the different cap-one branch.
+\end{example}
+
+\paragraph{E6: why a binomial coefficient replaces alphabet enumeration.}
+\begin{example}[Eight orbits and one numerical rank]
+Take two slots, with their swap acting on the tuple. Let the alphabet
+have grades
+\[
+ \mathcal A_0=\{z\},\qquad \mathcal A_1=\{a,b,c\},\qquad
+ \mathcal A_2=\{d,e\},
+\]
+ordered $z<a<b<c<d<e$. At total weight two the canonical tuples,
+in slot-lex order, are
+\[
+ (z,d),(z,e),(a,a),(a,b),(a,c),(b,b),(b,c),(c,c).
+\]
+There are two weak types. Type $11$ uses one letter twice; its
+multiplicity is two, so the letter must have weight one. It contributes
+three choices. Type $12$ uses distinct increasing letters. Grades
+zero and two contribute $1\cdot2$ choices; two letters from grade one
+contribute $\binom32=3$. Thus the count is $3+2+3=8$.
+The general interval DP makes the same choices segment by segment,
+using $\binom br$ even when a segment has exponentially many letters.
+
+To rank $(a,b)$, count first the two tuples with first letter below $a$,
+then the one tuple with first letter $a$ and second letter below $b$.
+Its rank is $2+1=3$. Unranking rank three chooses first letter $a$,
+leaves residual rank one, then chooses $b$. No rank of an expanded
+graph adjacency array is being computed here. Also, $(b,a)$ must first
+be canonized to $(a,b)$ before this prefix calculation.
+\end{example}
+
+\begin{example}[Vertex and edge types cannot be sorted independently]
+Use four binary slots, the first two of one type and the last two of
+another. A letter $0$ has weight zero and $1$ has weight one. Let
+\[
+ \Gamma=\{1,(1\ 2)(3\ 4)\}.
+\]
+At total weight two the canonical tuples are
+\[
+ 0011,\quad0101,\quad0110,\quad1100.
+\]
+The tuples $0101$ and $0110$ are inequivalent: swapping both pairs
+sends them to $1010$ and $1001$, respectively. Independently sorting
+each type would identify both with $0101$ and incorrectly lose one
+orbit. This is why a single group element must act on the entire
+joint weak type. It is precisely the coupling present between vertex
+and arc decorations of a kernel.
+\end{example}
+
+\begin{example}[Reversal and the declared signed order]
+Use the alphabet $\{a,b\}$, with $a<b$ and both weights one, and
+consider words of weight two.
+Reversal fixes $aa$ and $bb$ and interchanges $ab$ with $ba$.
+There are three orbits, since $(4+2)/2=3$. The signed construction
+orders fixed orbits before paired orbits within a weight grade.
+Its actual-letter order is consequently
+\[
+ aa<bb<ab<ba,
+\]
+where the last two letters have the same orbit token and opposite
+orientation bits. With one slot and a permitted reversal, the orbit
+representatives occur as $aa,bb,ab$. Ordinary word-lex order would
+instead give $aa,ab,bb$. Both are valid indexing orders, but they are
+different. For a nonloop kernel edge a reversal is permitted only when
+the same kernel automorphism reverses its endpoints; the slot cannot
+in general be quotiented by reversal on its own.
+\end{example}
+
+
+\begin{example}[A prefix cuts through a weight grade]
+\label{ex:prefix-grade-split}
+Consider two slots with their swap action and the size-first alphabet
+\[
+ \mathcal A_0=\{z\},\qquad
+ \mathcal A_1=\{a,b,c,d\},\qquad
+ \mathcal A_2=\{e,f\},
+ \qquad z<a<b<c<d<e<f.
+\]
+At total weight two there are twelve canonical tuples:
+\[
+ (z,e),(z,f),(a,a),(a,b),(a,c),(a,d),
+ (b,b),(b,c),(b,d),(c,c),(c,d),(d,d).
+\]
+To rank $(b,d)$, first count tuples whose first letter lies in $[z,b)$.
+For weak type $11$, the only choice is $(a,a)$, contributing one.
+For type $12$, the weight-zero letter $z$ can be followed by $e$ or $f$,
+contributing two. If the first letter has weight one, it must be $a$,
+and the second can be $b,c$ or $d$, contributing three.
+The first prefix query therefore returns $1+2+3=6$.
+
+The cutoff at $b$ has split the weight-one grade into the two segments
+$\{a\}$ and $\{b,c,d\}$. This is exactly the endpoint splitting in
+Lemma~\ref{lem:interval-dp}: the DP uses their cardinalities, one and
+three, without listing the grade. The second query fixes the first
+letter to $b$ and restricts the second to $[z,d)$; it counts
+$(b,b)$ and $(b,c)$. The zero-based rank is consequently $6+2=8$.
+Conversely, unranking eight skips six tuples before the first-letter
+block $b$ and two tuples within that block before choosing $d$.
+The zero-weight letter is harmless here because the number of slots
+is fixed; it is not a repeatable zero-weight component in a multiset.
+\end{example}
+
+\begin{example}[A prefix in the word-reversal oracle]
+\label{ex:reversal-prefix}
+Let $a<b$, both of weight one, and fix word length three with first
+letter $a$. This example uses reversal alone, not rotations or the
+bracelet quotient. In Lemma~\ref{lem:reversal-oracle}, the intervals
+for the outer pair are $I_1=\{a\}$ and $I_3=\{a,b\}$.
+There is one equal pair, $aa$, and one increasing pair, $ab$.
+Starting from comparison states $E=1,L=0$, the outer-pair step gives
+$E=z^2$ and $L=z^2$. The centre has two choices, so multiplying
+by $2z$ gives $E=2z^3$ and $L=2z^3$.
+
+The two fixed words are $aaa$ and $aba$. The two representatives of
+two-element reversal orbits are $aab$ and $abb$, with mates $baa$
+and $bba$. Thus the prescribed prefix yields two fixed letters and
+two paired-orbit representatives. Once the outer pair has entered
+state $L$, either centre letter is admissible: the first difference
+has already decided the comparison with the reversal. This is why
+the recurrence uses $LQ_{\rm all}+EQ_{\rm lt}$ rather than continuing
+to require increasing pairs after the comparison is decided.
+\end{example}
+
+\subsection{Why the indexing exponent stays independent of the parameter}
+\label{sec:oracle-guide}
+
+The word ``polynomial'' is not enough if a separate polynomial degree
+is allowed for every $k$. The following table records where the uniform
+degree comes from. For the directed rows, let $\Delta$ be the global
+indegree cap and $d$ a kernel vertex's indegree. Let $U_\Delta$ be the
+rooted-tree alphabet with at most $\Delta$ children at every vertex,
+and let $V_{\Delta,d}$ use this child alphabet but permit at most
+$\Delta-d$ children at its root. A negative root allowance gives an
+empty alphabet. The full constructions are in
+Appendices~\ref{sec:restricted-indexing} and~\ref{sec:forward-core-refinements}.
+
+\begin{center}
+\begin{tabular}{@{}P{.28\textwidth}P{.65\textwidth}@{}}
+\toprule
+Alphabet or operation & Why no growing-dimensional budget table is needed \\
+\midrule
+$U_\Delta$ trees & Counts use smaller trees and two coordinates:
+child weight and child count. Compute sizes in increasing order;
+decode only selected subtrees. \\
+$V_{\Delta,d}$ vertex letters & Varying $d$ changes a root cutoff,
+not the number of DP coordinates. \\
+$\operatorname{Seq}(V_{\Delta,1})$ arc letters & Sequence counting
+uses one total-weight coordinate. Trial letters remain numeric tokens. \\
+$\operatorname{Cyc}(V_{\Delta,1})$ components & The weighted threshold
+automaton uses an implicit alphabet. Positive cycle length is an outer
+loop of at most $n$ values; forbidding length one excludes loops. \\
+Partial-functional background & Its resource vector is
+(vertices, sinks, components), of constant dimension three.
+An outdegree profile is a kernel filter plus the sink counter. \\
+Undirected edge words & Reversal adds two comparison states.
+Total weight and an outer length loop handle the permitted lengths;
+the degree-capped tree alphabet is built separately. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The $O(k)$ slot types are combined by sequential convolution of arrays
+indexed by one total weight. Their individual weight budgets are never
+stored as an $O(k)$-dimensional index. The group and weak-type searches
+contribute the parameter-only factor. This explains the bound's form;
+the numerical time and space estimates are proved in
+Theorem~\ref{thm:slot-index} and the signed extension.

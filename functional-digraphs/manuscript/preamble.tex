@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+%
+\DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,mathtools}
+%
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{7mm}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+%
+\newcommand{\DocumentShortTitle}{Generation and indexing near functional digraphs}
+\makeatletter
+\def\ps@research{%
+  \def\@oddhead{\small\itshape\DocumentShortTitle\hfil\upshape\leftmark}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}%
+  \let\@evenfoot\@oddfoot
+  \let\@mkboth\markboth}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection}{}}
+\makeatother
+\pagestyle{research}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cyc}{\operatorname{Cyc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\setcounter{tocdepth}{1}
+\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\paragraph}{\Needspace{4\baselineskip}}{}{}
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{corollary}{\Needspace{5\baselineskip}}
+\BeforeBeginEnvironment{proof}{\Needspace{4\baselineskip}}

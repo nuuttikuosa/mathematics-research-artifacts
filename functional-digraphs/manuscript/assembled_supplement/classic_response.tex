@@ -1,0 +1,403 @@
+\subsection{Classical constructions and their exact consequences}
+\label{sec:clsresp-classical}
+
+Functional digraphs are a meeting point of tree generation,
+necklaces, multisets and word factorization. These connections
+substantially predate DPT~\cite{DPT2024}. This section identifies
+what they imply, including the required representation and cost model.
+A consequence proved here from old ingredients is distinguished from
+a theorem explicitly stated in an earlier publication.
+
+Every weak component of a functional digraph consists of one directed
+cycle with rooted in-trees attached to its vertices. Let $\mathcal T$
+be the class of unlabelled rooted trees, weighted by vertex count.
+At the level of isomorphism classes,
+\begin{equation}
+ \mathcal C=\operatorname{Cyc}(\mathcal T),\qquad
+ \mathcal F=\operatorname{MSET}(\mathcal C).
+ \label{eq:clsresp-specification}
+\end{equation}
+Here a cycle is quotiented by rotation, not reflection. Reversing an
+asymmetric cyclic tree word need not give an isomorphic digraph.
+Write $F_n=|\mathcal F_n|$.
+
+For generation, a visit exposes the current mutable representation.
+Writing a fresh $n$-entry copy at every visit costs $\Omega(n)$ and is
+charged separately. CAT means a complete run takes
+$O(n+\#\text{outputs})$ operations. Full delay includes the time before
+the first output and after the last. Indexing instead charges bit
+operations on potentially large integers. These are different contracts.
+
+\subsubsection{The mapping-pattern antecedent}
+
+The June 2003 cycle report of Mart\'inez and Molinero explicitly lists
+random mapping patterns in the form
+\eqref{eq:clsresp-specification}~\cite[Table~2, p.~5]{MM2003}.
+Its later pages combine multiset iteration with fixed-content
+necklaces and accommodate nested component iterators. The published
+cycle chapter and generic iteration framework are direct algorithmic
+antecedents, not merely counting identities.
+\cite{MM2004,MMGeneric2003,MM2005}
+Conventional representations are an explicit concern in Molinero's
+thesis, pp.~131--132; its cycle construction uses a component pool and
+an ordering word, pp.~144--146.~\cite{Molinero2005}
+Thi\'ery's implementation account also records unlabelled cycle,
+Lyndon-word and set iterators.~\cite[Chapter~3, Section~6]{thiery}
+Thus neither nesting nor mutable representations should be portrayed
+as absent from the older framework.
+
+Model questions remain before importing a simultaneous resource bound.
+The 2003 generic report excludes count-table preprocessing and
+construction of the first iterator state from its cost model; the
+thesis includes a first-object term but uses its stated
+structural-operation model.~\cite[Section~2.2]{MMGeneric2003}
+\cite[pp.~137--140]{Molinero2005}
+The final 2005 journal article was not available in full in this audit,
+so theorem numbers and conventions are not transferred to it from
+other versions.
+
+Conversely, an old rank field or unranking call proves no negative
+result. Local cursors, termination flags, copyable states and shared
+handles may replace such operations in a specialization. The cycle
+report already has delta-node updates. A fair comparison must charge
+physical copies, restricted restarts, active states and individual
+gaps; it cannot assume that an old abstract operation necessarily
+reconstructs an entire object. A broad claim that CAT generation of
+mapping patterns had not previously been considered therefore needs
+correction. The exact ordinary-word/full-delay/space contract requires
+a separate proof.
+
+\subsubsection{A pre-DPT quadratic-delay composition}
+
+The following deduction supplies such a proof at DPT's quadratic
+delay scale. It uses Beyer--Hedetniemi's tree iterator and the
+Sawada--Williams fixed-content successor, both published before DPT.
+\cite{BH1980,SW2021}
+This is a composition established here, not an attribution of the
+combined theorem to a source that does not state it.
+
+\begin{proposition}
+\label{prop:clsresp-old-quadratic}
+Connected and arbitrary functional digraphs on $n$ vertices can be
+generated up to isomorphism with $O(n^2)$ full delay and $O(n)$ words
+of $\Theta(\log(n+2))$ bits by composing these earlier algorithms.
+Numerical component ranks and counting tables are unnecessary.
+The order is the order of this construction.
+\end{proposition}
+\begin{proof}
+A rooted forest of size $s$ is a rooted tree of size $s+1$ with an
+auxiliary root removed. The Beyer--Hedetniemi level-sequence successor
+uses two backward scans and one suffix rewrite, hence $O(s)$
+worst-case time and $O(s)$ state; it is reproduced in Wright et al.,
+Section~3, p.~541.~\cite{WROM1986}
+The first and last sequences are explicit, so initialization and
+termination have the same bound.
+
+After deleting the auxiliary root, the canonically ordered root
+subtrees occupy contiguous blocks. Comparing adjacent blocks finds
+equal-tree runs in $O(s)$ time: every block is scanned at most twice.
+Give these runs local symbol names. For this content, the
+Sawada--Williams rule makes at most $s$ adjacent-swap attempts,
+each with an $O(s)$ necklace test, hence takes $O(s^2)$ worst-case
+time.~\cite[Equation~(2)]{SW2021}
+Start its cyclic order at the sorted word and finish when it returns
+there; a one-necklace content returns on the first step. Every forest
+has at least one necklace. Unique forest multisets and rotation
+classes prove completeness without duplicates or empty blocks.
+The connected iterator is explicit and copyable in $O(s)$ time
+and space.
+
+For a partition $n=\sum_s r_s s$, represent the $r_s$ components of
+size $s$ by a nondecreasing tuple of connected iterator states.
+Advance its rightmost nonfinal entry and copy the advanced state
+to the entries following it. This is combinations with repetition
+in iterator order; no numerical rank comparison is needed.
+Final-state tests, advances and copies in a carry cost $O(r_s s^2)$.
+Take products over the distinct sizes and enumerate outer integer
+partitions with a linear scan/rewrite successor.
+\cite{Kelleher2005}
+No factor is empty: every positive size has a directed cycle.
+Thus one full gap costs at most
+\[
+                 O\!\left(\sum_s r_s s^2\right)\le O(n^2),
+             \qquad \sum_s r_s s=n.
+\]
+All current states, one scratch state and the partition use $O(n)$
+words. Partition changes and explicit graph decoding cost $O(n)$.
+The same accounting covers initialization and exhaustion.
+\end{proof}
+
+This shows a direct polynomial-delay route among older ingredients.
+It does not show that the precise combined theorem was previously
+published, that this copied-state construction is CAT, or that it
+visits DPT's particular order.
+
+\subsubsection{Weighted necklaces and the word--multiset identity}
+
+Let $\mathcal A=\bigsqcup_{j\ge1}\mathcal A_j$ be a positive-weight
+alphabet with finite grades, and put
+$A(z)=\sum_{j\ge1}|\mathcal A_j|z^j$.
+Burnside's lemma gives the standard length-$K$, weight-$n$ count
+\begin{equation}
+ C_{n,K}=\frac1K\sum_{d\mid\gcd(n,K)}
+       \varphi(d)[z^{n/d}]A(z)^{K/d}.
+ \label{eq:clsresp-cycle-count}
+\end{equation}
+Weight and content are different restrictions. A content fixes
+each individual letter's multiplicity; weight permits many contents.
+A forest has at most $n$ distinct tree types, so its content is
+explicit even when the entire tree alphabet below size $n$ is
+exponentially large.
+
+A fixed-content CAT generator is classical.~\cite{Sawada2003}
+This total-work guarantee is distinct from the worst-case successor
+used in Proposition~\ref{prop:clsresp-old-quadratic}. Composing it
+with a forest iterator requires paying for new content arrays and
+equal-tree bookkeeping. Two CAT subroutines do not, merely by being
+nested, establish a CAT bound for their composition.
+
+The stronger word identity comes from Lyndon factorization and
+primitive cycle roots. The bijection between multisets of aperiodic
+cycles and words is classical.~\cite{DK1982}
+Related ornament formulations emphasize periodicity.
+\cite{Steinhardt2010}
+Fix a total order on $\mathcal A$. Every necklace has a unique
+primitive Lyndon root $L$ and exponent $r\ge1$. For each $r$,
+concatenate these roots, with their component multiplicities,
+in nonincreasing order. The resulting word $W_r$ has exactly this
+Chen--Fox--Lyndon factorization. Conversely, factor $W_r$ and
+replace each factor $L$ by the component $L^r$. This proves
+\begin{equation}
+ \operatorname{MSET}(\operatorname{Cyc}(\mathcal A))_n
+ \longleftrightarrow
+ \left\{(W_r)_{r\ge1}:\sum_{r\ge1}r\,\operatorname{wt}(W_r)=n\right\}
+ \label{eq:clsresp-cfl-bijection}
+\end{equation}
+at total weight $n$. The tuple is finitely supported. If $G_n$ counts
+the left-hand class for this alphabet, then
+\[
+                   \sum_{n\ge0}G_nz^n
+                     =\prod_{r\ge1}\frac1{1-A(z^r)}.
+\]
+The exponent $r$ records repetition of a primitive word, not cycle
+length. For example, with tree letters $a<b$ of weights $1,2$,
+$W_1=aba$ and $W_2=a$ factor as $(ab)(a)$ and $(a)$.
+They encode cyclic words $ab,a,aa$, of total weight six.
+
+The identity does not prescribe cheap updates. Here is a precise
+consequence for the rooted-tree alphabet, with enough of its proof
+to make that distinction concrete. For this statement order trees
+by size, then by their canonical Beyer--Hedetniemi level sequences.
+
+\begin{proposition}[A CAT word-code composition]
+\label{prop:clsresp-cfl-code}
+Representation \eqref{eq:clsresp-cfl-bijection} for functional
+digraphs has a count-free iterator using $O(n)$ words, total time
+$O(n+F_n)$ and $O(n)$ full delay. Its current code can be decoded
+into a target array in $O(n)$ additional time. CAT concerns the
+code, not repeated decoding.
+\end{proposition}
+\begin{proof}
+Let $t_s=|\mathcal T_s|$, and let $a_m$ count ordered forests of
+weight $m$. For each composition $s_1+\cdots+s_q=m$, iterate the
+product of the rooted-tree catalogues of these sizes.
+The complete Beyer--Hedetniemi run costs $O(s+t_s)$.
+Sizes one and two have one tree; $t_s\ge s-1$ for $s\ge2$,
+by the path and distinct broom trees. Keep one-object factors
+fixed. Each other factor's complete run costs a constant times
+its number of outputs.
+
+In their Cartesian product, complete runs of successive factors
+form a geometric tail, since every factor has at least two
+outputs. A composition therefore costs
+$O(m+\prod_i t_{s_i})$, including first and final operations.
+Summing gives $O(m2^{m-1}+a_m)$. The first values are
+$a_0,\ldots,a_5=1,1,2,5,13,35$, using
+$t_1,\ldots,t_5=1,1,2,4,9$. Concatenation gives
+$a_{5q+b}\ge35^q a_b$, $0\le b<5$: positive weights uniquely
+identify the cuts at cumulative weights $5,10,\ldots$.
+Since $35>2^5$, $m2^{m-1}=O(a_m)$. Ordered forests have
+complete-run cost $O(m+a_m)$.
+
+The vectors $(m_r)$ with $\sum_r r m_r=n$ are integer partitions.
+For each, iterate the ordered-forest catalogues of weights $m_r$.
+Weights zero and one have fixed factors. For $m\ge2$,
+$a_m\ge2^{m-1}\ge m$, so the same product argument costs
+$O(n+\prod_r a_{m_r})$. As $p(n)\le2^{n-1}$,
+$n2^{n-1}=O(a_n)$ by the preceding bound, and $a_n\le F_n$,
+total time is $O(np(n)+F_n)=O(n+F_n)$.
+Every block is nonempty. Sizes reset or advanced in a carry sum
+to at most $n$, giving linear full delay and space. Only levels,
+indices and sizes bounded by $O(n)$ are stored; counts occur solely
+in the analysis.
+
+To decode, assign ordered integer names to the current tree codes
+by linear integer-string sorting, or by a linear integer suffix
+array followed by size bucketing.~\cite{KSB2006}
+Their total length is $O(n)$. Apply Duval factorization to the
+row words.~\cite{Duval1983}
+Expand each factor in row $r$ into $r$ copies and connect roots
+cyclically. Exactly $n$ vertices are created, so decoding is linear.
+\end{proof}
+
+This product argument uses runs starting at the first object,
+not arbitrary suffixes of a CAT iterator. Linear decoding at
+every visit does not preserve a CAT total for adjacency arrays.
+Maintaining actual targets needs another argument: physical tree
+occurrences must remain identified, cycle-closing arcs must be
+changed, and periodic copies must be charged.
+Linear total Lyndon-factor changes over rotations occur in
+Badkobeh et al.'s 2024 paper and its 2026 extension.
+\cite{BBK2024,BBIK2026}
+They are an ingredient, not a theorem about the entire nested
+functional-graph traversal. General deamortization also requires
+its incremental or subinstance hypotheses; a final complete-run
+CAT bound alone does not supply them.~\cite{CS2026}
+
+\subsubsection{Polynomial indexing: a closure with real hypotheses}
+
+Generation and indexing are distinct. The polynomial-bit consequence
+below does not generate all smaller trees, components or graphs.
+Its ingredients include large-alphabet necklace indexing, threshold
+automata and weighted counting.
+\cite{KKS2016,KRR2016,Adamson2021}
+Sections~\ref{sec:weighted-cycle-oracle}
+and~\ref{sec:indexing-composition} give the full oracle construction
+and its recursive application; the argument here identifies the
+connection with earlier methods.
+
+Assume the positive-weight grades $\mathcal A_j$ have polynomial-bit
+count/rank/unrank oracles, with polynomial count and encoding lengths
+up to weight $n$. Order letters by weight, then grade rank. Each grade
+is an ordinal interval, permitting aggregate threshold counts without
+listing letters. Positivity bounds every word length by $n$.
+
+A concrete route is a weighted adaptation of Kopparty--Kumar--Saks'
+large-alphabet construction, Section~2.2.5.~\cite{KKS2016}
+Encode an ordinal in $b=\max(1,\lceil\log_2 Q\rceil)$ bits, with
+$Q=\sum_{j\le n}|\mathcal A_j|$. A trie of the $O(n)$ weight-interval
+boundaries determines its weight with polynomially many states;
+reject ordinals at least $Q$, add an accumulated-weight counter,
+and reject overflow.
+Rotations remain rotations by whole $b$-bit letters: their
+construction retains bit-position residues for this alignment.
+Intersect the threshold program with the weight counter, retaining
+the periodic-word corrections. A $d$-fold repetition has root weight
+$n/d$, and a nonintegral target contributes zero. The resulting
+program is polynomial in $n$, the length and $b$. Binary-search
+unranking uses numerical tokens and decodes only final letters.
+
+The alignment matters: binary encodings $a=00,b=01,c=10$ send the
+distinct letter necklaces $ab,ac$ to $0001,0010$, which are equivalent
+under arbitrary bit rotation but not under two-bit-block rotation.
+An unrestricted binary-necklace quotient would therefore be wrong.
+
+This is a closure deduction from old methods, not a new general
+necklace-indexing principle. Adamson's weighted and Diophantine
+algorithms use an explicit finite alphabet; substituting exponentially
+many tree symbols into a bound polynomial in alphabet size would not
+prove the same conclusion.~\cite[Chapter~7]{Adamson2021}
+The corrected KRR extended manuscript is the version used in our
+comparison; the present deduction does not use its formerly incorrect
+de Bruijn word-location argument.~\cite{KRR2016}
+
+The multiset closure is particularly transparent. Let $b_j(L)$ count
+weight-$j$ letters whose ordinal is at least $L$. Then
+\begin{equation}
+ M(R,L)=[z^R]\prod_{j=1}^{R}(1-z^j)^{-b_j(L)}.
+ \label{eq:clsresp-mset-tail}
+\end{equation}
+Each factor has coefficient $\binom{b_j(L)+h-1}{h}$ at $z^{jh}$,
+with $h\le R/j$. Its upper argument may be exponential, but the
+integer bit lengths and lower arguments are polynomial.
+For a sorted multiset's next letter $x\ge L$, precisely
+$M(R,L)-M(R,x)$ continuations begin with a smaller letter.
+These differences give rank; monotone numerical searches give
+unrank. No explicit alphabet catalogue is used.
+
+Apply this first to
+\[
+            t_s=[z^{s-1}]\prod_{j<s}(1-z^j)^{-t_j}.
+\]
+Only smaller tree counts occur. A tree is ranked through its root's
+multiset of subtrees. Actual children are recursively decoded only
+after their numeric tokens are selected, so there are $O(n)$ actual
+recursive calls rather than calls at every search trial.
+Then apply the cycle closure to $\mathcal T$, and the multiset
+closure to its components. The bounds $t_s\le4^s$ and $F_s\le s^s$
+ensure polynomial count bit lengths throughout. Thus trees, connected
+functional graphs and arbitrary functional graphs admit
+polynomial-bit count/rank/unrank in these specified recursive orders.
+Rooted-tree indexing also has direct predecessors.
+\cite{MSN2019}
+
+This does not index DPT's reverse-search visiting order or imply CAT,
+linear delay or linear word space. Resource-marked versions require
+another check: a fixed number of counters gives a polynomial table,
+whereas a number growing with a parameter may introduce
+$n^{\Theta(k)}$ work.
+
+\subsubsection{Restrictions and Gray transitions: the metric matters}
+
+Height and degree restrictions on rooted trees are classical.
+\cite{Li1996,LR1999}
+Their use for functional graphs must account for the cycle root:
+an indegree cap $D$ permits $D-1$ tree children there and $D$
+children at a noncycle vertex. Fixed-grammar constants are not
+automatically uniform when height, degree and the exact number
+of forest roots are all supplied as input.
+
+One restriction has a direct old solution. A component of cycle
+length $K$ and depth at most one is a cyclic sequence of stars of
+sizes $s_1,\ldots,s_K$. The map
+\[
+       (s_1,\ldots,s_K)\longmapsto
+       10^{s_1-1}10^{s_2-1}\cdots10^{s_K-1}
+\]
+is a bijection with binary necklaces of length $n$ and density $K$.
+Fixed-density CAT generation therefore gives code-level CAT for this
+class.~\cite{RS1999,SW2013}
+An additional indegree cap is the cyclic zero-run bound $D-1$.
+Intersecting two known CAT classes is not automatically CAT, and
+maintaining a star adjacency representation still needs a cost proof.
+
+Likewise, a Gray code requires a stated edit metric. Arbitrary
+transpositions, linear or circular adjacent transpositions, prefix
+shifts and changed graph targets are different operations.
+Wang--Savage's fixed-density necklace Gray code uses transpositions;
+it is not a circular-adjacent-swap theorem.~\cite{WS1996}
+When one symbol occurs once, anchoring it identifies the remaining
+necklace with a multiset word, hence a linear extension of disjoint
+chains. Pruesse--Ruskey then gives a cyclic at-most-two-adjacent-swap
+CAT listing after preprocessing.~\cite{PR1994}
+This is a short application of their theorem, not a new necklace
+Hamiltonicity result.
+
+More generally, Sekanina's tree-cube mechanism supplies a cyclic
+ordering with at most three tree edges between successive vertices
+of a finite connected change graph.
+\cite{Sekanina1963,Sekanina1971}
+Choose a spanning tree. One alternating traversal outputs even-depth nodes on entry and
+odd-depth nodes on exit. But an exponentially large class graph is
+not an explicit input graph: efficient parent/child queries and
+a space analysis remain necessary.
+
+For functional graphs, redirecting a nonself target to its own
+source decreases the number of nonself targets. Choosing this
+operation on a canonical representative gives an invariant parent
+with the all-self-loop class as its unique root. A parent edge can
+be realized on the current labelled array by testing redirections.
+The classical traversal can therefore be lifted without replacing
+that live array by a freshly relabelled canonical one. Its final
+parent step restores the unique all-self-loop array, supplying exact
+labelled cyclic closure. This is a concrete application of an old
+mechanism; its query costs must be proved before asserting a delay.
+
+Fleischner's square theorem requires two-connectivity.
+\cite{Fleischner1974}
+The entire one-target functional class graph does not satisfy it:
+the all-self-loop class has only one neighbour when $n\ge2$.
+A two-target cyclic listing consequently needs a separate structural
+argument and a consistent labelled lift. Neither CAT alone nor a
+quotient-distance statement supplies those conclusions.
+

@@ -1,0 +1,233 @@
+\subsection{Linear delay and the prescribed DPT representation}
+\label{sec:linresp-baseline}
+
+Two improvements should be kept separate. A generator can use less time
+between outputs, and a supplied graph can be converted more efficiently
+to a prescribed output representation. The latter is relevant here because
+DPT's disconnected representation orders equal-sized components by their
+\emph{generation order}, rather than by an ordinary lexicographic comparison
+of their codes. Neither improvement establishes a new general principle of
+constant-amortized-time generation.
+
+Throughout this section, a word holds $\Theta(\log(n+2))$ bits. Time and
+space bounds include preprocessing and temporary indices. \emph{Full delay}
+includes the time before the first output, between successive outputs,
+and from the last output to termination. An explicit output has $O(n)$
+integer entries; its materialization is charged. The bounds below use
+$O(n)$ \emph{words}, not $O(n)$ bits. The empty graph is handled directly.
+
+\subsubsection{Fixing the order before comparing algorithms}
+
+A rooted tree has DPT code
+\[
+ C(T)=\bigl(|T|,C(T_1),\ldots,C(T_d)\bigr),
+ \qquad C(T_1)\le\cdots\le C(T_d),
+\]
+where comparison is numerical lexicographic comparison. The code has
+exactly $|T|$ entries. Thus different tree codes cannot be proper prefixes
+of one another. For example, the three-vertex star has code $(3,1,1)$,
+which precedes the path code $(3,2,1)$. A connected functional digraph is
+a directed cycle of such trees, represented by its least rotation.
+
+For the \emph{original DPT order} we fix the convention of
+Figure~2 in the supplied author version of~\cite{DPT2024}:
+try left merges $L_i$ in increasing $i$,
+then right merges $R_i$ in increasing $i$, retaining a child at its first
+occurrence. The root is the pure directed cycle. The alternating traversal
+outputs even-depth nodes on entry and odd-depth nodes on exit.
+Its Definition~14 then orders components first by size and, within a size,
+by this connected generation order, allowing repetitions.
+
+This convention matters. The elementary linear child scan in
+Section~\ref{sec:elementary-linear} uses a different, position-based child
+order. Its delay guarantee does not alone identify the original stream.
+Conversely, normalizing a graph's component representation does not reorder
+the stream produced by a generator.
+
+\subsubsection{A linear-word baseline from published string operations}
+\label{sec:linresp-derived-baseline}
+
+The broad linear-delay bound has a short alternative derivation from DPT
+and an older string index. This is a \emph{derived combination}; neither
+publication is being credited with explicitly stating the combined graph
+theorem. Kociumaka's index preprocesses a length-$O(n)$ text over a
+polynomial integer alphabet in $O(n)$ time and words. For words formed by
+concatenating $h$ substrings of this text, it supports comparison in $O(h)$
+time and minimum rotation in $O(h^2)$ time
+\cite[CPM version, Theorem~1, Observation~18 and Theorem~23]{Koc2016}.
+
+\begin{proposition}[Original-order linear queries and full delay]
+\label{prop:linresp-original-delay}
+The original DPT connected order admits first/last-child and
+next/previous-child queries in $O(n)$ time and $O(n)$ words, with no
+pre-existing index. Consequently its connected and disconnected listings
+have $O(n)$ full delay. Connected successor and predecessor are stateless;
+the same holds for disconnected inputs already in the corresponding
+multiset-product representation.
+\end{proposition}
+
+\begin{proof}
+Flatten a component into
+$P=0C(T_1)0C(T_2)\cdots0C(T_q)$, of length at most $2n$.
+The delimiter $0$ is smaller than every tree-code entry. Minimum rotations
+start at delimiters, and their comparisons agree with comparisons of tree
+sequences, by prefix-freeness. Append to $P$ all adjacent size sums, the
+sizes of root remainders after deleting their last children, and the
+supplied child code if this is a sibling query. This is one length-$O(n)$
+text over $\{0,\ldots,n\}$. Record root intervals, last-child intervals,
+and the first nontrivial root in linear time, then build the index once.
+
+Merging adjacent trees $A,B$ replaces their codes by
+$(|A|+|B|)\,C(A)[1:]\,C(B)$, or its right-merge analogue.
+The complete candidate is therefore a constant number of indexed
+fragments. Three constant-time tests suffice: the appended child must
+follow the host's previous last child; the candidate must equal a minimum
+rotation; and its DPT parent must equal $P$. Equality with a minimum
+rotation, rather than a particular returned rotation index, handles
+periodic ties. For the last test, the first nontrivial tree is either
+the new merge or the old first nontrivial tree. Splitting its last child
+uses only stored intervals and one stored remainder header. Ordering
+the two parts and substituting them again gives a constant-fragment word.
+The split is already canonical by Proposition~\ref{resp:parent-repair}.
+
+Scan the $2(q-1)$ candidates in the specified order. An accepted merge
+occurs at the child's first nontrivial root, so its position is unique;
+the two orientations coincide only for $A=B$, when the left one is kept.
+For a sibling query, constant-time equality tests locate the supplied
+child and the adjacent accepted candidate. Only the selected result is
+materialized. Thus both successful and unsuccessful queries cost $O(n)$.
+
+Depth is $n-q$. The alternating successor/predecessor rule uses constantly
+many parent and child queries (Lemma~\ref{lem:elem-alternating}). For
+disconnected graphs, one product carry queries and resets components
+whose total size is at most $n$. A partition change also costs $O(n)$;
+every size partition has a nonempty product because every positive size
+has a pure cycle. This covers initialization and exhaustion as well
+(Proposition~\ref{prop:arbitrary-cursor}).
+\end{proof}
+
+This argument preserves the specified all-$L$-then-all-$R$ order, but its
+linear background index prevents an $O(1)$-auxiliary-word or linear-bit
+conclusion. The elementary scan has a separate role: its local structure
+avoids that index. A string-index reduction and an elementary small-space
+implementation should not be conflated.
+
+\subsubsection{Linear normalization into the original component order}
+
+\begin{theorem}[Prescribed-order normalization]
+\label{thm:linresp-normalization}
+An arbitrary supplied functional digraph on $n$ vertices can be converted
+to the preceding version of DPT Definition~14 in deterministic $O(n)$ time
+and $O(n)$ working words. The algorithm recovers the relative generation
+order of its supplied components. It computes neither absolute generation
+ranks nor intervening components.
+\end{theorem}
+
+\begin{proof}[Proof strategy and complete size bounds]
+First convert the in-trees to DPT codes and assign integer ranks preserving
+their exact order. This takes linear time by the depth-layer construction
+of Lemma~\ref{lem:rl-dpt-forest-conversion}: compress subtree sizes within
+each depth, then sort signatures consisting of the size rank followed by
+the already ranked children. The total signature lengths and local
+alphabet sizes sum to $O(n)$, so integer-string sorting is linear.
+Least rotation of each cycle's tree-rank word fixes its starting point.
+
+The remaining task is to compare components in a traversal order without
+performing that traversal in full. Keep only their ancestor paths.
+Three bounds make this operation linear.
+
+\emph{First, tree forms need not be copied.}
+For a vertex $v$ with sorted children $T_1,\ldots,T_d$, let $R(v,j)$
+retain just its first $j$ children, $0\le j\le d$. Its code is a new
+size header followed by a prefix of the original body at $v$; its split
+is $(R(v,j-1),T_j)$. These forms contain every tree produced by repeated
+DPT parent steps. If the supplied forest has $q$ roots, their number of
+\emph{occurrences} is
+\[
+ \sum_v(\deg(v)+1)=2n-q\le2n.
+\]
+For the star code $(3,1,1)$, the forms are $(1),(2,1),(3,1,1)$:
+the bodies are stored prefixes, not separate copied trees.
+
+Concatenate the original code words and build a linear-time integer
+suffix array, LCP array and constant-query range-minimum structure
+\cite{KSB2006,BFC2000}. Sort forms by
+$(\text{size},\text{body-suffix rank})$ using integer radix passes.
+For equal sizes, consecutive equal bodies are detected by an LCP of
+at least $\text{size}-1$. This assigns the exact DPT ranks in $O(n)$
+time; comparisons are bounded by the stored body lengths, so a suffix
+continuing into the next original tree causes no ambiguity.
+
+\emph{Second, expand occurrences before identifying duplicates.}
+Represent an ancestor by $(m,r,L)$: component size $m$, leading singleton
+count $r$, and a persistent list $L$ of the remaining tree ranks.
+Splitting the first nontrivial tree creates at most two list cells and
+shares the unchanged tail. Remove leading singleton cells into $r$.
+No rotation is required after a parent step. A component occurrence of
+size $m$ and cycle length $q'$ has exactly $m-q'$ parent steps.
+Summed over all supplied occurrences, there are at most $n$ steps,
+at most $n$ initial cells and at most $2n$ new cells. Every removed cell
+is charged to its insertion on that occurrence's path. Thus even
+duplicate components cause only $O(n)$ raw work and storage.
+
+Assign equal identifiers to equal persistent lists in a batch. Group
+cells by their list lengths. One global radix sort of
+$(\text{length},\text{head rank})$ compresses the head alphabet separately
+within each length. At length $d$, counting-sort the pairs
+$(\text{head rank},\text{tail equality rank})$.
+If $N_d$ cells have length $d$, this costs
+$O(N_d+N_{d-1}+1)$, summing to $O(n)$. Tails are shorter and already
+identified. Finally identify equal state triples $(m,r,L)$ by radix
+sorting. This is the offline equality lemma
+\ref{lem:batch-cons-identification}; no expanded list strings, arbitrary
+precision identifiers or hash-table assumptions are hidden in the bound.
+
+\emph{Third, recover only the required traversal order.}
+For a child with $r$ leading singleton trees, write its unmerge as
+root remainder $A$ and last child $B$. Its inverse-edge key in the
+original child order is $(0,r+1)$ if $A\le B$ and $(1,r+1)$ otherwise.
+Sort retained edges by parent and this key, removing duplicate edges.
+Traverse the retained ancestor closure in the alternating order,
+emitting only supplied components, with their multiplicities. Pruning
+subtrees without supplied components changes neither retained depth
+parity nor their relative entry/exit order. All coordinates and all
+collections are of size $O(n)$; radix sorting, traversal and final
+serialization are linear. Full implementation details appear in
+Theorem~\ref{thm:dpt-linear-original-normalization} and its preceding
+ancestor construction.
+\end{proof}
+
+In particular, an arbitrary target-array input can first be normalized
+and then passed to the \emph{original-order} stateless cursor, still in
+$O(n)$ time and words. The same conclusion must not silently use the
+different elementary child order. Nor does the theorem supply numerical
+ranks: it orders only the components actually present in the input.
+
+\subsubsection{What this improves, and what it does not}
+
+Linear functional-graph isomorphism is old: Hedetniemi and Beyer's report
+gives the unicyclic result and its functional-graph extension
+\cite[Theorem~6 and Section~5]{HB1980}. Garc\'ia Zapata and
+Rico-Gallego also state a linear-time complete conjugacy signature
+\cite{GZRG2021}; our source audit obtained its publisher abstract,
+not its full proof, and infers no space bound or prescribed-order result
+from it. The narrower issue addressed above is a particular enumerator's
+relative order, not the first linear canonical signature.
+
+Likewise, fixed-content necklace CAT generation and generic iteration
+using cycles, multisets and products predate DPT
+\cite{Sawada2003,MM2004,MM2005}. The natural
+decomposition into cycles of rooted trees and multisets of components
+is therefore not a new CAT principle. One must still state what an output
+exposes, what state an iterator stores, and whether a bound concerns total
+time or every gap. In particular, applying a linear normalizer afresh to
+each of $F_n$ outputs costs $O(nF_n)$; it preserves linear full delay,
+but does not by itself preserve CAT total time or linear-bit workspace.
+
+The defensible contribution here is therefore a precise, independently
+checkable implementation of the prescribed-order interface and its linear
+resource bound, together with a clear comparison to the derived
+string-index baseline. The literature review does not establish priority
+for that exact interface. Succinct space and stronger maintained-output
+bounds require additional representations and proofs; they do not follow
+merely by converting every output.

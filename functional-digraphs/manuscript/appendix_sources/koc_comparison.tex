@@ -1,0 +1,144 @@
+\section{An alternative linear DPT scan from substring queries}
+\label{sec:koc-dpt-comparison}
+
+This section explains why the broad $O(n)$-delay, $O(n)$-word bound
+should not carry the main novelty claim. The DPT candidate list has
+only $O(n)$ members. Each candidate changes a constant number of
+substrings of the parent code. A published data structure can test
+these virtual words after one linear preprocessing step. This is a
+derived combination of~\cite{DPT2024,Koc2016}, not a claim that either
+paper explicitly states the combined result.
+Accordingly this section is a strengthened prior-art comparison,
+with a proof of the composition. It does not certify that the
+composition was previously published, and its bound should not be
+presented as a newly discovered general delay guarantee.
+
+A \emph{fragment} is a substring specified by its two endpoints in
+one fixed text $X$. An $h$-fragment word concatenates $h$ such
+substrings without copying their contents. For polynomially bounded
+integer alphabets, Kociumaka constructs a deterministic linear-size
+index in linear time~\cite[CPM version, Theorem~1]{Koc2016}. Its fragment operations
+compare two $h$-fragment words in $O(h)$ time and find a minimum
+rotation of an $h$-fragment word in $O(h^2)$ time
+\cite[CPM version, Observation~18 and Theorem~23]{Koc2016}. We use these established
+operations only for bounded $h$. The index occupies words, not bits.
+Constant-size fragment descriptions are not constant auxiliary space:
+the background index remains linear in the text length. It is rebuilt
+for each query on a new parent, and that construction time is included.
+
+\begin{proposition}[Original-order DPT child queries]
+\label{prop:koc-dpt-queries}
+On the deterministic word RAM with $\Theta(\log(n+2))$-bit words,
+first/last-child and next/previous-child queries in the original DPT
+order (increasing $L_i$, then increasing $R_i$) take $O(n)$ time and
+$O(n)$ working words. The input is a canonical connected code of size
+$n$; a next/previous query additionally receives one of its actual
+children. No previously constructed index is required.
+\end{proposition}
+
+\begin{proof}
+Write the parent as $C=(T_1,\ldots,T_k)$ and flatten it as
+\[
+ P=0\,\operatorname{code}(T_1)\,0\,\operatorname{code}(T_2)
+       \cdots0\,\operatorname{code}(T_k).
+\]
+The zero delimiter is smaller than every tree-code entry. A minimum
+rotation starts at a delimiter, and comparisons of these rotations
+agree with comparisons of the root-tree sequences: distinct tree
+codes are prefix-free, since their first entries specify their lengths.
+The length of $P$ is $n+k\le2n$.
+
+In one linear scan record the interval of each root code, the interval
+of its last child if present, and the first nontrivial root. Immediate
+children are found by jumping by their subtree-size headers; the
+total number of visited children is at most $n$. Form the base text
+$X$ by appending to $P$ the adjacent sums $|T_i|+|T_{i+1}|$ and the
+residual headers $|T_i|-|\operatorname{lastchild}(T_i)|$. Append the
+supplied child word too if this is a sibling query. These texts and
+metadata have total length $O(n)$ over $\{0,\ldots,n\}$. Build the
+index once on $X$.
+
+Consider adjacent trees $A,B$. The left merge has code
+\[
+ (|A|+|B|)\;\operatorname{code}(A)[1:]\;
+                  \operatorname{code}(B),
+\]
+where $[1:]$ deletes the old size header; the right merge interchanges
+$A,B$ in this formula. Together with the unchanged prefix and suffix,
+this is at most five fragments of $X$. Even a chain with many vertices
+is described by the same bounded number of endpoints.
+
+There are three tests. First, the local tree order is valid exactly
+when the old last child of the host tree is at most the appended tree,
+with no condition for a trivial host. This is one substring comparison;
+all other child lists are unchanged. Second, find a minimum rotation
+of the candidate and compare it with the candidate itself. Equality
+is the correct test: a periodic word can have several minimum shifts,
+so insisting that a returned shift equal zero would be incorrect.
+The returned rotation is itself a constant-fragment word.
+
+Third, compute the candidate's DPT parent virtually and compare it
+with $P$. The candidate's first nontrivial root is either the new merge
+or the old first nontrivial root, decided from the two stored indices.
+In the first case, the last child is precisely the appended tree,
+so the unmerge recovers old $A,B$. In the second case, its last child
+is an unchanged substring and its root remainder is its old body
+prefix with the precomputed residual size header. Order the two
+detached parts by a constant-fragment comparison and substitute them
+at this root. The full parent is still a bounded-fragment word (at
+most ten fragments suffice), so its equality with $P$ costs $O(1)$.
+The fact that this unmerge is already canonical is DPT's parent
+lemma, not an additional rotation assumption.
+
+Each test therefore costs $O(1)$ after the common preprocessing.
+Scan the $2(k-1)$ candidates in the specified original order and omit
+the duplicate $R_i$ when $A=B$. No other accepted duplicates occur.
+Indeed an accepted merge must be at the child's first nontrivial
+root: otherwise unmerging an earlier unchanged root would strictly
+decrease the first differing size header and could not return $C$.
+This identifies the merge position uniquely. At that position, equal
+valid left and right merges have equal last-child codes, forcing $A=B$.
+
+For a sibling query, find the supplied child by equality with its
+appended word and take the next accepted candidate; reverse the scan
+for a previous-child query. Finding its position does not compare
+copied length-$n$ words at every trial. Materialize only the selected
+result, in $O(n)$ time. The metadata, one index and a constant number
+of output buffers take $O(n)$ words. The cases $k=1$, a pure cycle,
+and unsuccessful queries satisfy the same bound.
+\end{proof}
+
+\begin{corollary}[A derived linear-word alternative]
+\label{cor:koc-dpt-delay}
+The original DPT alternating connected listing has $O(n)$ full delay
+and stateless $O(n)$ successor/predecessor using $O(n)$ words. Its
+disconnected multiset-product listing has the same full-delay and
+space bounds when represented in its corresponding component order.
+\end{corollary}
+\begin{proof}
+The parent takes $O(n)$ time and depth parity is $(n-k)\bmod2$.
+Lemma~\ref{lem:elem-alternating} uses only constantly many parent,
+child and sibling queries, each covered by the proposition. The pure
+cycle initializes the listing in $O(n)$ time. In the disconnected
+product, the component sizes touched by one carry and reset sum to
+at most $n$; a partition change also takes $O(n)$ and leads to a
+nonempty block. These facts also bound exhaustion.
+\end{proof}
+
+The fragment-index algorithm uses $O(n)$ working words and preserves
+the original child order: all $L_i$ followed by all $R_i$, each in increasing
+$i$. It establishes neither constant auxiliary space nor $O(n)$ working bits.
+The four-target realization in Proposition~\ref{prop:elem-four-targets}
+instead concerns the position order
+$D_1,\ldots,D_{r-1},L_r,R_r,L_{r+1},R_{r+1}$.
+That proof therefore supplies no four-target guarantee for the original-order
+listing established here. The elementary threshold remains useful because
+it avoids the linear background index and limits full candidate tests to
+a constant number.
+
+The accompanying fragment experiment checks all $26{,}880$ connected
+classes through size twelve against an independent inverse-parent
+universe. It materializes the queried words deliberately. Thus it
+checks the reduction's headers, endpoints, periodic comparisons and
+accepted-child sets; it is not an implementation of Kociumaka's index,
+a timing proof, or evidence of bibliographic priority.

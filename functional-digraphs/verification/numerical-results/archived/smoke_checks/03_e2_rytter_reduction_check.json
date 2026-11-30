@@ -1,0 +1,13 @@
+{
+  "test": "overnight_20261127/archived_candidates_audit_20261129/e2/rytter_reduction_check.py",
+  "script_sha256": "5203ebe524d919ad3a2383e5affef29f5efa7ba350d0b2dfb70ee3b5db165a1a",
+  "status": "PASS",
+  "external_nonstdlib_modules": [],
+  "loaded_package_modules": {
+    "run_checks.py": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f"
+  },
+  "seconds": 3.5363,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "isolated": true,
+  "no_site": true
+}

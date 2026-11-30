@@ -1,0 +1,23 @@
+{
+  "test": "overnight_20261127/archived_candidates_audit_20261129/e3/independent_e3_audit.py",
+  "script_sha256": "da4b80d3c3cae0cbf841fad708794a7e71fc87316a42517cbdc613df7e47dffd",
+  "status": "PASS",
+  "external_nonstdlib_modules": [],
+  "loaded_package_modules": {
+    "run_checks.py": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f",
+    "overnight_20261127/linear_implementation/cfl_adjacency_cat.py": "6350aaf546c00397bd921254f4371b291e4d539c71498146bea08848620bca6d",
+    "overnight_20261127/linear_implementation/cfl_all_functional_cat.py": "cc0758ca2651245d20505833106e99c43b5845f6fca302c119b059eebc51c357",
+    "overnight_20261127/linear_implementation/fixed_content_linear.py": "ea0965e32bfd53f824519d026148d3a6fb3bde24a236a4fa4a043210d3be4072",
+    "overnight_20261127/linear_implementation/functional_digraphs.py": "af3c8edcc453d071775b94421f06ab7be07f8870763788a4b732cafca6131879",
+    "overnight_20261127/bounded_extra_arcs/linear_sparse_canon.py": "a8b2265bd72e31f5704bf14edc5c0f4f138930b0de849453c7c811afc5d4afdd",
+    "overnight_20261127/linear_string_index.py": "a6f996dd18038d2aaf26f7d3a9580c9130f556abfa36384308a36abce906195d",
+    "overnight_20261127/linear_implementation/partial_adjacency_cat.py": "afd8c7561074401b00a18db135826b6ba4cbac038d6ebb5699b0b87467a0136a",
+    "overnight_20261127/linear_implementation/rotation_wiring.py": "aba8b0d6fa937a0c1f66527205404bf8af6bd0c3a5a24ff721df087dc6cfbbd5",
+    "overnight_20261127/bounded_extra_arcs/sparse_canon.py": "5890a65583f918fc0491884c459128505afe2b268d2f42b20a22fcad5a67dd91",
+    "overnight_20261127/linear_implementation/weighted_word_dfs.py": "6818b988fe16119e56b9a49a4fb4feb111613bfa619c60375278b14c56cd16fa"
+  },
+  "seconds": 7.465,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "isolated": true,
+  "no_site": true
+}

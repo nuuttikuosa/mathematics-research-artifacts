@@ -1,0 +1,84 @@
+%
+\section*{Reading guide and conventions}
+
+This proof companion supports \emph{Generation and indexing near functional
+digraphs}. Sections~\mbox{S-A--S-H} and their theorem references are local to
+this document. References prefixed M- point to the separate main note.
+Each document has its own bibliography. Research history, reviewer
+correspondence and raw test records are supplied separately.
+
+The companion can be read by topic. For the generation result (E4),
+start with the reductions in S-B and the worked search-tree example in
+S-G, then follow the construction in S-C. For the indexing result (E6),
+read the weighted-alphabet interfaces in S-D before the finite-slot
+construction in S-E and its undirected extension in S-F. The numerical
+ranking example in S-G illustrates how these interfaces fit together.
+S-H supplies the detailed literature comparisons and the precise scope
+of the answers to the original paper.
+
+\paragraph{Algorithmic vocabulary.}
+Generation lists one representative of each isomorphism class. Ranking
+assigns an object its position in a prescribed order; unranking recovers
+the object from that position. An \emph{oracle} is a specified subroutine
+whose input, output and cost are stated explicitly. An \emph{implicit
+alphabet} supplies such subroutines for its letters without listing all
+letters. An \emph{output fibre} is the collection of outputs associated
+with one search state. Its nonemptiness matters when bounding the time
+between consecutive outputs.
+
+\paragraph{Conventions.}
+Graphs denote isomorphism classes, even when represented by labelled
+adjacency lists. Directed graphs have no parallel arcs; opposite arcs
+are permitted and loops are allowed unless excluded. A loop counts
+once in each degree; connected means weakly connected. Functional
+graphs have outdegree one, partial functional graphs outdegree at most
+one. Undirected input graphs are simple and loopless. The parameters are
+$e_+(G)=\sum_v\max\{d^+(v)-1,0\}$ and
+$\kappa(G)=\sum_C\max\{|E(C)|-|V(C)|,0\}$, respectively.
+Trees and unicyclic components have zero $\kappa$; net excess cannot
+replace it. Empty graphs are excluded from connected classes.
+
+Full delay includes initialization, exhaustion and empty classes.
+Generation normally counts $\Theta(\log(n+2))$-bit words; the
+linear-bit result explicitly uses packed or streamed output. CAT
+means constant amortized time: the total update time is bounded per
+output on average. Here it counts visits to the specified mutable
+representation, not full copies, and is distinct from worst-case delay.
+Indexing uses bit operations, fresh preprocessing and the stated
+canonical order. Supplied caps are normalized; reading long input
+encodings is additional. $O_k$ hides a factor depending on $k$.
+
+\paragraph{Different constructions use different cores and orders.}
+Generation's terminal simple graphs have a $4k$ bound under the
+loop-permitting reductions and a different $5k$ loopless bound.
+The unsuppressed positive-component part $H$ can be arbitrarily large.
+Indexing instead uses intrinsic multikernels, allowing parallel arcs
+and loops. Its final order compares whole canonical decoration vectors;
+the preliminary weak-type block order is different. The background is
+one final slot, without an outer size key. Vertex-decoration weights
+include kernel roots, so decoration weights already sum to $n$.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{.79\textwidth}@{}}
+\toprule
+Route & Contents and principal dependency\\\midrule
+S-A & Classical functional generation; linear-bit and actual-array CAT
+contracts; restrictions and DPT-order comparisons.\\
+S-B & Canonical reductions, complete $4k$ equality classification,
+projected rays and quadratic full delay.\\
+S-C & Rooted batches, positive components and nonempty background fibres;
+the nearly linear theorem is for the possibly disconnected class.\\
+S-D & Weighted-cycle, multiset and recursive-tree indexing oracles.\\
+S-E & Typed finite-slot prefixes, directed kernels and explicit bit costs.\\
+S-F & Signed actions, bracelets, free trees and the full undirected
+background; read its cost ledger after the oracle proofs.\\
+S-G & Worked examples, including a complete numerical graph rank.\\
+S-H & Source comparisons, original-paper repairs and later literature.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proofs, oracle contracts and cost ledgers are needed together.
+Finite checks cover their recorded cases; they do not establish an
+asymptotic bound or historical priority. E1--E6 are research-archive
+identifiers, not six independent claims of novelty.

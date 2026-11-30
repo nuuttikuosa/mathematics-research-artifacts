@@ -1,0 +1,176 @@
+\section{Further functional-digraph consequences}
+\label{sec:main-functional-results}
+
+Three supporting results sharpen the response to DPT: generation with
+linear working \emph{bits}, constant amortized maintenance of an actual
+graph array, and a classification of the largest irreducible roots in
+the stated reduction system. Their output contracts differ. In particular,
+the first two statements cannot be combined by retaining the stronger
+output representation of one and the smaller space bound of the other.
+The functional and partial-functional classes in this section allow loops.
+
+\subsection{Linear delay with linear working bits}
+
+\begin{theorem}[Compact functional generation]
+\label{thm:main-functional-bits}
+For $n\ge1$, connected functional digraphs, or all functional digraphs,
+can be generated up to isomorphism with $O(n)$ full delay and $O(n)$
+working bits on the deterministic $\Theta(\log(n+2))$-bit word RAM used
+for static balanced-parenthesis navigation. The space includes the
+current packed object, temporary candidates, navigation indices and
+their construction workspace. An output exposes the packed object or
+streams its $n$ outgoing targets in freshly assigned preorder labels.
+The construction does not maintain an ordinary $n$-word target array
+or persistent vertex labels across outputs. The empty graph is a
+separate constant-time case.
+\end{theorem}
+
+The generator uses the listing order specified by its construction;
+the claim is not a rank/unrank result or a prescribed adjacency-array
+order. The proof of Theorem~\suppref{thm:linear-bit-functional} starts with
+the balanced-parenthesis encodings of the rooted trees around each
+cycle. The static navigation structure of Navarro--Sadakane supplies
+parent, subtree-size and rank/select operations with linear construction
+time and bits~\cite[Section~5.3]{NS2014}. Thus the scalar entries needed
+by the DPT comparisons can be read without retaining an integer array.
+Only constantly many candidate merges require full comparisons.
+
+The additional space argument concerns the whole traversal. Alternating
+entry/exit output removes the ancestor stack. Small-component indices
+are built one at a time: a size-$s$ index uses
+$O(s+\log(n+2))$ live bits, including physical-word registers, and this
+workspace is reused. Carry and reset operations charge disjoint component
+sizes whose sum is at most $n$. Rebuilding the static index after a
+committed edit therefore preserves both claimed bounds.
+
+Compact functional-graph representations are earlier results
+\cite{Munro2012,Konyagin2016}; this statement concerns their compatibility
+with a complete generator, including all gaps and temporary storage.
+It does not claim an entropy-optimal leading constant. A subordinate
+corollary also lists the cyclic arrangements of a \emph{given, already
+ordered} packed tree multiset with linear full delay and bits
+(Corollary~\suppref{cor:succinct-tree-necklaces}). Its weighted comparisons
+use the constant-auxiliary-word necklace support in
+Section~\suppref{sec:inplace-necklaces}; that support is not needed for the
+theorem above and is not a separate headline novelty claim.
+
+\subsection{A maintained graph array in constant amortized time}
+
+Let $F_n$ and $P_n$ denote the numbers of isomorphism classes of
+functional and partial-functional digraphs on $n$ vertices, respectively.
+A partial function may have undefined values, represented by $-1$.
+A target array stores the value of the partial function at each
+current vertex. It is mutable: a visit gives access to the current
+array, and later iterator steps may change its entries.
+
+\begin{theorem}[Actual-array generation]
+\label{thm:main-functional-array}
+For $n\ge1$, all functional digraphs admit an iterator maintaining one
+ordinary mutable outgoing-target array of length $n$, with total time
+$O(n+F_n)$, full delay $O(n)$ and $O(n)$ working words. Partial functions
+admit the same guarantees with $P_n$ in place of $F_n$. A visit exposes
+the current array; copying it or reading all its entries costs an
+additional $\Theta(n)$ per output. No connectedness restriction is
+imposed. The empty object is a separate constant-time case.
+\end{theorem}
+
+The proof combines the classical word--cycle correspondence with
+all-rotation Lyndon factorization~\cite{DK1982,BBK2024,BBIK2026}.
+A Lyndon word is a nonempty word strictly smaller than each of its
+nontrivial rotations; every word factors uniquely into a nonincreasing
+sequence of Lyndon words. Take rooted-tree types as letters. Each
+factor becomes a cycle of its rooted trees, and a repetition index
+records powers of primitive cycles. During a rotation sweep, the tree
+occurrences keep their physical array positions: only the arcs closing
+factor boundaries are changed.
+The linear event bound comes from the two factor stacks in the proof
+of \cite[Theorem~3, p.~9]{BBIK2026}: every node of the left or right
+Lyndon tree enters and leaves its stack at most once. For repetition
+index $r$, one interval event changes only $r$ closing targets.
+It does not copy the factor's interior. The companion spells out both
+the stack transitions and their physical update order.
+
+For example, with $a<b$, the rotations $abab$ and $baba$ factor as
+$(ab)(ab)$ and $(b)(ab)(a)$. At repetition index one they represent
+two and three graph components on the same four tree occurrences.
+This explains both the useful local updates and why filtering this
+iterator for connected outputs would not prove connected-only CAT.
+
+Three charges are necessary: the combined initialization and boundary
+work across all rotation blocks, rebuilding the unordered forests, and the repeated
+physical copies when the repetition index varies. The second uses the
+classical rooted-tree asymptotics~\cite{Otter1948,FS2009}; the third
+requires a global weighted sum, not merely a CAT product rule.
+The separate worst-gap argument sums the physical row sizes to $n$.
+The partial-function extension splits an object into its sink forest
+and functional part, updates both within the shared array, and includes
+every restart cost. These arguments appear in
+Theorem~\suppref{thm:rotation-all-functional-cat} and
+Corollary~\suppref{cor:partial-adjacency-cat}.
+
+Mapping-pattern CAT generation and conventional mutable representations
+already occur in the Mart\'inez--Molinero framework
+\cite{MM2003,MM2004,Molinero2005}. The assertion here is a complete
+ordinary-word analysis of this particular array-maintenance construction,
+not the first CAT generator for these objects. The source comparison
+does not establish historical priority for the simultaneous contract.
+
+\subsection{Every equality case of the reduction bound}
+
+The following statement uses exactly the five loop-permitting reductions
+of Section~\ref{sec:main-reduction-rules}. Recall that irreducible means
+that none applies, and that a $(1,1)$ vertex cannot be suppressed when
+its shortcut is already present. Unrestricted multigraph suppression
+and the modified loopless system are different reduction systems.
+
+\begin{theorem}[Complete equality classification]
+\label{thm:main-functional-equality}
+For $k\ge1$, irreducible graphs with $e_+(G)=k$ and $|V(G)|=4k$
+are in component-preserving bijection, up to isomorphism, with
+$k$-vertex functional digraphs $F$ of maximum indegree two.
+For each $a\in V(F)$, attach $2-d^-_F(a)$ disjoint copies of three
+new vertices $p,v,b$ and the four arcs
+\[
+        p\to v,\qquad v\to b,\qquad p\to b,\qquad b\to a.
+\]
+Expansion and extraction take $O(k)$ time and words on adjacency-list
+inputs in the promised classes. The equality graphs can be generated
+with $O(k)$ full delay and working words, with or without weak
+connectedness.
+\end{theorem}
+
+The deficits sum to $k$, so expansion adds exactly $3k$ vertices and
+$k$ branching vertices. The converse is the substantive direction.
+Equality in the kernel's degree-charge bound forces exactly $k$
+indegree-zero binary branches, each with one $(1,1)$ neighbour and its
+already present shortcut. Their common targets are distinct. There
+are no sinks; the remaining $k$ vertices form the functional anchor
+$F$, and every other incidence is forced. These vertex classes are
+intrinsic, which proves the isomorphism-class bijection. The bounded-
+indegree connected functional catalogue is invoked directly, rather
+than obtained by filtering partial functions, to prove the generation
+claim. Complete details are in
+Theorem~\suppref{thm:four-k-equality-restored} and
+Corollary~\suppref{cor:four-k-equality-generation}.
+
+The bijection need not preserve automorphism groups:
+\[
+ |\operatorname{Aut}(G)|=|\operatorname{Aut}(F)|
+                  \prod_{a\in V(F)}(2-d^-_F(a))!.
+\]
+For an arc entering a loop, the anchor has trivial automorphism group,
+whereas its two identical gadgets at the source can be exchanged.
+The resulting labelled counting formulas transfer classical binary-
+mapping enumeration~\cite{CloutierHolden2010}; they are not new counting
+principles. Degree bounds for cyclic phylogenetic generators are also
+relevant antecedents~\cite{KLM2023}. The possible residual contribution
+is the complete equality characterization for these five
+collision-sensitive reductions. It neither asserts a universally
+optimal $4k$ kernel nor improves the search over all smaller
+irreducible roots.
+The terminal parallel pair in the reversed, suppressed core is the
+classical level-1 generator $G^1$ \cite{GBP2009}. Add source leaves to
+$F$ until every old vertex has indegree two, reverse all arcs, and
+replace each outdegree-zero vertex by $G^1$. This gives the whole core class.
+The result is therefore retained as a short reduction-specific
+consequence, not a claim of a new generator family.

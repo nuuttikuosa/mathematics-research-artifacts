@@ -1,0 +1,242 @@
+\section{Linear full delay with linear working bits}
+\label{sec:linear-bit-functional}
+
+The linear-word implementation can be made to use linear working bits.
+The additional argument is about the whole live state, including
+temporary copies and index construction. It is not a new succinct-tree
+data structure. Nor does it retain the correspondence between vertex
+names in two successive outputs.
+
+\begin{theorem}[Compact functional-digraph generation]
+\label{thm:linear-bit-functional}
+On the deterministic word RAM used for static balanced-parenthesis
+navigation, with words of $\Theta(\log(n+2))$ bits, all connected
+functional digraphs on $n\ge1$ vertices can be generated up to
+isomorphism with $O(n)$ full delay and $O(n)$ working bits. The same
+bounds hold for arbitrary functional digraphs of size $n$; the empty
+graph is handled separately.
+
+Working space includes the current packed representation, temporary
+buffers, all navigation structures and their construction workspace.
+An output may expose the packed representation, or stream the $n$
+outgoing targets in freshly assigned preorder labels. The recipient's
+stored output copies are additional. An $n$-word target array and a
+persistent labelling across successive outputs are not maintained.
+
+Connected objects use the elementary position order of
+Proposition~\ref{prop:elem-dpt-queries}. Equal-size components use that
+same connected listing order. No numerical ranks or conversion to the
+original all-left-then-all-right DPT order are required.
+\end{theorem}
+
+\paragraph{Published navigation primitive.}
+Navarro--Sadakane's static construction supplies matching parentheses,
+enclosing parentheses, and open/close rank and select in constant time.
+For a balanced-parenthesis representation of an $s$-node ordinal tree,
+both its representation and its construction workspace use $O(s)$ bits,
+and construction takes $O(s)$ time
+\cite[Theorem~1.1, Table~I and Section~5.3, p.~A:20]{NS2014}.
+The universal tables are included in the construction bounds. We use
+only this static result: after a committed change we may rebuild.
+
+\begin{lemma}[One local index at a time]
+\label{lem:linear-bit-local-words}
+For $1\le s\le n$, the preceding construction and its operations can
+be simulated on the physical $\Theta(\log(n+2))$-bit RAM with the same
+asymptotic operation count and $O(s+\log(n+2))$ live bits. This includes
+alignment padding and a constant number of physical-word registers.
+\end{lemma}
+\begin{proof}
+Choose logical words of $w_s=\Theta(\log(s+2))$ bits as in the static
+construction, with constants sufficient to address its $O(s)$-bit
+memory. Pack the logical memory into consecutive physical words.
+A logical cell intersects a constant number of physical words.
+Its read or write therefore uses a constant number of shifts, masks
+and accesses. Logical arithmetic is evaluated in physical registers
+and truncated to its logical width where the RAM convention requires
+it. This preserves the usual arithmetic, Boolean, shift and comparison
+instructions at constant overhead. The same simulation applies to
+the constructor's temporary logical memory and universal tables.
+Only a constant number of physical registers and end padding are
+additional, costing $O(\log(n+2))$ bits. Small constant values of $s$
+can be handled directly. The simulation is used for one component
+and a constant number of its candidates at a time, never as one
+physical-word allocation per component.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear-bit-functional}]
+For a connected graph, concatenate the balanced-parenthesis words of
+the trees in its canonical cyclic DPT order. The result has $2n$ bits.
+An enclosing virtual-root pair turns the forest into an ordinal tree
+without changing the asymptotic size. If $p$ is the opening position
+of a real vertex, its subtree size is
+\[
+       \bigl(\operatorname{findclose}(p)-p+1\bigr)/2.
+\]
+Open-select finds a vertex by its preorder ordinal. Thus every scalar
+entry of a DPT tree code is accessible in constant time without an
+array of subtree sizes. The virtual root contributes one fixed offset
+to open-ranks and selects and is never treated as a real vertex.
+
+For cyclic comparisons, represent the virtual scalar word
+$0T_1\,0T_2\cdots0T_k$ by a delimiter bitmap of length $n+k$.
+A non-delimiter's zero-rank gives its real preorder ordinal, so the
+preceding operation supplies the corresponding subtree size.
+Ordinary bitmap rank/select can use the same static tree primitive:
+for a bitmap $D$ of length $m$ with $r$ ones, map one to an opening
+and zero to a closing parenthesis and wrap it as
+\[
+       (^{m+1}\;D\;)^{2r+1}.
+\]
+Its proper prefixes have positive excess and its total excess is zero;
+its length is $2m+2r+2$. Fixed rank/select offsets recover the bitmap
+operations. All stored words and indices therefore use $O(n)$ bits.
+
+Use a constant-workspace scalar least-rotation scan on this virtual
+word. Each scalar access costs constant time, and a complete test
+costs $O(n)$. Equal minimum rotations must be accepted. DPT tree codes
+are prefix-free, so zero-delimited scalar comparisons agree with the
+ordered-tree comparisons required by the canonical component code.
+The BP word itself is not substituted for the DPT comparison order.
+
+The run quantities $r,M,k$ are obtained by scans with constant-size
+control state. Lemmas~\ref{lem:elem-dpt-positions} and
+\ref{lem:elem-dpt-boundary} leave only a constant number of candidates
+for any first/next/last/previous child query. To merge adjacent trees
+$A,B$ with $B$ appended as the root's last child, replace their BP
+words by $A$ without its last close, followed by $B$, followed by that
+close. An inverse split is the corresponding constant-fragment edit.
+Matching-open locates the last child; streamed subtree-size codes
+verify its order. Copying a candidate into a packed buffer, rebuilding
+its static indices, and testing its canonical form each cost $O(n)$.
+Only constantly many such buffers and constructions coexist.
+
+The parent-tree depth parity is $(n-k)\bmod2$. The stateless
+alternating traversal of Lemma~\ref{lem:elem-alternating}, using the
+established alternating-output principle~\cite{Uno2003}, calls only
+constantly many of these queries per output. It stores no ancestor
+stack. The pure directed $n$-cycle supplies the first state in $O(n)$
+time, and the same bounded-query rule detects exhaustion.
+
+For a disconnected graph, concatenate all component BP words in one
+packed buffer and mark component boundaries in another packed bitmap.
+The component sizes are half their interval lengths. Components have
+nondecreasing sizes; equal-size components have nondecreasing ranks
+in the connected listing, although these numerical ranks are never
+stored or computed.
+
+Within a fixed size partition, try components from right to left.
+For a size-$s$ component, extract its interval, build just its local
+indices, and invoke the connected successor. On success, copy the
+successor to the later positions of the same size block. Reset a size
+block to repeated directed cycles only after that entire block has
+been exhausted. Boundary scans follow the same component intervals.
+The queried components are disjoint, hence their sizes sum to at most
+$n$. Exhausted blocks and the successfully overwritten block suffix
+are also disjoint and have total size at most $n$. Thus queries,
+copies and resets together cost $O(n)$ per product step.
+Lemma~\ref{lem:linear-bit-local-words} makes the local constructions
+valid even when many components are tiny. Their temporary buffers
+are reused, so the global live space remains $O(n)$ bits.
+
+The boundary bitmap also replaces an integer-partition stack.
+For a partition with at least two parts and final parts $a\le b$,
+retain its earlier prefix and put $R=a+b$, $\ell=a+1$.
+Append $\ell$ repeatedly while $R\ge2\ell$, subtracting it each time,
+and finally append the remaining $R$. This is the lexicographically
+next nondecreasing partition: its penultimate position is the
+rightmost feasible pivot, and the new suffix is the least feasible
+completion. A one-part partition has no successor.
+Boundary scans and initialization of the new components take $O(n)$
+time. Every partition has a nonempty component product, because pure
+cycles exist at every positive size. Consequently partition changes
+and the final exhaustion gap satisfy the same delay bound.
+
+Finally, targets can be streamed without a target array. A nonroot
+vertex points to its enclosing vertex; a forest root points to the
+next forest root, with cyclic wraparound. Open-rank gives the fresh
+preorder numbers. For multiple components, add the accumulated sizes
+of earlier components. Build temporary navigation for each component
+once, stream it, and discard that index. The total time is
+$O(\sum s_i)=O(n)$, using one offset counter and linear live bits.
+\end{proof}
+
+\paragraph{The boundary of the claim.}
+Compact functional-graph labels and the separation between graph
+structure and original vertex names are older results
+\cite{Konyagin2016,Munro2012}. A direct scan of all DPT candidate merges
+with the same packed interface already yields an $O(n^2)$-full-delay,
+$O(n)$-bit comparison. It uses a constant number of candidate buffers,
+retains the next accepted code by an extremum scan, and uses the same
+stack-free traversal and partition product. This is a deduction from
+published ingredients, not an earlier published theorem attributed
+to either source~\cite{DPT2024,NS2014}. The narrower contribution here
+is the compatibility of the bounded candidate count with the entire
+linear-bit state and all output gaps. Historical priority of that
+combined contract is not established.
+
+The adjective compact in this subsection means $O(n)$ bits. It does
+not assert an entropy-optimal leading constant. The $\Omega(n)$
+full-state bound follows already from a binary family of rooted trees.
+For $n=4q+4+r$, with $0\le r\le3$, begin with a rooted path of size
+$4+r$ and repeat $q$ times the operation of attaching the
+previous tree and either of the two three-vertex rooted trees to a
+new root. Each step adds four vertices, and the unequal child sizes
+make every binary choice recoverable. Adding a loop at the final root
+gives exponentially many connected functional-digraph classes.
+This is not an auxiliary-space lower bound with a large free output
+buffer, or a linear-time lower bound for emitting a packed bit string.
+
+The reference checks do not implement the packed RAM or measure its
+claimed asymptotic storage. Those checks use ordinary arrays and small
+catalogues to verify finite transition identities. The theorem is
+a theoretical composition with the published static constructor.
+
+\subsection{Packed cyclic arrangements of a fixed tree multiset}
+The unrestricted theorem above does not depend on
+Section~\ref{sec:inplace-necklaces}.
+The following fixed-multiset refinement does: weighted tree comparisons
+require the elementary scan, not just a unit-cost string oracle.
+
+\begin{corollary}[A fixed multiset of rooted trees]
+\label{cor:succinct-tree-necklaces}
+Suppose a nonempty multiset of rooted trees, of total size $n$, is given as a
+packed forest whose trees and child lists are already in DPT order.
+All cyclic arrangements of that multiset, up to rotation, can be
+generated with $O(n)$ full delay and $O(n)$ working bits, including
+the mutable current-forest output buffer.
+\end{corollary}
+\begin{proof}
+Apply the stateful fixed-content traversal of
+Theorem~\ref{thm:inplace-necklaces}, regarding whole rooted trees as
+letters. Store only the packed forest and the root-delimiter index
+described above, together with its maintained parity bit. Root selection
+is constant time: select a delimiter, use rank to obtain the root's
+preorder ordinal, and select its opening parenthesis. No array of
+integer alphabet ranks or pointers to all roots is needed.
+
+A comparison of two root-tree letters streams their DPT codes and
+costs $O(\min(|A|,|B|))$. Thus adjacent-letter scans, including finding
+the first descent, cost $O(n)$ in total. The capped-LCP scan of
+Lemma~\ref{lem:capped-lcp} also has a weighted linear bound. Its
+successful matches consume disjoint intervals of tail trees. Each
+failed comparison is charged to the next unmatched tail tree, which
+can be revisited at most once as the following scan start. Since each
+comparison costs at most a constant times that tail tree's size, all
+comparisons cost $O(n)$, even when tree sizes vary substantially.
+
+The at most three boundary or exceptional canonicality tests use the
+flattened DPT word and static navigation, each in $O(n)$ time and bits.
+Swapping two adjacent whole trees copies a constant number of packed
+intervals and rebuilds the indices at the same cost. There are at most
+three such committed swaps per output. The sorted initial forest has
+parity zero; the maintained bit eliminates a separate inversion-parity
+array. This proves initialization, successor and termination bounds.
+
+The assumption on the initial forest is explicit. This corollary does
+not claim a linear-bit conversion of an arbitrary ordered forest to
+DPT order, or a linear-bit implementation of the outer restricted
+forest generators. It describes the fixed-multiset cyclic-arrangement
+stage with an already sorted packed input.
+\end{proof}
+

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "engine": "tectonic",
+  "rounds": 1,
+  "cross_document_references_stable": true,
+  "main_cited_references": 63,
+  "companion_cited_references": 119,
+  "technical_source_fragments": 44,
+  "layout_warnings": {
+    "hexagon_main": [],
+    "technical_appendices": []
+  },
+  "scope": "Compilation and reference checks; inspect the rendered PDFs before release."
+}

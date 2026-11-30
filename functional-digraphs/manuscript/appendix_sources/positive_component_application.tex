@@ -1,0 +1,329 @@
+%
+%
+\section{A general-height refinement with positive-excess components}
+\label{sec:e4-positive-component-batch}
+
+The unmarked cyclic components are the remaining obstruction to directly
+using the heavy-path tree primitive for the whole E4 class.  A useful
+restricted class removes that obstruction while retaining arbitrarily
+long directed paths.  Allow each weak component to be either an isolated
+sink or a component of positive branching excess.  The permitted isolated
+sinks are essential: they preserve the exact-size padding argument.
+
+Let $\mathcal P_k$ be the isolate-free simple digraphs of branching
+excess $k$ in which every weak component has positive branching excess.
+The empty graph is the sole member of $\mathcal P_0$.  The class at target
+size $n$ consists precisely of
+\[
+ H\mathbin{\dot\cup}(n-|V(H)|)K_1^0,
+ \qquad H\in\mathcal P_k,\quad |V(H)|\leq n.
+\]
+There is no bound on directed path length, indegree, or component order.
+Uniform indegree and outdegree upper bounds may additionally be supplied.
+
+\begin{theorem}[Near-linear full delay on the positive-component subclass]
+\label{thm:e4-positive-components}
+For fixed $k$ and $n\geq1$, this class can be generated isomorph-free with
+deterministic full delay
+\[
+ O_k\bigl(n\log^3(n+2)\bigr)
+\]
+and $O_k(n\log^2(n+2))$ working words.  Loops and sinks are allowed;
+the loopless variant and uniform degree upper bounds have the same
+bounds.  This is a possibly disconnected class.  It is not the whole
+E4 class, because nontrivial zero-excess components are excluded.
+\end{theorem}
+
+The proof uses Proposition~\ref{prop:e4-abr-rooted-batch}, including its exact
+intrinsic tree code and its physical source-leaf selector.  The tree
+primitive has a classical dynamic-sequence implementation; no priority
+claim is made for fast dynamic tree isomorphism.  The work here is the
+graph-level composition, the complete source-free inverse list, and the
+full-delay argument.
+
+\subsection{Source-free graphs have only constantly many directed sides}
+
+The following observation does not need the positive-component
+restriction and is useful independently of the heavy-path primitive.
+
+\begin{lemma}[Source-free side representatives]
+\label{lem:e4-sourcefree-sides}
+Let $H$ be isolate-free, with excess $k$, and with no ordinary source.
+Call a vertex \emph{exceptional} if its indegree or outdegree differs
+from one.  There are at most $3k$ exceptional vertices.  Apart from
+bare directed cycle components, the ordinary vertices form internally
+disjoint directed paths between exceptional vertices, allowing equal
+endpoints.  Count a direct arc between exceptional vertices as one
+such \emph{side}.  If $s$ is the number of sinks, there are at most
+$4k-s$ sides.
+
+If $t$ distinct bare-cycle lengths occur, all source-free inverse-child
+classes are represented by at most $4k+t+1$ trials: one subdivision
+per side, one sink extension per sink, one subdivision per occurring
+bare-cycle length, and one isolated-loop extension (an isolated
+two-cycle in the loopless version).  In particular $t=0$ for
+$H\in\mathcal P_k$; the isolated component extension is then disallowed,
+so at most $4k$ trials remain.
+\end{lemma}
+\begin{proof}
+Let $z$ count indegree-zero vertices, $s$ count sinks, and
+$I=\sum_v\max\{d^-(v)-1,0\}$.  Since $m=|V(H)|-s+k$,
+\[
+ I+s=k+z.
+\]
+An indegree-zero vertex must have outdegree at least two, since isolated
+sinks and ordinary sources are absent.  Hence $z\leq k$.  There are
+at most $k$ vertices of outdegree at least two and at most $I$ vertices
+of indegree at least two.  Every exceptional vertex is in one of these
+sets or is a sink, because the indegree-zero vertices are already in
+the branching set.  Thus their number $b$ satisfies
+$b\leq k+I+s\leq3k$.
+
+Starting with any outgoing arc of an exceptional vertex, follow the
+ordinary vertices until the next exceptional vertex.  Such a walk
+cannot enter an all-ordinary directed cycle: its entry would have a
+second incoming arc and therefore be exceptional.  The resulting
+sides have disjoint interiors, and every ordinary vertex outside a
+bare-cycle component lies on one of them.  Their number is the total
+outdegree of the exceptional vertices, namely
+\[
+ b-s+k\leq4k-s.
+\]
+No actual suppression is performed in this argument.  In particular,
+parallel sides between the same endpoints do not violate simplicity
+or invoke a forbidden shortcut reduction.
+
+Subdividing any one arc on a fixed side gives isomorphic graphs: it
+increases that side's number of anonymous ordinary vertices by one.
+The chosen arcs need not be equivalent under an automorphism of the
+host.  One trial per side therefore suffices.  Bare directed cycles
+of a common length are interchangeable, and each is vertex-transitive,
+so one trial per occurring length suffices there.  Sink extensions
+give at most $s$ further trials, and the component extension gives one.
+The complete inverse list has no other source-free case.  This proves
+the bound $4k+t+1$.  A bare cycle has excess zero, so it and the new
+isolated loop/two-cycle are excluded in $\mathcal P_k$.
+\end{proof}
+
+For unrestricted source-free hosts, $t=O(\sqrt{|V(H)|})$, since $t$
+distinct positive cycle lengths occupy at least $t(t+1)/2$ vertices.
+This does not by itself prove near-linear generation for the full
+class: its source-bearing functional components and their canonical
+cycle rotations still need an additional argument.
+
+\subsection{All spine components now have intrinsic marked anchors}
+
+Fix a functional spine of $H\in\mathcal P_k$ and order its $k$ extra
+arcs. Give their source and target occurrences the usual $2k$ distinct
+endpoint colours. A colour subset may be encoded by an $O_k(1)$-word
+block of endpoint identifiers; colour operations and fixed-alphabet
+comparisons are absorbed in the parameter factor. There is no assumption
+that an arbitrary $2k$-bit mask fits in one $O(\log n)$-bit word.
+Every weak component of this spine contains an
+endpoint colour.  Otherwise no extra arc would meet that spine
+component, which would consequently be an entire weak component of
+$H$ of excess zero.  This contradicts the definition of $\mathcal P_k$.
+There are therefore at most $2k$ spine components.
+
+Use exactly the rooted code of the heavy-tree lemma: parentheses and
+the root colour surround child codes sorted by
+\[
+             (\text{subtree size},\ \text{lexicographic tree code}).
+\]
+Subtree sizes are sorting metadata; they are \emph{not} printed inside
+the code.  This code differs from the size-recursive type order used
+in the bounded-path theorem.  The two algorithms use different fixed
+canonical orders, which is permitted because no output order is
+prescribed.
+
+For a cyclic spine component, locate its least endpoint colour and
+take as anchor the unique cycle root whose attached tree contains
+that colour.  Start its root-tree word at this anchor, following the
+directed cycle.  A sink component uses its sink-rooted tree.  Add
+component-type and boundary tokens, and order components by their
+least endpoint colour.  These minima are distinct because every
+endpoint colour occurs once.  Thus the resulting marked-spine string
+is intrinsic, has linear length, and reconstructs the marked partial
+function.  Adding the encoded extra arcs reconstructs $H$.
+
+Minimize the string over every spine choice and every ordering of the
+extra arcs, at most $2^k k!$ possibilities.  Decode opening tokens in
+order to obtain a canonical labelled graph $C_\dagger(H)$.  Isomorphic
+graphs have corresponding choices and identical minima; an equal
+minimum reconstructs isomorphic original graphs.  Equal unmarked
+tree copies may be interchanged without changing the decoded labelled
+graph.  This supplies a complete canonical normalization.
+If several spine choices attain the same minimum, their labelled
+decodes agree.  The physical leaves occupying a fixed canonical label
+are therefore related by an automorphism of the original graph;
+choosing either gives the same parent isomorphism class.
+
+An ordinary source is unmarked in every spine.  Inserting or deleting
+one only modifies its attached rooted tree; it changes neither the
+spine component's set of endpoint colours nor the cycle root owning
+its least colour.  Consequently every component anchor and the whole
+component order stay fixed throughout the source-leaf batches.  This
+is precisely where the positive-component restriction removes the
+unmarked-cycle problem.
+
+\subsection{A complete graph-level batch}
+
+Preprocess the rooted forests of each marked host spine using
+Proposition~\ref{prop:e4-abr-rooted-batch}. If its rooted trees have sizes
+$n_i$ and receive $r_i$ supplied local variants, then
+\[
+ \sum_i n_i=|V(H)|,\qquad \sum_i r_i=O(|V(H)|+1).
+\]
+An insertion and a subsequent selected deletion affect at most two
+rooted trees, so this second sum also holds in the adaptive parent
+batch.  The primitive must be used in its arbitrary-$r_i$ form: a
+small rooted tree may be queried many times, although the aggregate
+number of supplied variants is linear.  Its preprocessing and
+variant costs sum to $O_k(n\log^3(n+2))$ time and
+$O_k(n\log^2(n+2))$ words. In particular, all persistent preprocessing
+is local to these host queries; no dictionary grows with the number
+of previously generated graphs.
+
+Each changed rooted-tree code is a list of $O(\log(n+2))$ substrings
+of its host code and a constant number of new literal tokens.  Embed
+these pieces in the host's anchored component code.  Only constantly
+many root-tree words change, while the component anchors and order
+remain fixed.  Hence the whole candidate marked-spine code also has
+$O(\log(n+2))$ pieces of a host marked-spine string.  This remains true
+after the selected source deletion, including when the insertion and
+deletion occur in different rooted trees or different spine components.
+
+Concatenate all host marked-spine strings and, when required, the
+explicit canonical code of a supplied departing child.  Their total
+length is $O_k(n)$.  A static suffix-array/LCP/RMQ structure compares
+any two host substrings by LCE in constant time.  Comparing two
+whole candidate piece lists therefore takes $O_k(\log(n+2))$ time:
+each equality step exhausts a piece, and a mismatch stops the
+comparison.  Literal tokens are handled directly.  Minimize over
+the parameter-only number of spine choices, and sort or select the
+candidate graph codes.  The resulting $O_k(n\log^2(n+2))$ comparison
+cost is dominated by the rooted primitive's bound.  Unlike temporary
+type ranks, these strings have a fixed alphabet and can be compared
+across batches after placing their host texts in one LCE structure.
+
+The first batch must also choose the actual canonical source leaf.
+The tree primitive supplies each root-tree's maximum pendant-chain
+length and its first physical leaf, with the sink/cycle-root stopping
+convention.  Preprocess static range maxima on the anchored cycle
+root lists, resolving ties by their first position.  A candidate
+changes constantly many entries, so a constant number of unchanged
+range queries and changed-entry checks returns the new component
+maximum and its first leaf. There are only $O(k)$ components: first
+compute the global maximum of their values, then choose the first
+component attaining that maximum in their fixed order and its stored
+first leaf. This is not the first component with a positive value.
+If the global maximum is zero, report that no ordinary source leaf
+exists. Finally use the
+marked spine that attains the graph's minimum code.  No long cycle
+or full graph is rescanned for every candidate.  Physical leaf
+identifiers belong to their actual descriptor occurrences, rather
+than being stored once per abstract tree type.
+
+Standalone canonization is also within the bound: preprocess each
+rooted tree once, materialize the selected marked-spine string, and
+decode it in linear additional time.  A canonical graph needed for
+output or for a source-free parent can therefore be constructed in
+$O_k(n\log^3(n+2))$ time and the stated workspace.
+
+\subsection{Canonical parents, exact size, and complete gaps}
+
+Use the original unrestricted reduction priorities with
+$C_\dagger$ as the canonical normalization: ordinary source leaves
+have priority, with maximum chain length and then canonical vertex
+label deciding among them; the remaining rules retain their old
+order.  Define $Q_\dagger$ by stripping isolated sinks after the
+selected reduction.
+
+Every reduction preserves the excess of the affected component and
+its weak connectedness when that component survives.  A positive-excess
+simple component cannot be a singleton.  Thus reducing a member of
+$\mathcal P_k$ keeps every component positive; neither the isolated-loop
+rule nor isolated-two-cycle rule applies.  In particular a selected
+source deletion cannot create an isolated sink: that would require a
+separate two-vertex path component, which has excess zero.  The sink
+rule cannot create an isolate either: if its predecessor had indegree
+zero, that predecessor would already have been an ordinary source of
+higher priority; otherwise it retains an incoming arc.  Suppression
+preserves surviving degrees.  Consequently $Q_\dagger=P_\dagger$ on
+these cores, though defining it through stripping is harmless.
+
+If a child has an ordinary source, its selected deletion shows that
+its class is obtained by attaching a new ordinary source to a host
+vertex.  The separate-path inverse is excluded by $\mathcal P_k$.
+Transport through the parent isomorphism proves completeness of these
+$|V(H)|$ trials.  A source-free graph cannot reduce to a source-bearing
+graph under any remaining rule, so a source-bearing host has no other
+child case.
+
+For a source-bearing host, perform the first batch on these source
+attachments, select their canonical deleted leaves, then perform
+the second batch after those deletions.  Keep exactly the candidates
+whose canonical parent code equals that of $H$.  The selected leaf
+may be an old leaf rather than the inserted one; the full parent
+equality is retained.  For a source-free host, each source attachment
+has exactly one ordinary source, so its deletion necessarily returns
+to $H$.  Their graph-code comparison is still needed to eliminate
+duplicates and order the child query.
+
+The source-free host's remaining children are covered by at most
+$4k$ trials from Lemma~\ref{lem:e4-sourcefree-sides}.  For each,
+construct its full canonical representative, select its actual
+remaining reduction by an ordinary scan, and canonize its parent.
+There is no need for a dynamic implementation of suppression priority.
+There are only parameter-many such trials, so this adds only
+$O_k(n\log^3(n+2))$ time.  Their explicit candidate codes
+can be included with the host texts in the common LCE comparison
+structure, at total length $O_k(n)$.  First/last/next/previous child
+queries use the corresponding extremum of the accepted complete
+codes; equal codes are retained only once.  A supplied departing
+child can likewise be canonized once and included explicitly.
+
+All local extensions are checked against the supplied degree bounds.
+Source attachment increments one indegree; sink extension changes
+one old outdegree from zero to one; subdivision preserves the old
+endpoint degrees and introduces degree $(1,1)$.  Reductions and
+isolated-sink padding preserve these upper bounds.  Whole-component
+positivity is intrinsic and is preserved by allowed in-component
+extensions; the forbidden separate zero-excess components are never
+added.
+
+The finite-root proof is unchanged: roots have at most $4k$ vertices,
+or $5k$ in the loopless version.  Filter the parameter-only root
+catalogue by membership in $\mathcal P_k$ and the degree bounds.
+Removing all isolated sinks gives the stated bijection at target
+size $n$, so every visited core already provides an exact-$n$ output.
+The alternating all-output traversal needs only constantly many
+parent and child queries in each complete gap, including
+initialization and exhaustion.  No continuation by a long connected
+padding chain is used.  Canonical normalization of a parent and
+explicit output materialization fit the same bound.  Discard each
+batch when its query finishes, retaining only a constant number of
+graphs/codes and the depth-parity bit; there is no ancestor stack or
+permanent output catalogue.  This proves the theorem.
+
+For $k=0$ the only permitted exact-$n$ graph is the edgeless graph;
+the empty target has an output exactly when $k=0$.  A zero indegree
+or outdegree cap also permits only the edgeless graph.  Bounds use
+the normalized word-input convention of the rest of the note.
+
+\paragraph{What this does and does not settle.}
+This theorem permits unbounded directed height and improves the
+quadratic E4 construction on a structurally specified subclass.
+Its storage is near-linear, not linear.  The use of heavy paths,
+persistent sequence equality, and canonical construction is classical;
+historical novelty of the full graph theorem has not been established.
+The following fibre theorem restores the omitted components by a
+different output construction. For the present marked-spine batch alone,
+those components are substantial: with them present,
+the stable marked cycle anchors used above are unavailable.  This
+proof alone therefore does not assert near-linear full delay for the
+whole class.  Section~\ref{sec:e4-functional-fibres} supplies a different
+argument for those components by emitting nonempty background fibres.
+Neither argument gives connected exact-size generation with the same
+delay.
+An optimized implementation of this combined generator is not provided.

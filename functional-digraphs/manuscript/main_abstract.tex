@@ -1,0 +1,35 @@
+We examine generation and direct indexing of unlabelled graphs close to
+partial functions, in response to research directions of Defrain, Porreca
+and Timofeeva. Earlier iterator and string algorithms answer part of the
+functional-digraph programme. For exact directed branching excess $k$,
+we give a deterministic generator with full delay
+$O_k(n\log^3(n+2))$ and
+$O_k(n\log^2(n+2))$ working words, allowing both input degree caps and
+optional loop exclusion, for the possibly disconnected class.
+A quadratic-delay, linear-space construction also permits connectedness.
+Finite kernel actions and implicit weighted alphabets give counting,
+ranking and unranking with polynomial degrees independent of $k$.
+The undirected extension permits arbitrary tree and unicyclic components
+under the sum of positive component excesses; a weighted bracelet oracle
+handles reflection symmetries without enumerating its alphabet.
+
+We derive same-class baselines from earlier generation and indexing
+methods, including quadratic-delay generation with linear space
+for the possibly disconnected class, and
+identify the additional arguments needed for the sharper bounds.
+Two established deterministic string data structures support the same
+generation bound. A reorganized evaluation of an older bracelet
+recurrence also matches the sparse oracle's numerical budget,
+conditionally on a correct counting interpretation of its states.
+The limitations identified for that recurrence's stated interface
+do not exclude other polynomial counting adaptations.
+We give explicit bit costs, distinguish classical ingredients from the
+quantitative compositions established here, and state the remaining
+representation and algorithmic boundaries. Historical priority of the
+combined results is not asserted. Complete proofs and detailed source
+comparisons are provided in a separate technical companion.
+The main paper also states linear-bit functional generation, constant-amortized
+maintenance of outgoing-target arrays, and the equality class of the
+stated $4k$ reduction bound. An expanded literature review explains which
+original questions are already answered by earlier work, which answers
+require a further deduction, and what remains to be established.

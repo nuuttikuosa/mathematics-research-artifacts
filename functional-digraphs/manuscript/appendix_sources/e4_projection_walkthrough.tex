@@ -1,0 +1,143 @@
+\subsection{E4 in one family: every projected state already represents an output}
+\label{sec:e4-projection-walkthrough}
+
+The improvement is easiest to see in a family with positive excess and
+all the optional restrictions present. Let $J(L,S)$, $L\ge S\ge1$, have
+four distinguished vertices $b,b',r,r'$ and the five arcs
+\[
+ b\to b',\quad b'\to b,\quad b\to r,\quad
+ r\to r',\quad r'\to r.
+\]
+Attach two disjoint directed paths of lengths $L$ and $S$ into $r$;
+length counts their new vertices. Thus $J(L,S)$ has $4+L+S$ vertices,
+is weakly connected and loopless, and satisfies
+\[
+ e_+(J(L,S))=1,\qquad \max d^-\le4,\qquad \max d^+\le2.
+\]
+Only $b$ has outdegree two. The two pendant paths are the only ordinary
+source chains, and exchanging equal-length paths is an automorphism.
+
+\paragraph{The ordinary forest contains long stretches below the target size.}
+Use the connected parent $P$ and the capped preferred extension $E$ from
+Appendix~\ref{sec:de4-capped-rays}, with caps $4$ and $2$. On this family,
+$P$ deletes the tip of a longest source chain and $E$ prepends a vertex
+to one. Consequently
+\[
+ P(J(L,S))\cong J(L-1,S)\quad(L>S),\qquad
+ E(J(L,S))\cong J(L+1,S).
+\]
+The second formula also holds when $L=S$, because the two choices are
+isomorphic. Put $B_s=J(s,s)$. For $s\ge2$,
+\[
+ P(B_s)\cong J(s,s-1)=E(B_{s-1}),\qquad
+ E(P(B_s))\cong J(s+1,s-1)\not\cong B_s.
+\]
+Thus $B_s$ is a base, and its projected parent is $Q(B_s)=B_{s-1}$.
+The same base property holds at $s=1$: deletion leaves one length-one
+path, which $E$ lengthens rather than replacing by two paths.
+
+For target size $n$, following the preferred ray from $B_s$ one step
+at a time requires $n-4-2s$ extensions to reach its size-$n$ member.
+The unique ordinary-forest path between $J(n-5,1)$ and $J(n-6,2)$,
+for $n\ge8$, has $2n-14$ edges; its lowest common ancestor is $J(2,1)$,
+of size seven. All its internal nodes have fewer than $n$ vertices.
+This is a structural illustration, not a claim that these two graphs
+are consecutive outputs in the full traversal or a lower bound on
+every possible enumeration algorithm. It shows why correctness of a
+canonical parent does not itself bound the work between target-size
+outputs. Prolongability ensures that a target output exists below a
+state; it does not turn that state into an output.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.60\textwidth}\centering
+\begin{tikzpicture}[>=Stealth,x=.94cm,y=.83cm,
+ every node/.style={font=\small,inner sep=2pt}]
+\node (b1) at (0,0) {$B_1$};
+\node (e1) at (1.5,0) {$J(2,1)$};
+\node (d1) at (3,0) {$\cdots$};
+\node[draw,rounded corners] (o1) at (4.7,0) {$J(7,1)$};
+\node (b2) at (0,-1.25) {$B_2$};
+\node (e2) at (1.5,-1.25) {$J(3,2)$};
+\node (d2) at (3,-1.25) {$\cdots$};
+\node[draw,rounded corners] (o2) at (4.7,-1.25) {$J(6,2)$};
+\node (b3) at (0,-2.5) {$B_3$};
+\node (e3) at (1.5,-2.5) {$J(4,3)$};
+\node[draw,rounded corners] (o3) at (4.7,-2.5) {$J(5,3)$};
+\node[draw,rounded corners] (b4) at (0,-3.75) {$B_4=J(4,4)$};
+\draw[->] (b1)--(e1); \draw[->] (e1)--(d1); \draw[->] (d1)--(o1);
+\draw[->] (b2)--(e2); \draw[->] (e2)--(d2); \draw[->] (d2)--(o2);
+\draw[->] (b3)--(e3); \draw[->] (e3)--(o3);
+\draw[->] (e1)--(b2); \draw[->] (e2)--(b3); \draw[->] (e3)--(b4);
+\end{tikzpicture}\\[1mm]
+\small Ordinary forest: only the boxes have size twelve.
+\end{minipage}\hfill
+\begin{minipage}[t]{.37\textwidth}\centering
+\begin{tikzpicture}[>=Stealth,x=1cm,y=.83cm,
+ every node/.style={font=\small,inner sep=2pt}]
+\node[draw] (b1) at (0,0) {$B_1$};
+\node[draw] (b2) at (0,-1.25) {$B_2$};
+\node[draw] (b3) at (0,-2.5) {$B_3$};
+\node[draw] (b4) at (0,-3.75) {$B_4$};
+\draw[->] (b1)--(b2); \draw[->] (b2)--(b3); \draw[->] (b3)--(b4);
+\node[anchor=west] at (.45,0) {$\mapsto J(7,1)$};
+\node[anchor=west] at (.45,-1.25) {$\mapsto J(6,2)$};
+\node[anchor=west] at (.45,-2.5) {$\mapsto J(5,3)$};
+\node[anchor=west] at (.45,-3.75) {$\mapsto J(4,4)$};
+\end{tikzpicture}\\[1mm]
+\small Projected forest: every box gives one size-twelve output.
+\end{minipage}
+\caption{A slice of the same excess-one search at target size twelve.
+Arrows point from parent to child; horizontal arrows on the left follow
+preferred extensions. Other children exist and are omitted in both panels.
+The projected child list must also retain exits occurring late along a
+contracted ray.}
+\label{fig:e4-projection-walkthrough}
+\end{figure}
+
+\paragraph{Changing the search object removes the withheld outputs.}
+The projected state is the base $B_s$, and its output is
+\[
+ \Phi_n(B_s)=E^{\,n-|V(B_s)|}(B_s)
+            \cong J(n-4-s,s).
+\]
+It has exactly $n$ vertices and still satisfies excess one, looplessness,
+connectedness and both degree caps. Distinct $s$ give different path-length
+pairs and hence different outputs. In the general construction, the
+identity $P\circ E=\mathrm{id}$ proves the corresponding bijection;
+this family only makes it visible. The long ray is materialized in one
+batch, not by repeating a full canonization after every inserted vertex.
+
+Every visited projected node is now an output. Alternating output on
+even-depth entry and odd-depth exit prevents an unreported climb through
+many ancestors. On the four-node path shown on the right, if $B_1$ is
+assigned even depth, the illustrative output order is
+\[
+ \Phi_n(B_1),\quad\Phi_n(B_3),\quad
+ \Phi_n(B_4),\quad\Phi_n(B_2).
+\]
+This is the traversal of the displayed path alone, not four claimed
+consecutive outputs of the complete forest. In the full forest,
+Lemma~\ref{lem:e4-alternating-all-output} proves the relevant uniform
+statement: at most two parent and two child queries separate outputs,
+also accounting for entry and exhaustion within a tree.
+
+\paragraph{Contraction alone would not prove quadratic delay.}
+Finding the children leaving a long ray could require scanning a full
+$O(n+k)$ inverse list at each of $O(n)$ levels. The late-child lemmas
+prevent this extra factor: after a constant number of initial levels,
+only one possible fork needs testing per source-ray level. Thus a
+projected child query uses $O(n+k)$ candidate tests in total, each costing
+$O_k(n)$ for construction, canonization and the parent test. This gives
+$O_k(n^2)$ per query. Base selection and explicit output construction
+cost $O_k(n)$; the finite root search has parameter-only cost.
+
+Only the current base, a departing-child key, a constant number of
+candidate buffers and one projected-depth parity bit are retained.
+The traversal therefore uses $O_k(n)$ working words, rather than storing
+the projected forest or all its children. These compatible bounds,
+together with the output bijection, establish the full-delay claim.
+They would not follow merely by filtering a general canonical listing
+for exact size, exact excess or connectedness. Nor does the present
+analysis remove the remaining quadratic candidate-testing cost to give
+$O_k(n)$ delay.

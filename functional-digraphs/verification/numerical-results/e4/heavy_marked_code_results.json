@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": {
+    "all_labelled_positive_component_graphs_n_at_most": 4,
+    "branching_excess_at_most": 2,
+    "loops_and_sinks_allowed": true,
+    "intrinsic_order": "plain coloured parentheses; children sorted by (size,code); endpoint-marked cycle anchors",
+    "limitations": "Full explicit reference strings; not a heavy-path/dynamic-string complexity implementation."
+  },
+  "checks": {
+    "positive_labelled_hosts": 8224,
+    "marked_spines": 50901,
+    "reference_isomorphism_crosschecks": 8224,
+    "relabel_checks": 632,
+    "source_insertion_anchor_checks": 9984,
+    "selected_deletion_anchor_checks": 9984
+  },
+  "isomorphism_classes": 423,
+  "elapsed_seconds": 3.641
+}

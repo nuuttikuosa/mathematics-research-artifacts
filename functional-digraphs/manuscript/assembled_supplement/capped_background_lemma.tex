@@ -1,0 +1,166 @@
+\subsection{Degree-capped background iterators with full delay}
+\label{sec:e4-capped-background}
+
+The background lift can retain both degree caps. We prove the required
+worst-case iterator contract explicitly; filtering a general tree stream
+or invoking an amortized bound would not suffice.
+
+\begin{lemma}[A copyable degree-capped rooted-forest iterator]
+\label{lem:e4-capped-rooted-forest}
+Fix word-sized integers $\Delta\ge1$ and $1\le r\le\Delta$.
+Let $\mathcal T_{\Delta,r}$ be the unlabelled rooted trees whose root
+has at most $r$ children and whose other vertices have at most
+$\Delta$ children. Forests of exactly $q$ such trees and total size
+$N$ have an explicit iterator with $O(N+1)$ full delay and
+$O(N+1)$ working words. Its state can be copied in $O(N+1)$ time.
+Initialization and exhaustion obey the same bound, uniformly in the
+two caps. The empty forest occurs exactly at $N=q=0$; for $q>0$ the
+class is nonempty exactly when $q\le N$.
+\end{lemma}
+\begin{proof}
+This is a degree-capped, height-free specialization of the tied-forest
+construction in Section~\ref{rl:tied-search}; we give the feasibility
+and class-selection details because a CAT bound alone would not give
+the asserted full delay.
+
+Order rooted trees recursively by
+\[
+ (\,|T|,\ \deg_{\rm child}(\operatorname{root}T),\
+       \text{the sorted word of child trees}\,).
+\]
+A tree is encoded by one size--arity token per vertex, in preorder.
+Subtree sizes delimit its child tokens, so this is a canonical
+$O(|T|)$-word encoding. The same order applies to every root-cap
+subalphabet; children always belong to $\mathcal T_{\Delta,\Delta}$.
+
+Every positive size is represented in $\mathcal T_{\Delta,r}$ by a
+path. Therefore, for a lower tree $y$ of size $s$, a nondecreasing
+word of $p\ge1$ trees at least $y$, with total size $R$, exists
+exactly when
+\begin{equation}
+ \label{eq:e4-capped-forest-feasible}
+ ps\le R.
+\end{equation}
+For sufficiency take $p-1$ copies of $y$ and one further copy when
+$R-(p-1)s=s$, or a path of size $R-(p-1)s>s$ otherwise. The latter
+tree exceeds $y$ by its size, independently of its shape. For $p=0$
+feasibility is exactly $R=0$.
+
+A tree of size $a$ and root arity $j$ exists precisely for
+$(a,j)=(1,0)$, or for $a\ge2$ and
+$1\le j\le\min(r,a-1)$. In the latter case its children form a
+$j$-tree forest over $\mathcal T_{\Delta,\Delta}$ of total size
+$a-1$. A witness consists of $j-1$ singleton children and a path
+child on the remaining vertices.
+
+Use exactly the mutually recursive tied tree/sequence tasks of
+Lemma~\ref{rl:no-dead-ends}, with fixed root count in each sequence
+task. At a sequence position the lower tree is the next reference
+tree while tied, and the previous chosen tree after the tie is
+released. A class $(a,j)$ is accepted only when the remaining
+$p-1$ trees of total size $R-a$, all at least the selected tree,
+pass~\eqref{eq:e4-capped-forest-feasible}. This depends on $a$, not
+on the selected shape. If a selected tree equals its reference,
+the reference suffix supplies a completion; if it is larger, the
+shape-independent test supplies one. A tree task tied to a reference
+of the same size and arity uses its reference child word. Induction
+on size therefore proves completeness, uniqueness, lexicographic
+order, and absence of dead branches. It also proves that a referenced
+task returns its reference first and only larger objects afterwards.
+
+The next nonempty class takes constant time. If $p=1$, its size is
+forced to $a=R$; if $p\ge2$, the allowed sizes form the interval
+$[1,\lfloor R/p\rfloor]$, intersected with the size lower bound.
+At a fixed size the arity interval is $\{0\}$ at $a=1$ and
+$[1,\min(r,a-1)]$ otherwise. Intersect this interval with the
+non-strict lower class and the optional strict previous-class bound.
+If the current size has no permitted arity, advance directly to the
+next permitted size and its first arity. All sizes in the displayed
+interval have at least one arity because $r\ge1$. Thus there is no
+scan over empty size--arity classes, including at exhaustion.
+
+Flattening the tasks into preorder decisions gives $O(N)$ tokens
+and constant-size control records. Each visited decision has an
+output completion, and each next-choice query costs constant time.
+Depth-first traversal between consecutive leaves, including its
+initial and final paths, consequently crosses $O(N)$ edges. As in
+Theorem~\ref{rl:forest-linear}, store references as indices into
+earlier completed sibling subtrees and record equality to a
+reference by the one-bit first-output flag. No completed-tree
+comparison or copied growing prefix is needed. Explicit token
+arrays, continuation records, free list and resume stack total
+$O(N)$ words and can be copied in $O(N)$ time. Writing an output
+also costs $O(N)$. Infeasible and empty cases use the displayed
+arithmetic tests.
+\end{proof}
+
+\begin{lemma}[Linear full delay with an indegree cap]
+\label{lem:e4-capped-functional-background}
+For any specified uniform indegree cap $\Delta\ge0$, all unlabelled
+simple $N$-vertex digraphs of outdegree at most one and indegree at
+most $\Delta$ have $O(N+1)$ full delay and $O(N+1)$ working words.
+The same is true when loops are forbidden. States are explicit and
+copyable within these bounds. The empty background has one output.
+\end{lemma}
+\begin{proof}
+For $\Delta=0$ the only graph is the edgeless graph. Suppose
+$\Delta\ge1$ and split a graph intrinsically into its sink-bearing
+components $A$ and its cycle-bearing components $B$.
+
+On $a>0$ vertices, the first part is a forest over
+$\mathcal T_{\Delta,\Delta}$. Run
+Lemma~\ref{lem:e4-capped-rooted-forest} for root counts
+$q=1,\ldots,a$. Every block is nonempty by the path witness, so
+transitions between blocks preserve linear full delay. At $a=0$
+there is just the empty forest.
+
+For a connected cyclic component, each cycle root already receives
+one incoming cycle arc (also when that arc is a loop). Its attached
+tree must therefore lie in $\mathcal T_{\Delta,\Delta-1}$.
+When $\Delta\ge2$, fix cycle length $k$ and generate an unordered
+forest of $k$ such trees of total size $b$. Construct its distinct
+ordered tree alphabet and multiplicities in linear time, as in
+Lemma~\ref{rl:alphabet}, and then generate all fixed-content
+necklaces using Theorem~\ref{thm:necklace-linear}. Every forest has
+at least one necklace. The forest and necklace iterators, alphabet
+construction, output copying, and block transitions therefore have
+$O(b)$ full delay and $O(b)$ explicit state. Run the nonempty cycle
+length blocks $1\le k\le b$, or $2\le k\le b$ in the loopless
+class. A path attached to one cycle position is a witness for every
+one of these blocks. For $\Delta=1$, the attached trees must all be
+singletons; generate the unique pure cycle directly, avoiding empty
+cycle-length blocks.
+
+Thus at each size $b\ge1$ (or $b\ge2$ without loops) there is a
+nonempty, copyable linear-delay connected catalogue. Generate all
+component-size partitions with minimum part one (or two), and
+apply Lemma~\ref{rl:catalogue-composition}. Such partitions have
+the direct linear successor described in
+Corollary~\ref{rl:fixed-disconnected}; no arbitrary-size-set
+preprocessing is needed. This gives a linear full-delay catalogue
+for $B$. Its size-zero catalogue is the singleton empty graph;
+in the loopless case size one is the sole forbidden size.
+
+Finally run the Cartesian products of the $A$ and $B$ catalogues
+over $a+b=N$, skipping the known impossible loopless value $b=1$.
+Every other product is nonempty. A complete carry, reset, split
+transition, initialization or exhaustion costs $O(N+1)$, and the
+two iterator states have that same total size. The intrinsic
+sink/cycle split proves uniqueness. Each output is a partial
+functional digraph satisfying the indegree cap; conversely all
+such digraphs have exactly this decomposition.
+\end{proof}
+
+\paragraph{Attribution and scope.}
+Degree-restricted rooted-tree generation is classical
+\cite{Li1996,LR1999}. Li's parenthood-restricted construction is
+analysed as CAT and explicitly contains dead partial prefixes;
+that analysis alone is not used as a worst-gap theorem here.
+The two lemmas instead spell out a restricted instance of the
+note's existing tied-forest and fixed-content necklace interfaces.
+No new general principle for rooted-tree generation is claimed.
+The positive-core fibre argument may now use
+Lemma~\ref{lem:e4-capped-functional-background}, so its existing
+indegree cap and outdegree cap can both be retained in the full
+possibly disconnected theorem. Connectedness does not follow from
+this fibre construction.

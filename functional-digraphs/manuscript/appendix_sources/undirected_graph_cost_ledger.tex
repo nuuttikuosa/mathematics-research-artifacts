@@ -1,0 +1,244 @@
+\section{Explicit bit costs for the full undirected application}
+\label{sec:ref-undirected-cost}
+
+We now account for the numerical costs of
+Theorem~\ref{thm:undirected-background-index}, including its arbitrary
+tree and unicyclic background. This calculation uses the actual free-tree,
+word-reversal and bracelet oracles. It does not transfer the directed
+application's exponents to different alphabets.
+
+Put $x=n+2$ and $F(k)=2^{O(k\log(k+1))}$, allowing different absolute
+constants in different occurrences. We use schoolbook integer arithmetic.
+The input reading cost $\lambda$ is stated separately. A degree cap is
+normalized to $0\le\Delta\le n-1$ when $n\ge1$; its original binary
+encoding is included in $\lambda$. All estimates below concern bit time
+and working bits, including a decoded output and excluding read-only input.
+
+\begin{theorem}[A concrete uniform degree for undirected E6]
+\label{thm:ref-undirected-explicit-cost}
+For simple unlabelled undirected graphs on $n$ vertices with
+\[
+ \kappa(G)=\sum_{C\in\operatorname{Comp}(G)}
+               \max(|E(C)|-|V(C)|,0)=k,
+\]
+fresh count, rank and unrank computations have respective bit-time bounds
+\[
+ O\bigl(\lambda+F(k)x^5\log x\bigr),\qquad
+ O\bigl(\lambda+F(k)x^7\bigr),\qquad
+ O\bigl(\lambda+F(k)x^8\bigr),
+\]
+and use $O(F(k)x^4)$ working bits. The same bounds hold with an input
+maximum-degree cap and with a bipartiteness requirement, separately or
+together. Their polynomial degrees are independent of $k$ and the cap.
+The order is exactly the kernel/parity-pattern/signed-decoration order
+of Theorem~\ref{thm:undirected-background-index}, with its specified
+free-tree, bracelet and background orders.
+
+For fixed $n,k$ and restrictions, the reusable preprocessing costs
+$O(\lambda+F(k)x^5\log x)$ time. After it, a count computation costs
+$O(F(k)x^4)$, a rank query costs $O(\lambda_G+F(k)x^7)$, and an unrank
+query costs $O(\lambda_r+F(k)x^8)$. All kernel-block counts may also be
+cached within the preprocessing bound; a repeated count then only reads
+and writes that integer.
+\end{theorem}
+
+\paragraph{One common integer-length bound.}
+Lemma~\ref{lem:weighted-bit-bound} applies here with absolute constants.
+Unrestricted rooted-tree counts are at most $4^w$ at size $w$.
+Words of such trees of total weight $w$ number at most $8^w$:
+each composition of $w$ contributes at most $4^w$, and there are at
+most $2^{w-1}$ compositions. Reversal and dihedral representatives
+are subsets of these words. A free tree can be represented by a rooted
+tree, so its count is also at most $4^w$. Thus $16^w$ bounds the
+disjoint tree/unicyclic component alphabet, and $32^w$ bounds its
+multisets by encoding each as its sorted component word.
+
+Caps, parity restrictions, ordinal tails and partial nonnegative
+products only select subsets of these classes. The word-transfer
+intermediates have the same weight-based bound, with at most polynomial
+factors for states or trace summands. Consequently all base-oracle counts,
+ordinals and truncated intermediate coefficients have $O(x)$ bits.
+Binomial coefficients are evaluated by interleaving multiplication and
+exact division; the numerator immediately before a division adds only
+the divisor's $O(\log x)$ bits. Actual graph or tree encodings need not
+have linear length: we use the separate bound $E=O(x^2)$.
+
+\paragraph{Reusable rooted-tree and free-tree counts.}
+Assume first $\Delta\ge1$ and put $d=\Delta-1$. The common branch
+alphabet is $\mathcal U_d$, with every vertex having at most $d$
+children. Incrementally form
+\[
+ T_j(z,y)=\prod_{i=1}^{j}(1-yz^i)^{-a_i},
+ \qquad a_i=|\mathcal U_{d,i}|,
+\]
+truncated at vertex and child counts at most $n$. Before inserting
+factor $j$, its exponent is known from the coefficient of size $j-1$
+in $T_{j-1}$ with at most $d$ children. Prefix sums in the child-count
+coordinate of the completed table provide every root capacity at once.
+These include capacity $\Delta-\deg_K(v)$ at a kernel vertex,
+$\Delta-2$ at an internal path or cycle vertex, and $\Delta$ at a
+free-tree centroid. The nonroot capacity remains $d$.
+
+Each weight-$j$ binomial factor has at most $\lfloor n/j\rfloor$
+nonconstant terms. The two-resource estimate of
+Lemma~\ref{lem:harmonic-mset-cost} therefore gives
+$O(x^3\log x)$ arithmetic operations, hence $O(x^5\log x)$ bit time
+and $O(x^3)$ bits of storage. No separate Euler product is needed for
+each root capacity.
+
+The same stream of prefix products supplies all unique-centroid counts.
+At stage $j$, extract the coefficients for total free-tree sizes
+$2j+1$ and $2j+2$, summing child counts at most $\Delta$.
+Indeed their allowed branch-size bound is exactly
+$\lfloor(w-1)/2\rfloor=j$. Stage $j=0$, before inserting any factor,
+supplies sizes one and two: their unique-centroid counts are one and
+zero. For even $w$, add the bicentroid count
+$\binom{a_{w/2}+1}{2}$. Keep only the current product and the extracted
+counts. Thus all free-tree counts fit in the same $O(x^5\log x)$ time
+bound; there is no extra factor of $n$ for separately constructing
+the centroid product at every size.
+
+\paragraph{Scalar totals for words and unicyclic components.}
+Let $A(z)=\sum_{w\ge1}a'_wz^w$ count the attached rooted-tree alphabet
+with capacities $(\Delta-2,\Delta-1)$, when $\Delta\ge2$.
+Compute $A(z)^h$, $0\le h\le n$, once, truncated at degree $n$.
+Repeated naive convolution costs $O(x^3)$ arithmetic operations and
+$O(x^5)$ bit time. The all-word count at length $\ell$ is supplied
+by $A(z)^\ell$. Palindrome counts at lengths $2h$ and $2h+1$ are
+supplied respectively by
+\[
+ A(z^2)^h,\qquad A(z)A(z^2)^h.
+\]
+The number of two-element reversal orbits is half the difference
+between all words and palindromes, coefficient by coefficient.
+Store these counts by both total weight and letter length. Selecting
+length at least two for loop words, or a prescribed length parity,
+then only sums cached entries. In particular, a one-letter word with
+a large tree is not accidentally admitted as a loop decoration.
+
+The scalar dihedral Burnside calculation similarly gives every
+unicyclic length block within $O(x^3)$ arithmetic operations and
+$O(x^5)$ bits of time. It uses $A(z^2)^h$ and
+$A(z)^2A(z^2)^{h-1}$ for the two even reflection types, and the odd
+formula above. Retain lengths at least three, and only even lengths
+for the bipartite version. None of these grade-count computations
+calls a threshold-ranking algorithm.
+
+After combining the free-tree and unicyclic counts, the one-resource
+background Euler product costs $O(x^2\log x)$ arithmetic operations,
+or $O(x^4\log x)$ bit time. Together with the finite kernel and signed
+group catalogues, all reusable counts therefore fit in
+$O(F(k)x^5\log x)$ preprocessing time.
+
+\paragraph{Queries and decoding.}
+The relevant bounds after those tables are available are
+\[
+\begin{array}{l|c|c}
+ \text{alphabet or query}&\text{rank/query time}&\text{unrank time}\\\hline
+ \text{two-resource tree tail}&O(x^5\log x)&\text{not applicable}\\
+ \text{rooted-tree family or free tree}&O(x^6\log x)&O(x^7\log x)\\
+ \text{fixed-length word interval query}&O(x^5)&\text{not applicable}\\
+ \text{word reversal-orbit letter}&O(x^6\log x)&O(x^7\log x)\\
+ \text{unicyclic component}&O(x^7)&O(x^8)\\
+ \text{one-resource background tail}&O(x^4\log x)&\text{not applicable}\\
+ \text{whole background letter}&O(x^7)&O(x^8).
+\end{array}
+\]
+Here a rooted-tree family has total size at most $n$, rather than $n$
+unrelated trees each of size $n$.
+
+For tree multisets there are at most $n$ selected children across the
+entire recursive forest. Ranking needs $O(n)$ tail queries, and unranking
+needs $O(n^2)$, since the grade ordinals have $O(n)$ bits. We retain this
+bound: even though there are only $n$ recursive child choices, their
+subtree weights can sum to $\Theta(n^2)$ on a path. The flat-word
+weight-aware lemma cannot simply replace that sum by $n$.
+The same reasoning applies at the unique centroid; its branch-size
+bound stays the one specified by the original free-tree size. The
+bicentroid's unordered-pair calculation is smaller than these bounds.
+Actual children are decoded only after their numerical tokens have
+been selected.
+
+For a reversal-word interval query, the two-state comparison recurrence
+has $O(\ell)$ pair steps, each with $O(x^2)$ arithmetic work. The
+$O(x)$-bit bound gives $O(x^5)$ bit time. A word rank needs $O(n)$
+such queries. Lemma~\ref{lem:weight-aware-unrank} also bounds its
+unranking by $O(n)$ interval queries, since its selected letter weights
+sum to at most $n$ and each rooted-tree grade is exponentially bounded.
+The numerical part costs $O(x^6)$; decoding the selected rooted-tree
+family still costs $O(x^7\log x)$ and dominates it. Thus the displayed
+word-orbit unrank row is unchanged. No unrelated worst-case tree is
+charged separately at every word position.
+
+For bracelets, the forward-reset renewal computation, including
+its sparse tail-difference blocks, costs $O(x^7)$ bits for a fixed-length
+threshold over this rooted-tree alphabet and $O(x^4)$ working bits.
+The cycle recurrence~\eqref{eq:cycle-renewal-trace} treats one orientation;
+the bracelet threshold used here enforces both orientations through
+the tensor indicator and its separate reflection counts.
+A component rank needs one such query after encoding its attached trees.
+The selected letter weights sum to the component size, and
+Lemma~\ref{lem:weight-aware-unrank} reduces unranking to $O(n)$
+threshold queries. Hence its numerical cost is $O(x^8)$; the
+$O(x^7\log x)$ selected-tree decoding is smaller. The length block
+is chosen from cached scalar counts. This proves the unicyclic row,
+including the two small reflection action cases in the oracle even
+though the graph application only retains $\ell\ge3$. The refinement
+uses exponential graph-alphabet grades; it does not change the
+generic $B$-dependent weighted-bracelet bound.
+
+The background's own multiset selection needs $O(n)$ tail queries for
+rank and, by Lemma~\ref{lem:weight-aware-unrank}, also $O(n)$ for
+unrank. Its components form a flat size-first word with exponentially
+bounded grades and positive selected sizes $w_i$ satisfying
+$\sum_iw_i\le n$. Empty grades are handled by cumulative ordinal
+boundaries, so numerical selection never requires decoding a trial
+component. Invoke each selected component oracle with its local size
+cutoff $w_i$ and truncate redundant capacities to that local size.
+The size-first ordinal order is unchanged by this truncation. For every
+fixed $a\ge1$,
+\[
+ \sum_i w_i^a\le n^a,\qquad
+ \sum_i w_i^a\log(w_i+2)\le n^a\log(n+2).
+\]
+Thus the total component rank and decoding costs are $O(x^7)$ and
+$O(x^8)$, respectively. In particular one must not multiply the global
+worst-case unicyclic cost by the number of selected components.
+
+\paragraph{The signed finite-slot engine and space.}
+The orbit alphabets now have cached grade-count cost $C_{\rm c}=O(x)$,
+rank cost $C_{\rm r}=O(x^7)$, unrank cost $C_{\rm u}=O(x^8)$,
+grade-count bit bound $L=O(x)$, and encoding bound $E=O(x^2)$.
+The background involution is the identity, so all its letters have
+fixed kind; its unique empty letter is included directly at weight zero.
+There are at most $5k+1$ slots. The signed templates, signed group,
+kernel catalogue and bipartite parity-pattern work contribute only
+$F(k)$. Substitution into the explicit signed version of the finite-slot
+bound gives $O(F(k)x^4)$ for one prefix count and $O(F(k)x^5)$ for
+the numerical selections in tuple unranking. These are dominated by
+the displayed base-oracle bounds and preprocessing.
+
+The engine uses $O(F(k)x^3)$ bits, the rooted and scalar power tables
+use $O(x^3)$ bits, and the background tail table uses $O(x^2)$ bits.
+The bracelet working vectors use $O(x^4)$ bits. Reuse one temporary tail
+table at a time and discard it before recursive decoding; the recursion
+stack stores selected tokens, not a stack of full dynamic-programming
+tables. Adding the decoded output and cached kernel-block counts gives
+the stated $O(F(k)x^4)$ space bound.
+
+For $\Delta=0$ only singleton background components are possible;
+for $\Delta=1$ the only types are singletons and edges. For $\Delta=2$
+there are paths and cycles, with even cycles in the bipartite case.
+No positive-excess component exists at any of these caps, so $k>0$
+is rejected directly. At $n=0$ only the empty graph with $k=0$ is
+possible. These direct cases avoid negative child capacities and do
+not affect the bounds. Out-of-range ranks are rejected after comparison
+with the count. This proves Theorem~\ref{thm:ref-undirected-explicit-cost}.
+
+\paragraph{Scope of the improvement.}
+The result supplies explicit degrees for this complete undirected
+interface, including the background. The scalar Burnside formulas,
+centroid split, word comparison, multiset products and signed group
+reduction are established ingredients. The bounds improve the deliberately
+coarse evaluation previously given in this note; they assert neither
+optimality nor historical priority for the resulting graph index.

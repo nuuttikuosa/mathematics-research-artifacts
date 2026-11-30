@@ -1,0 +1,350 @@
+{
+  "status": "PASS",
+  "construction": "Enumerate all accepted tails; build trie of reversals; bottom-up equal-depth labelled-child-signature minimization.",
+  "predicate": "anchor+tail is its minimum rotation, strictly below threshold, and its reversed rotation minimum is >= threshold; exact positive total weight.",
+  "cases": [
+    {
+      "name": "old_witness_acacacb",
+      "alphabet": "abc",
+      "weights": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "anchor": "ab",
+      "threshold": "acacacb",
+      "target_weight": 7,
+      "enumerated_candidates": 243,
+      "accepted_words": 27,
+      "trie_nodes_including_empty_root": 55,
+      "retained_dag_states": 13,
+      "dag_states_by_layer": [
+        1,
+        1,
+        3,
+        4,
+        3,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.002697
+    },
+    {
+      "name": "old_witness_acacacc",
+      "alphabet": "abc",
+      "weights": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 7,
+      "enumerated_candidates": 243,
+      "accepted_words": 26,
+      "trie_nodes_including_empty_root": 53,
+      "retained_dag_states": 13,
+      "dag_states_by_layer": [
+        1,
+        1,
+        3,
+        4,
+        3,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.003041
+    },
+    {
+      "name": "fixed_x_family_m1",
+      "alphabet": "abcd",
+      "weights": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "d": 1
+      },
+      "anchor": "ab",
+      "threshold": "accccccc",
+      "target_weight": 8,
+      "enumerated_candidates": 4096,
+      "accepted_words": 540,
+      "trie_nodes_including_empty_root": 857,
+      "retained_dag_states": 27,
+      "dag_states_by_layer": [
+        1,
+        2,
+        5,
+        7,
+        7,
+        4,
+        1
+      ],
+      "all_suffix_checks": 5461,
+      "common_child_and_quotient_checks": 5460,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.052344
+    },
+    {
+      "name": "fixed_x_family_m2",
+      "alphabet": "abcd",
+      "weights": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "d": 1
+      },
+      "anchor": "ab",
+      "threshold": "accccccccc",
+      "target_weight": 10,
+      "enumerated_candidates": 65536,
+      "accepted_words": 6085,
+      "trie_nodes_including_empty_root": 9697,
+      "retained_dag_states": 95,
+      "dag_states_by_layer": [
+        1,
+        2,
+        6,
+        17,
+        24,
+        25,
+        15,
+        4,
+        1
+      ],
+      "all_suffix_checks": 87381,
+      "common_child_and_quotient_checks": 87380,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.946644
+    },
+    {
+      "name": "positive_weights_1",
+      "alphabet": "abc",
+      "weights": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 14,
+      "enumerated_candidates": 243,
+      "accepted_words": 3,
+      "trie_nodes_including_empty_root": 13,
+      "retained_dag_states": 8,
+      "dag_states_by_layer": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.002216
+    },
+    {
+      "name": "positive_weights_2",
+      "alphabet": "abc",
+      "weights": {
+        "a": 1,
+        "b": 2,
+        "c": 3
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 15,
+      "enumerated_candidates": 243,
+      "accepted_words": 9,
+      "trie_nodes_including_empty_root": 28,
+      "retained_dag_states": 11,
+      "dag_states_by_layer": [
+        1,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.001806
+    },
+    {
+      "name": "positive_weights_3",
+      "alphabet": "abc",
+      "weights": {
+        "a": 2,
+        "b": 1,
+        "c": 4
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 15,
+      "enumerated_candidates": 243,
+      "accepted_words": 2,
+      "trie_nodes_including_empty_root": 10,
+      "retained_dag_states": 8,
+      "dag_states_by_layer": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.001653
+    },
+    {
+      "name": "positive_weights_4",
+      "alphabet": "abc",
+      "weights": {
+        "a": 2,
+        "b": 1,
+        "c": 4
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 18,
+      "enumerated_candidates": 243,
+      "accepted_words": 5,
+      "trie_nodes_including_empty_root": 19,
+      "retained_dag_states": 11,
+      "dag_states_by_layer": [
+        1,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.001682
+    },
+    {
+      "name": "positive_weights_empty",
+      "alphabet": "abc",
+      "weights": {
+        "a": 2,
+        "b": 1,
+        "c": 4
+      },
+      "anchor": "ab",
+      "threshold": "acacacc",
+      "target_weight": 1,
+      "enumerated_candidates": 243,
+      "accepted_words": 0,
+      "trie_nodes_including_empty_root": 1,
+      "retained_dag_states": 0,
+      "dag_states_by_layer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_suffix_checks": 364,
+      "common_child_and_quotient_checks": 363,
+      "equal_depth_minimization_verified": true,
+      "seconds": 0.001205
+    }
+  ],
+  "witness_distinctions": [
+    {
+      "threshold": "acacacb",
+      "suffixes": [
+        "bbc",
+        "bcc"
+      ],
+      "distinct_parent_state_ids": [
+        9,
+        6
+      ],
+      "after_prepend_a_state_ids": [
+        null,
+        1
+      ],
+      "parent_counts": [
+        4,
+        5
+      ],
+      "child_counts": [
+        0,
+        1
+      ],
+      "accepted_child": "abcabcc"
+    },
+    {
+      "threshold": "acacacc",
+      "suffixes": [
+        "bbc",
+        "cbc"
+      ],
+      "distinct_parent_state_ids": [
+        7,
+        6
+      ],
+      "after_prepend_a_state_ids": [
+        null,
+        1
+      ],
+      "parent_counts": [
+        4,
+        5
+      ],
+      "child_counts": [
+        0,
+        1
+      ],
+      "accepted_child": "abcacbc"
+    }
+  ],
+  "fixed_x_family": [
+    {
+      "m": 1,
+      "distinct_states_at_cut": 2,
+      "state_ids": [
+        7,
+        3
+      ],
+      "matrix_entries_checked": 4
+    },
+    {
+      "m": 2,
+      "distinct_states_at_cut": 4,
+      "state_ids": [
+        31,
+        14,
+        26,
+        13
+      ],
+      "matrix_entries_checked": 16
+    }
+  ],
+  "totals": {
+    "cases": 9,
+    "candidates_per_enumeration": 71333,
+    "all_suffix_checks": 95390,
+    "common_child_and_quotient_checks": 95381
+  },
+  "limitations": [
+    "Explicit finite alphabet; exponentially many candidate tails are enumerated.",
+    "This reference implementation does not preserve the sparse E6 oracle time or space bounds.",
+    "No implicit-alphabet performance claim, optimized implementation claim, or graph-index implementation claim.",
+    "Finite tests supplement the independent mathematical residual-language and state lower-bound proofs."
+  ],
+  "script_sha256": "7e7742fd169a6133068cfd79aaf79f82b04056b3d9005e74e6c74b222fb65378"
+}

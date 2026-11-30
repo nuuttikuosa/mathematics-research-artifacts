@@ -1,0 +1,104 @@
+\subsection{Actual-adjacency CAT for partial functions}
+\label{sec:partial-adjacency-cat}
+
+The same maintained-array guarantee extends to partial functions.  Here an
+undefined outgoing value is represented by $-1$; loops are allowed at the
+vertices whose values are defined.
+
+This is a product corollary of the preceding implementation theorem,
+not a new structural decomposition: the specification
+$\operatorname{MSET}(\mathcal T+\operatorname{CYC}(\mathcal T))$
+already lies within the generic multiset--cycle framework
+\cite{MM2003,MM2004}.  The proof accounts explicitly for forest updates,
+restarted functional iterators and one shared array.
+
+\begin{corollary}
+\label{cor:partial-adjacency-cat}
+Let $P_n$ be the number of isomorphism classes of partial functions on
+$n\ge1$ vertices, equivalently simple digraphs of outdegree at most one.
+They admit an iterator maintaining an ordinary mutable length-$n$
+out-neighbor array, with total time $O(n+P_n)$, full worst-case delay
+$O(n)$, and $O(n)$ working words. The empty function at $n=0$ is
+a separate constant-time one-output case. Copying the array at every
+notification is an observer cost.
+The word-RAM model and inclusion of initialization and termination are
+those of Theorem~\ref{thm:rotation-all-functional-cat}.
+\end{corollary}
+
+\begin{proof}
+Every weak component of a partial function is either a rooted in-tree whose
+root has undefined value, or an ordinary connected functional digraph.
+Let $k$ be the total number of vertices in the former components and put
+$m=n-k$.  This split is intrinsic, so isomorphism classes are precisely
+pairs consisting of an unordered rooted forest on $k$ vertices and an
+ordinary functional graph on $m$ vertices.
+
+Write $t_s$ for the number of rooted trees on $s$ vertices and $F_m$ for
+ordinary functional graph classes.  Adding an auxiliary root above all
+forest roots gives a bijection with rooted trees on $k+1$ vertices.
+Consequently, with $U_k=t_{k+1}$,
+\[
+             P_n=\sum_{k=0}^n U_k F_{n-k}.
+\]
+For each $k$, enumerate the sink forests with the mutable
+Beyer--Hedetniemi iterator on $k+1$ vertices~\cite{BH1980}.  Its parent
+array uses auxiliary vertex~1 and real vertices $2,\ldots,k+1$.
+The actual sink-forest array occupies positions $0,\ldots,k-1$:
+a real vertex $v$ has value $-1$ when its parent is~1, and otherwise
+has value $\operatorname{parent}(v)-2$.  Maintain a parent index together with every level-sequence cell.
+In the repeated suffix block of a BH transition, an old parent before
+the copied block remains unchanged, while a parent inside the block is
+translated by the same displacement as its child. Thus parent maintenance
+adds constant work per changed suffix cell, preserving the published
+total suffix charge. Update precisely the corresponding real entries.
+This also preserves the \emph{worst-case} bound: locating the two block
+boundaries and rewriting the suffix each require at most \(k+1\) steps
+in the BH successor rule~\cite[Section~3, p.~541]{WROM1986}. No parent is
+recovered by a fresh backward search from every rewritten vertex.
+No full forest copy is made at each visit.  Initialization and the
+complete forest pass cost $O(k+U_k)$ and use $O(k)$ words.
+
+For one forest, run the actual-adjacency iterator of
+Theorem~\ref{thm:rotation-all-functional-cat} on the remaining $m$
+vertices as the fastest product factor.  Its target entries occupy
+positions $k,\ldots,n-1$ in the \emph{same} mutable array, and its
+target values include the offset~$k$.  Restart this factor from its
+first graph whenever the forest advances.  Its complete run, including
+initialization, restart and termination, costs $O(m+F_m)$.
+
+For $k\ge1$, the distinct-height broom trees give $U_k=t_{k+1}\ge k$;
+also $U_0=1$.  For $m\ge1$, $F_m\ge m$: for each cycle length
+$1,\ldots,m$, take that cycle and attach all remaining vertices as
+leaves at one cycle vertex.  These are pairwise nonisomorphic because
+their cycle lengths differ; $F_0=1$.  Thus the forest pass costs
+$O(U_k)$ and every restarted functional pass costs $O(F_m)$.
+The complete fixed-$k$ product costs $O(U_kF_m)$, besides a conservative
+$O(n)$ cost for constructing the block.
+
+Summing gives $O(P_n+n^2)$, and the polynomial setup is absorbed without
+any counting asymptotic.  The ordinary functional classes already contain
+all disjoint unions of cycles of lengths one, two and three.  Independently
+choose the number of two-cycles in
+$0,\ldots,\lfloor n/4\rfloor$ and the number of three-cycles in
+$0,\ldots,\lfloor n/6\rfloor$, filling the remaining vertices with loops.
+These choices use at most $n$ vertices and are distinct, so
+\[
+ P_n\ge F_n\ge
+  (\lfloor n/4\rfloor+1)(\lfloor n/6\rfloor+1)>n^2/24
+ \quad(n\ge1).
+\]
+This proves the total bound $O(n+P_n)$; $n=0$ is immediate.
+
+There are no empty blocks: each $k$ has at least one forest and every
+functional factor has at least one output.  An advance consists of one
+functional successor, possibly one BH successor and one functional reset,
+or construction of the next $k$ block.  These take $O(m)+O(k)=O(n)$
+time, including the first and final operations.  The one actual target
+array, sink-forest state and functional-factor state together use $O(n)$
+words.  No rank table or count oracle is used.
+\end{proof}
+
+\paragraph{Scope.}
+This is an unrestricted partial-function result.  It does not automatically
+add exact sink counts, component counts, height bounds or degree bounds to
+the CAT guarantee.

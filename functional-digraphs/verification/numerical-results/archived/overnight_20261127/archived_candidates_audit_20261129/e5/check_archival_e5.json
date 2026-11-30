@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "scope": "Archived generator output correctness for k<=6, exact class sets. Does not establish full delay or packed-space complexity.",
+  "results": [
+    {
+      "k": 1,
+      "connected": false,
+      "classes": 1,
+      "exact_set_match": true
+    },
+    {
+      "k": 1,
+      "connected": true,
+      "classes": 1,
+      "exact_set_match": true
+    },
+    {
+      "k": 2,
+      "connected": false,
+      "classes": 3,
+      "exact_set_match": true
+    },
+    {
+      "k": 2,
+      "connected": true,
+      "classes": 2,
+      "exact_set_match": true
+    },
+    {
+      "k": 3,
+      "connected": false,
+      "classes": 6,
+      "exact_set_match": true
+    },
+    {
+      "k": 3,
+      "connected": true,
+      "classes": 3,
+      "exact_set_match": true
+    },
+    {
+      "k": 4,
+      "connected": false,
+      "classes": 15,
+      "exact_set_match": true
+    },
+    {
+      "k": 4,
+      "connected": true,
+      "classes": 6,
+      "exact_set_match": true
+    },
+    {
+      "k": 5,
+      "connected": false,
+      "classes": 31,
+      "exact_set_match": true
+    },
+    {
+      "k": 5,
+      "connected": true,
+      "classes": 10,
+      "exact_set_match": true
+    },
+    {
+      "k": 6,
+      "connected": false,
+      "classes": 75,
+      "exact_set_match": true
+    },
+    {
+      "k": 6,
+      "connected": true,
+      "classes": 22,
+      "exact_set_match": true
+    }
+  ],
+  "loaded_local_modules": {
+    "archived_candidates_audit_20261129/e5/check_archival_e5.py": "0b0f480e2621e849b2f40d4b38c38de8449b09f738f0f3b12f8be9c4365c7390",
+    "archived_candidates_audit_20261129/e5/check_e5.py": "c545253c5903daac2d73aaf02a019ed57b94d366b0f77e3b0a106df18ce86c01",
+    "linear_implementation/functional_digraphs.py": "af3c8edcc453d071775b94421f06ab7be07f8870763788a4b732cafca6131879",
+    "linear_implementation/fixed_content.py": "f00bb39d67a02385ad8ba1432ec3ac4e98b7ec4e0d5d1be2fddc9d94ecad8b90",
+    "linear_implementation/fixed_content_linear.py": "ea0965e32bfd53f824519d026148d3a6fb3bde24a236a4fa4a043210d3be4072",
+    "forest_extensions/constant_class_scan.py": "fc668f48a237cbf637c458a28cf15ff933e7598784fa43b10c165976795e3f0a",
+    "forest_extensions/snapshot_forest.py": "b919b6fba64a68a88f14471982d6e4a9f3e92a3364c1739b8aab55678029a0f6",
+    "forest_extensions/restricted_partitions.py": "fe8747709f1297cb6c0936d4f24db115f05b3406776a809fca449b3b7daa9bc5",
+    "forest_extensions/restricted_graphs.py": "77d869d4a8147001fd0ce1480e545ebb9ac6df34e8ff5857a027962f273c1041",
+    "forest_extensions/indexed_partitions.py": "0185cc440beea576ab3c9d011de7b9d0b70c0f01fc8ff0a37070db1de3cfab85",
+    "forest_extensions/fast_restricted_graphs.py": "0272a18c6439e0bc62fe1321e136a38d82de22758b00b1dba4810a6b9b43f5a4",
+    "forest_extensions/resource_graphs.py": "ae403e6de92b9d7512a4502f10b09adc34be4c6e09f26d1eb9847ef67157f295",
+    "forest_extensions/bounded_degree_audit/bounded_classes.py": "252cd7ea40a2dee9a69ee3b7a7576f98a095d3f10c52a99e152da102a740b015",
+    "bounded_extra_arcs/sparse_canon.py": "5890a65583f918fc0491884c459128505afe2b268d2f42b20a22fcad5a67dd91",
+    "bounded_extra_arcs/linear_sparse_canon.py": "a8b2265bd72e31f5704bf14edc5c0f4f138930b0de849453c7c811afc5d4afdd",
+    "forest_extensions/dpt_linear_audit/dpt_linear.py": "c44f2ffda0c672a7598bfaf236381347db5090e85da976a407ef34f38e362e3e",
+    "forest_extensions/bounded_degree.py": "eca4f3ffc7897c3a6bc09d9c1c05fb7d192625cc8ffaba718561362a3f4b9713",
+    "forest_extensions/bounded_resource_graphs.py": "0a3b7a5f180040b0f8113d22fc705679bad059ba573103bb3b74bf5c90e14ffc",
+    "bounded_extra_arcs/vertex_reductions.py": "2136eea6e18ccc4807683350ab753fb28835de3c5a40dcd8f614cf19cea7e6dd",
+    "bounded_extra_arcs/kernel_equality.py": "472f2f0a2a4a1b8f89e9535a6d2973fcb70935149e2c1d820eaa90f468ade1c8"
+  },
+  "script_sha256": "0b0f480e2621e849b2f40d4b38c38de8449b09f738f0f3b12f8be9c4365c7390"
+}

@@ -1,0 +1,498 @@
+%
+\section{A restricted near-linear-delay refinement: bounded directed paths}
+\label{sec:e4-path-bounded-batch}
+
+The quadratic child query repeats a linear canonization for each of
+linearly many inverse extensions.  A bounded path length permits these
+canonizations to share most of their rooted-tree data.  The resulting
+bound improves the exponent of $n$ on a restricted class, with an explicit dependence on the path bound and a different
+canonical ordering.  It is not a linear
+delay theorem for unrestricted E4.
+
+Write $p(G)$ for the largest number of edges in a directed path with
+distinct vertices.  In particular a loop alone has $p(G)=0$.  The empty
+graph also has value zero.  The bound $h$ below is an input bound, not a
+hidden parameter: its dependence is displayed explicitly.
+
+\begin{theorem}[Path-bounded refinement]
+\label{thm:e4-path-bounded}
+Fix $k\geq0$.  The unlabelled simple directed graphs on exactly $n\geq1$
+vertices satisfying
+\[
+ e_+(G)=k,\qquad p(G)\leq h
+\]
+can be generated with full delay
+\[
+ O_k\bigl(n(h+1)\log(n+2)\bigr)
+\]
+and $O_k(n(h+1))$ working words.  Uniform indegree and
+outdegree upper bounds may also be supplied.  Loops and sinks are
+allowed; the loopless variant has the same bounds.  The statement is
+for possibly disconnected graphs.  One may normalize $0\leq h<n$.
+For a fixed $h$ this is near-linear delay; the polynomial dependence
+on $h$ also permits $h=O(\log^c(n+2))$.
+\end{theorem}
+
+As with the degree caps elsewhere in the note, bounds are supplied in
+normalized word form; clamp $h$ to $n-1$. Reading an arbitrarily long
+binary encoding of a bound has its additional input-reading cost.
+
+The proof has three distinct parts.  First, the path restriction is
+compatible with the existing reductions and padding.  Second, an
+offline batch of local changes has a compact exact representation.
+Third, that representation supplies the actual canonical-parent test,
+including its tie-breaking rule.  The third part cannot be replaced
+by a claim that ordinary tree isomorphism is fast.
+
+The class has unbounded size even when both $k$ and $h$ are fixed:
+take $c\to a,c\to b$ with $a,b$ sinks, and attach arbitrarily many
+ordinary sources to $a$.  This has $k=1$ and $h=1$.  For bounded
+indegree, attaching binary in-trees to a fixed exceptional core gives
+examples with unbounded size and logarithmic $h$.  The displayed
+dependence on $h$, rather than an unspecified factor depending on it,
+is what makes the latter regime part of the assertion.
+
+\subsection{Path bounds and source-free exceptional parts}
+
+\begin{lemma}[Reading directed path length from all spines]
+\label{lem:e4-path-spines}
+For each functional spine $F$ of $G$, let $d$ denote maximum depth in
+a sink-rooted tree, and let $d_C$ denote maximum depth of a tree attached
+to a directed cycle $C$ of length $\ell_C$.  Then
+\[
+ p(G)=\max_F\max\bigl(\{d\}\cup
+                 \{d_C+\ell_C-1:C\text{ a cycle of }F\}\bigr),
+\]
+with maximum zero for an empty collection.  Thus $p(G)$ is computable
+in $O_k(|V(G)|)$ time.  If $p(G)\leq h$, every spine tree has depth at
+most $h$ and every spine cycle has length at most $h+1$.
+\end{lemma}
+\begin{proof}
+The displayed quantities are exactly the longest simple directed path
+lengths in a partial function: a path follows its tree toward a sink,
+or reaches a cycle and traverses at most all but one of its cycle edges.
+Every simple directed path of $G$ extends to a spine choice, by choosing
+its next edge at each vertex of the path and choosing arbitrary outgoing
+edges elsewhere.  Conversely each spine is a subgraph of $G$.  There
+are at most $2^k$ spines, and their tree depths and cycle lengths are
+computed by peeling and a linear traversal.
+\end{proof}
+
+All original reductions preserve the inequality $p(G)\leq h$.
+Deletions are immediate.  For a suppression with surviving endpoints
+$a\neq b$, any simple path using the new arc $a\to b$ lifts to the
+old path through the removed vertex.  That vertex is absent from the
+new path, so the lift is still simple.  If $a=b$, the new arc is a loop
+and is not used by any simple path.  Deleting an isolated two-cycle
+in the loopless variant is also harmless.  Removing or adding isolated
+sinks changes no path length.  Consequently the projected $Q$ forest
+and the padding bijection $\Phi_n$ restrict to this class without a
+new prolongability assumption.
+
+\begin{lemma}[Source-free exceptional part]
+\label{lem:e4-source-free-path-core}
+Let $H$ be isolate-free, with $e_+(H)=k$, $p(H)\leq h$, and no ordinary
+source leaf.  Then all but at most $2k(h+1)$ vertices lie in components
+that are bare directed cycles.  Up to isomorphisms that rotate such
+cycles and exchange equal cycle components, only $O_k(h+1)$ inverse
+extensions of $H$ produce a graph with no ordinary source leaf.
+\end{lemma}
+\begin{proof}
+Fix a functional spine and mark the endpoints of its $k$ extra arcs.
+There are at most $2k$ marked vertices.  A spine component with no mark
+must be a bare directed cycle: a nontrivial rooted tree would have an
+unmarked ordinary source, while an unmarked singleton sink would be
+isolated in $H$.
+
+Every off-cycle leaf in a marked spine component is marked, since an
+unmarked one would again be an ordinary source of $H$. Start at each
+such leaf and follow the spine until a sink or the first repeated
+vertex; in a cyclic component this path includes the entire cycle.
+A singleton sink counts as a marked starting leaf. A marked cyclic
+component with no off-cycle leaf is a bare cycle; cover it by one
+simple path starting at any of its marked vertices. These starts are
+distinct marked vertices, hence at most $2k$ in total. Each covering
+path has at most $h+1$ vertices, and their union covers every marked
+component. This proves the sharper bound $2k(h+1)$. Extra arcs meet
+only marked components, so the unmarked bare cycles are also components
+of $H$ itself.
+
+The exceptional part has $O_k(h+1)$ vertices and arcs.  It suffices to
+try all relevant sink extensions and arc subdivisions there, and one
+subdivision on one representative of each bare-cycle length present.
+There are at most $h+1$ such lengths.  Include the one isolated-loop
+extension, or the isolated-two-cycle extension in the loopless class.
+These exhaust source-free inverse extensions.  Source attachment and
+disjoint-path addition create a source and are excluded from this
+count.  Choosing fewer trials only uses explicit automorphisms of the
+host, so it does not discard a child isomorphism class.
+\end{proof}
+
+\subsection{An exact offline batch primitive}
+
+We specify a new fixed structural order; the old canonical code is
+not silently assumed to support updates.  A coloured rooted-tree type
+is ordered by
+\[
+ (\text{number of vertices},\ \text{root colour mask},\
+                  \text{nondecreasing word of child types}),
+\]
+lexicographically, with a proper prefix first.  This is a well-founded
+intrinsic order, since children have smaller size.  A sink component
+is its tagged root type.  A cycle component is tagged separately and
+ordered by its length and then the least cyclic rotation of its word
+of root types.  A coloured spine is the sorted word of its component
+types.  Minimize this complete coloured-spine object over every spine
+choice and every ordering of the extra arcs.  Decode components in
+that order, trees in preorder, and extra arcs from their endpoint
+colours.  Denote the resulting canonical representative by $C_*$.  No
+numeric rank assigned during a batch forms part of its definition.
+
+\begin{lemma}[Batch of a bounded number of local edits]
+\label{lem:e4-offline-batch}
+Let $H$ have $m$ vertices, excess $k$, and $p(H)\leq h$, where
+$0\leq h\leq m+2$. Consider
+$O(m+1)$ graphs, each obtained from $H$ by at most a fixed constant
+number of the following edits: adding or removing an ordinary source
+leaf, extending a sink, subdividing an arc, and adding or removing
+an isolated component of at most two vertices.  Suppose their extra
+arcs correspond to those of $H$ under these edits.  Their $C_*$ keys
+and their relative order can be computed together in
+\[
+ O_k((m+1)(h+1)\log(m+2))
+\]
+time and $O_k((m+1)(h+1))$ words.  The batch can also include
+unrelated comparator graphs, each of excess $k$, size $O(m+1)$ and
+path length $O(h+1)$, of total size $O_k((m+1)(h+1))$,
+with the same asymptotic bounds.  It can return, for each graph,
+the ordinary source leaf chosen by maximum pendant-chain length and
+then by its $C_*$ vertex label.
+\end{lemma}
+
+\paragraph{Local descriptors.}
+Enumerate the at most $2^k k!$ marked spines of the host.  The spine
+choices and extra-arc orderings correspond bijectively across each
+one-vertex inverse extension.  If a subdivided arc is a spine arc,
+insert its new vertex in that arc.  If it is an extra arc $a\to b$,
+replace it by the extra arc $a\to x$ and the spine arc $x\to b$;
+move precisely its target marker from $b$ to $x$.  A source attachment
+adds a spine leaf, and a sink extension adds a new spine root.  These
+are a constant number of local child-list and colour changes.
+
+A constant number of edits affects only $O(h+1)$ ancestors in each
+spine forest.  Modified cycles have length $O(h+1)$.  A changed rooted
+term can therefore be described by a host vertex, its new colour,
+and a constant number of deleted and inserted child occurrences;
+new vertices use an empty base child list.  Two paths of influence
+may merge, but at the merge only a constant number of children change.
+The total number of base terms and changed descriptors over the batch
+is $q=O_k((m+1)(h+1))$.  Unrelated comparator graphs contribute their
+ordinary terms within the same total budget.  Inverse candidates are
+stored as constant-size edit records; no full graph or tree is copied
+per local trial.
+
+\paragraph{Only constantly many base words per host vertex.}
+Let $C$ be a constant bounding the total number of inserted and deleted
+vertices in a trial.  The corresponding rooted subtree at a surviving
+host vertex $v$ changes size by at most $C$.  Hence a descriptor based
+at $v$ is processed at one of only $2C+1$ possible sizes
+$w\in[|T_v|-C,|T_v|+C]$.  This observation is stronger than the bound
+on the number of changed ancestors: it controls how often a large
+unchanged child list is read.
+
+Process descriptors in increasing subtree size $w$.  For every requested
+pair $(v,w)$, form the sorted word $B_{v,w}$ of the ranks of the
+\emph{original} children of $v$ whose subtree size is less than $w$.
+Retain the identity of each actual child occurrence with its position.
+All these child ranks are already known.  An original child of size
+at least $w$ cannot remain in a size-$w$ descriptor, so omitting it is
+correct; if it is among the deleted children, no deletion from the
+word is necessary.  The sum of lengths of these base words is at most
+$(2C+1)$ times the total original child count.  Their number is also
+linear in the number of original vertices.  New vertices have an
+empty base and only constantly many children for the listed edits.
+Standalone comparator graphs contribute each of their ordinary child
+lists once.  Including separators, the total base-word length over
+\emph{all size stages} is therefore $O(q)$, where
+$q=O_k((m+1)(h+1))$ as above.
+Sorting these base words costs $O(q\log(q+2))$ time in total.
+
+Each descriptor changes only constantly many child occurrences.  Locate
+deleted occurrences in $B_{v,w}$ by their stored positions and insert
+the replacement ranks using binary search.  The resulting nondecreasing
+child word is a list of constantly many substrings of $B_{v,w}$ and
+singleton inserted ranks.  Keep actual child-descriptor references
+with singleton pieces.  This construction costs $O(\log(m+2))$ per
+descriptor and never scans a large base word per trial.  Equal ranks
+may be ordered arbitrarily among their actual occurrences; all
+comparisons below depend only on the rank word.
+
+\paragraph{Constant-time comparison of these piece lists.}
+At each size stage concatenate its base words with delimiters.  Build
+a suffix array, its longest-common-prefix array, and a linear-space
+constant-query range-minimum structure.  These standard static
+ingredients support the longest common extension (LCE) of two suffixes
+in constant time.  A safe deterministic construction costs
+$O(L_w\log(L_w+2))$ time and $O(L_w)$ words at a stage of total length
+$L_w$: compress only the symbols present there, then use rank doubling
+with counting-sorted rank pairs, followed by linear LCP construction
+and static RMQ.  No array of all $q$ possible type ranks is cleared at
+every stage.  Suffix arrays and the linear-space RMQ reduction are
+classical~\cite{ManberMyers1993,BFC2000}.
+
+Compare two piece lists from left to right.  For two substring pieces,
+ask one LCE query and truncate its answer at the shorter remaining
+piece length.  If a mismatch occurs there, compare its rank symbols;
+otherwise advance past an exhausted piece.  A singleton comparison
+is direct.  Every successful equality step exhausts a piece from at
+least one list, so constantly many pieces give a constant-time
+lexicographic comparison.  Ending one whole list first implements
+the proper-prefix convention.  Delimiters cause no difficulty because
+every LCE answer is truncated at the actual substring boundaries.
+
+Sort the descriptors at size $w$ by root colour and this child-word
+comparison.  Equal keys receive the same rank; the new ranks follow
+all smaller-size ranks.  These are ranks in the intrinsic structural
+order defined above, not a history-dependent order of dictionary
+insertion.  Summing over stages gives
+\[
+ \sum_w O(L_w\log(L_w+2))+O(q\log(q+2))=O(q\log(q+2))
+\]
+time and $O(q)$ words.  Once a stage is ranked, its temporary suffix
+and RMQ structures can be discarded.  Retain each descriptor's type
+rank and the constant-size annotations described below.
+
+\paragraph{Component words and graph keys.}
+The cycle words of root-type ranks have total length $O(q)$, including
+all affected cycles and standalone comparators.  Canonize each by
+least rotation and order the resulting component types.  A
+length-sensitive mergesort costs $O(q\log(q+2))$ time: at each merge
+level charge a comparison to the word removed from the merge, whose
+length bounds the examined prefix.  Sink-component types are ranked
+by their root types and a separate tag.  This is the fixed component
+order specified above.
+
+For each marked host spine, sort its original component-rank word
+once.  A local trial changes only constantly many components, so its
+new sorted component word is again a constant-size list of base
+substrings and singletons.  Standalone comparator graphs supply
+ordinary component words with total length $O(q)$.  One more suffix
+array/LCE stage therefore compares all graph keys in constant time
+per comparison and chooses each graph's least marked-spine key.
+The total remains $O(q\log(q+2))$ time and $O(q)$ words.
+
+For a query host the global class bound can be replaced by
+$\min\{h,m\}+O(1)$ in this resource analysis.  Thus
+$\log(q+2)=O_k(\log(m+2))$.  A selected canonical representative is
+reconstructed from its actual winning marked spine: sort its actual
+child lists by the assigned type ranks and decode the ordered
+components.  This costs $O_k((m+1)\log(m+2))$ time.  Full graphs and
+complete subtree words are not materialized for every local trial.
+
+\paragraph{Computing the actual canonical source-leaf choice.}
+A rooted term is an \emph{open chain} exactly when it is an unmarked
+unary path, including its bottom leaf. Its open length is its size.
+Give a child type $T$ value $|T|$ if it is an open chain, and otherwise
+give it the maximum length of a source chain closed inside $T$, or
+zero if there is none.  At a non-open term, the largest child value
+is its maximum closed-chain length.
+
+A source endpoint of an extra arc has outdegree at least two and stops
+a source chain. A target endpoint with a spine child has indegree at
+least two and also stops it. A target endpoint with no spine child
+may have actual degree $(1,1)$, but no source chain reaches it along
+the spine; arrival along its extra arc comes from a branching vertex,
+where the chain has already stopped. Thus every coloured vertex closes
+an open chain for this recurrence, without asserting that each has
+nonordinary actual degree. An unmarked vertex with two children stops
+the chain because of its indegree. At a sink or cycle root, use the
+largest value among its children, without extending through that root.
+These recurrences are precisely the actual pendant source chains.
+
+At each size stage also build static range-maximum structures on the
+child values along its base words, breaking ties by the first
+position.  Each descriptor has constantly many pieces, so a constant
+number of range queries and singleton checks finds its first maximum
+child in its actual piece order.  Store the chosen physical leaf
+identifier \emph{per descriptor}, obtained from that child descriptor;
+do not store one physical leaf per abstract type.  A singleton open
+chain stores its own physical vertex.  Store separately the maximum
+among the root's children for its possible role as a sink or cycle
+root.  Tree height is maintained by the same constant-piece maxima.
+All annotations use $O(q)$ additional time after the relevant RMQ
+preprocessing and $O(q)$ words.
+
+At a cycle component scan its root word once to select the first
+maximum.  At graph level apply the same range-maximum construction
+to the component pieces, retaining actual component provenance. The
+same constant-piece range maxima retain each graph's maximum
+spine-path value; taking the maximum over all spine choices tests
+$p(G)\leq h$ without a fresh scan of its whole component list.
+Select the leaf in the marked spine attaining the minimum graph key.
+There is no fresh scan of the graph per candidate.  Equal unmarked
+child copies can be exchanged by an automorphism, while two equal
+copies containing the same unique endpoint colour cannot coexist.
+Therefore arbitrary ordering of equal occurrences gives the same
+parent isomorphism class. Tied minimum spines and periodic rotations
+decode to the same canonical labelled graph and cause no ambiguity.
+This completes the batch lemma, including its required parent selector.
+
+\subsection{A complete child query and the full-delay consequence}
+
+Use the old reduction priorities with $C_*$ in place of the previous
+canonical representative, and define $Q_*$ by stripping isolated sinks
+after that selected reduction.  The finite-root and two-step projection
+proofs depend on the priorities, not on which fixed complete canonical
+ordering breaks ties, so they continue to hold.
+
+There is a useful simplification of the inverse list. If a $Q_*$-child
+$G$ has an ordinary source, the selected reduction deletes such a leaf.
+Transporting the remaining graph through $Q_*(G)\cong H$ shows that
+the child class is realized either by attaching one ordinary source
+to a vertex of $H$, or by adjoining the separate two-vertex directed
+path. These $m+1$ trials are complete for source-bearing children.
+Other raw inverse operations may also produce such graphs, but are
+unnecessary to discover their isomorphism classes.
+
+Moreover a source-free graph cannot acquire an ordinary source under
+the remaining parent rules. Suppression preserves surviving degrees;
+component deletion changes no other component; and sink deletion turns
+its predecessor's outdegree from one to zero. That predecessor cannot
+have had indegree zero, since it would already have been an ordinary
+source. Isolate stripping cannot create a source either. Thus if $H$
+has an ordinary source, all its children do, and only the leaf/path
+trials are needed. A first batch computes every candidate key and its selected
+maximum-chain leaf.  Delete that leaf in every marked spine of the
+candidate.  It is unmarked in every spine, since its actual indegree
+is zero and outdegree is one; this is one further local leaf edit.
+Strip the possible isolated sink in the two-vertex component case.
+A second batch compares all resulting parent keys with $H$.  Retain
+exactly those candidates whose projected parent is isomorphic to $H$.
+The first batch includes the departing child when one is supplied and
+retains the candidates' relative graph ranks. The second batch supplies
+only acceptance booleans; its temporary ranks are never compared to
+first-batch ranks. Alternatively all compared keys can be recomputed
+in one final common batch.
+Each second-batch member differs from the host by a bounded number of
+the listed edits, so the same bound applies.  Filter candidates by
+degree bounds and by Lemma~\ref{lem:e4-path-spines}; tree heights and
+cycle lengths are additional constant-size descriptor annotations.
+
+If $H$ has no ordinary source, each source attachment, and the separate
+two-vertex directed path, creates exactly one ordinary source.  Its
+prioritized deletion and isolate stripping recover $H$, so these
+candidates pass the parent test automatically.  Batch their keys and
+class tests.  For source-free candidates use
+Lemma~\ref{lem:e4-source-free-path-core}: only $O_k(h+1)$ representatives
+are needed.  Canonize each one and its selected parent independently.
+The same intrinsic type order can be constructed on a single graph
+in $O_k((m+1)\log(m+2))$ time and $O_k(m+1)$ words by the size-order procedure
+on its ordinary $O_k(m+1)$ terms.  Thus this part has the same total
+time bound.  Include these accepted keys in the common comparison
+batch, or compute their relative order there, to select the required
+extremal child without comparing unrelated temporary rank integers.
+
+For a next-child query, include the supplied departing child as one
+additional standalone comparator graph in the common batch.  This
+costs only $O_k(m+1)$ extra base terms.  Return the least accepted key
+strictly above it; equality removes duplicates.  First, previous, and
+last queries use the corresponding extrema.  Accepted source-free
+representatives may be inserted as standalone comparator graphs:
+there are $O_k(h+1)$ of them, hence $O_k((m+1)(h+1))$ base terms in
+total, still within the batch bound.  This also explains why the
+algorithm never compares temporary type identifiers from two batches.
+
+Finally traverse the $Q_*$ forest at size at most $n$, outputting
+$\Phi_n(H)$ at every node and using the alternating entry/exit
+schedule.  The class is reduction-closed, and padding preserves all
+its restrictions.  The existing all-output traversal uses only a
+constant number of parent and child queries in each complete gap,
+including initialization and exhaustion.  Root acquisition has its
+usual parameter-only bound.  Standalone parent computation and
+output materialization fit the displayed bounds.  Each batch is
+discarded after its query; retain only the current graph, a departing
+child key or graph, and one projected-depth parity bit.  There is no
+ancestor stack or permanent output catalogue.  This proves
+Theorem~\ref{thm:e4-path-bounded}.
+
+The empty target is handled separately: it has one output exactly
+when $k=0$. If either degree cap is zero, only the edgeless graph is
+possible, again with $k=0$. An outdegree cap of one excludes $k>0$.
+For $h=0$ only isolated loops and isolated sinks occur, so again
+$k=0$; in the loopless class only the edgeless graph remains. These
+cases may be returned directly. In the general $k=0$ case the empty
+core is the unique terminal root, and isolated-sink padding remains
+valid. The algorithm never requires a positive degree cap merely to
+extend a core to the target size.
+
+\begin{corollary}[Choosing between the two child-query algorithms]
+The same restricted class can be generated with full delay
+\[
+ O_k\!\left(n\min\{n,(h+1)\log(n+2)\}\right).
+\]
+Use $O_k(n)$ words when the quadratic method is selected and
+$O_k(n(h+1))$ words when the batch method is selected.
+\end{corollary}
+\begin{proof}
+The original quadratic projected child query can filter each candidate
+by Lemma~\ref{lem:e4-path-spines} in $O_k(n)$ time. Reduction closure
+and padding have already been proved for this class, so its full delay
+stays $O_k(n^2)$. Choose one of the two algorithms once from $n,h$;
+there is no prescribed common output order to preserve.
+\end{proof}
+
+\paragraph{Why attachment-site orbits alone do not suffice.}
+Let $G$ have cycle $0\to1\to2\to0$ and two additional arcs
+$a\to0,b\to1$. Its branching excess is zero and $p(G)=3$.
+The cyclic attachment word is $(1,1,0)$, so $G$ has no nonidentity
+automorphism. Nevertheless $G-a$ and $G-b$ are isomorphic: each is a
+directed three-cycle with one incoming leaf. Thus testing whether the
+new leaf and the canonical deleted leaf lie in one automorphism orbit
+does not express the same predicate as full parent equality. Equally, in the host consisting
+of the cycle and $a\to0$, attaching a new leaf at $1$ or at $2$ gives
+isomorphic children although the host has trivial automorphism group.
+The batch keeps the full parent equality and full child-code comparison.
+This example does not invalidate a properly designed canonical
+augmentation using both host orbits and a canonical reduction orbit:
+another embedding of the same child can pass that different acceptance
+rule. It is a warning against treating the two predicates as identical,
+not a lower bound for orbit-based generation.
+This is a small directed instance of the classical distinction between
+similar and removal-similar vertices; the phenomenon itself is not
+new, and pseudosimilar endvertices have an established literature
+\cite{Lauri1993}.
+
+\paragraph{Limits and relation to prior techniques.}
+This is an offline sharing argument for a complete inverse-candidate
+batch.  It does not maintain a canonical labelling under arbitrary
+updates. Rooted-tree normalization, static string comparison and
+range-query structures, and canonical construction paths are
+established ingredients.  The proposed contribution is their
+specified combination with the source-free exceptional-part lemma,
+the exact canonical-parent tie selector, and the all-output projection.
+Height- and degree-restricted tree generation is classical: Li's
+thesis gives constant-amortized algorithms with such restrictions
+\cite{Li1996}, while Zhuang--Nagamochi give worst-case constant-delay
+generation for their degree- and diameter-restricted free-tree class
+\cite{ZhuangNagamochi2010}. These statements use their own output
+representations and do not by themselves supply this directed
+exact-excess canonical-parent test.
+
+Nor is fast maintenance of structural equality a new general idea.
+Mehlhorn--Sundar--Uhrig give persistent sequence equality with
+polylogarithmic split/concatenate costs \cite{MSU1997}.
+Gawrychowski et al. explicitly derive dynamic tree isomorphism with
+polylogarithmic updates, building on Cheng--Ng \cite{GKKLS2016}; their
+stated update guarantee is randomized, with high probability, and
+their answers are always correct. First-order update results address
+a further distinct complexity model \cite{Etessami1998,DattaEtAl2024}.
+These are substantive antecedents, not black-box proofs of the
+particular intrinsic ordering, source-chain selector, deterministic
+full delay, and workspace asserted here. Historical novelty of this
+complete combination remains unestablished. The directed-path restriction
+is substantive: a long directed chain has $h$ linear in $n$, for which
+the original quadratic algorithm remains preferable.  This bounded-path argument alone does not prove a height-independent
+bound. The separate construction in
+Theorem~\ref{thm:e4-general-heavy-fibres} supplies one for possibly
+disconnected graphs with both degree caps, at larger workspace.  For fixed $h$, however,
+the displayed workspace is linear in $n$.

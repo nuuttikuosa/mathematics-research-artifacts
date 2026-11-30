@@ -1,0 +1,132 @@
+{
+  "status": "PASS",
+  "python_version": "3.12.14",
+  "tasks": [
+    {
+      "name": "archived",
+      "script": "archived/run_checks.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 31.485,
+      "source_sha256": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f"
+    },
+    {
+      "name": "e4_projection",
+      "script": "e4/check_e4_family.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 2.359,
+      "source_sha256": "903b1f8943acc2dbb4c477f933d5a28a98d1e60f94be26daae4288b7627a728d"
+    },
+    {
+      "name": "e4_paths",
+      "script": "e4/verify_path_batch.py",
+      "arguments": [
+        "--output",
+        "path_checks.json",
+        "--maxn",
+        "4",
+        "--kmax",
+        "1"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 5.281,
+      "source_sha256": "678740b626c7fe591fec8f0592e2aae8c7b40c9ba6c376e315092efbd0117f6a"
+    },
+    {
+      "name": "e4_loopless",
+      "script": "e4/verify_path_batch.py",
+      "arguments": [
+        "--output",
+        "loopless_checks.json",
+        "--maxn",
+        "4",
+        "--kmax",
+        "1",
+        "--loopless"
+      ],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.688,
+      "source_sha256": "678740b626c7fe591fec8f0592e2aae8c7b40c9ba6c376e315092efbd0117f6a"
+    },
+    {
+      "name": "e4_heavy",
+      "script": "e4/verify_heavy_marked_code.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 3.906,
+      "source_sha256": "73bd903a84f992d3521573e42b06be819adc4c7627287a56c982a57f1474418c"
+    },
+    {
+      "name": "e6_graph_example",
+      "script": "e6/check_complete_example.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.438,
+      "source_sha256": "ee82b125c0fe0e1755924583ada7e66dc2bad652eed365db795636e4dba068c2"
+    },
+    {
+      "name": "e6_free_trees",
+      "script": "e6/check_free_tree_index.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.937,
+      "source_sha256": "09216a3902b56160e28bfa31ae00162200e54bbe876767e07328e6ebf95d5676"
+    },
+    {
+      "name": "bracelet_sparse",
+      "script": "bracelets/refined_bracelet.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 11.5,
+      "source_sha256": "9ae3d9f09f8f31412a1fdf0081c2c4e1231e057909249320de80989fd4f7a6ab"
+    },
+    {
+      "name": "bracelet_renewal",
+      "script": "bracelets/renewal_bracelet.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 18.078,
+      "source_sha256": "5071c1513331d72e6b726ec23543e236060870592118317e29d25db4152e60d1"
+    },
+    {
+      "name": "residual_reference",
+      "script": "residuals/exact_residual_trie_reference.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 1.297,
+      "source_sha256": "7e7742fd169a6133068cfd79aaf79f82b04056b3d9005e74e6c74b222fb65378"
+    },
+    {
+      "name": "residual_family",
+      "script": "residuals/check_residual_lower_bound.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 0.391,
+      "source_sha256": "76e738edaf378e716274fb198f933403ed18c188705c2ec9bcccecc437bf04a5"
+    },
+    {
+      "name": "periodic_language",
+      "script": "periodic/independent_audit.py",
+      "arguments": [],
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 35.328,
+      "source_sha256": "18fe04e48626728523b9768e7703ef15828977d053fc4227413a17fabd9a3100"
+    }
+  ],
+  "scope": "Bounded finite semantic checks. Not formal proof verification, an asymptotic benchmark, or a priority certificate.",
+  "source_tree_modified": false,
+  "dependency_policy": "Isolated interpreter, no site packages; only packaged local modules and Python standard library."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": {
+    "all_labelled_graphs_n_at_most": 4,
+    "branching_excess_at_most": 1,
+    "loops_allowed": false,
+    "sinks_allowed": true,
+    "fast_batch_implemented": false,
+    "limitations": "Finite reference checks do not validate persistent-trie runtime, full generator, or historical novelty."
+  },
+  "checks": {
+    "graphs": 1084,
+    "isolate_free_hosts": 877,
+    "source_free_hosts": 376,
+    "reduction_checks": 1715,
+    "inverse_candidates": 9349,
+    "source_selector_checks": 1084,
+    "parent_projection_checks": 1845,
+    "sourcefree_orbit_checks": 376,
+    "relabel_checks": 83,
+    "isomorphism_crosschecks": 114
+  },
+  "elapsed_seconds": 1.375
+}

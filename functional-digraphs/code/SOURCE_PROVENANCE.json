@@ -1,0 +1,236 @@
+{
+  "date": "2026-11-30",
+  "scope": "Delivered executable source inventory. Paths are relative to the code directory.",
+  "files": [
+    {
+      "path": "archived/run_checks.py",
+      "sha256": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f",
+      "bytes": 6302
+    },
+    {
+      "path": "archived/overnight_20261127/linear_string_index.py",
+      "sha256": "a6f996dd18038d2aaf26f7d3a9580c9130f556abfa36384308a36abce906195d",
+      "bytes": 9023
+    },
+    {
+      "path": "archived/overnight_20261127/bounded_extra_arcs/kernel_equality.py",
+      "sha256": "472f2f0a2a4a1b8f89e9535a6d2973fcb70935149e2c1d820eaa90f468ade1c8",
+      "bytes": 5004
+    },
+    {
+      "path": "archived/overnight_20261127/bounded_extra_arcs/linear_sparse_canon.py",
+      "sha256": "a8b2265bd72e31f5704bf14edc5c0f4f138930b0de849453c7c811afc5d4afdd",
+      "bytes": 8241
+    },
+    {
+      "path": "archived/overnight_20261127/bounded_extra_arcs/sparse_canon.py",
+      "sha256": "5890a65583f918fc0491884c459128505afe2b268d2f42b20a22fcad5a67dd91",
+      "bytes": 7205
+    },
+    {
+      "path": "archived/overnight_20261127/bounded_extra_arcs/vertex_reductions.py",
+      "sha256": "2136eea6e18ccc4807683350ab753fb28835de3c5a40dcd8f614cf19cea7e6dd",
+      "bytes": 8963
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/bounded_degree.py",
+      "sha256": "eca4f3ffc7897c3a6bc09d9c1c05fb7d192625cc8ffaba718561362a3f4b9713",
+      "bytes": 16153
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/bounded_resource_graphs.py",
+      "sha256": "0a3b7a5f180040b0f8113d22fc705679bad059ba573103bb3b74bf5c90e14ffc",
+      "bytes": 8413
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/constant_class_scan.py",
+      "sha256": "fc668f48a237cbf637c458a28cf15ff933e7598784fa43b10c165976795e3f0a",
+      "bytes": 4532
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/fast_restricted_graphs.py",
+      "sha256": "0272a18c6439e0bc62fe1321e136a38d82de22758b00b1dba4810a6b9b43f5a4",
+      "bytes": 8981
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/indexed_partitions.py",
+      "sha256": "0185cc440beea576ab3c9d011de7b9d0b70c0f01fc8ff0a37070db1de3cfab85",
+      "bytes": 1960
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/resource_graphs.py",
+      "sha256": "ae403e6de92b9d7512a4502f10b09adc34be4c6e09f26d1eb9847ef67157f295",
+      "bytes": 7304
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/restricted_graphs.py",
+      "sha256": "77d869d4a8147001fd0ce1480e545ebb9ac6df34e8ff5857a027962f273c1041",
+      "bytes": 9586
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/restricted_partitions.py",
+      "sha256": "fe8747709f1297cb6c0936d4f24db115f05b3406776a809fca449b3b7daa9bc5",
+      "bytes": 2273
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/snapshot_forest.py",
+      "sha256": "b919b6fba64a68a88f14471982d6e4a9f3e92a3364c1739b8aab55678029a0f6",
+      "bytes": 6164
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/cfl_adjacency_cat.py",
+      "sha256": "6350aaf546c00397bd921254f4371b291e4d539c71498146bea08848620bca6d",
+      "bytes": 7782
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/cfl_all_functional_cat.py",
+      "sha256": "cc0758ca2651245d20505833106e99c43b5845f6fca302c119b059eebc51c357",
+      "bytes": 8682
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/fixed_content.py",
+      "sha256": "f00bb39d67a02385ad8ba1432ec3ac4e98b7ec4e0d5d1be2fddc9d94ecad8b90",
+      "bytes": 2857
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/fixed_content_linear.py",
+      "sha256": "ea0965e32bfd53f824519d026148d3a6fb3bde24a236a4fa4a043210d3be4072",
+      "bytes": 8182
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/functional_digraphs.py",
+      "sha256": "af3c8edcc453d071775b94421f06ab7be07f8870763788a4b732cafca6131879",
+      "bytes": 20022
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/partial_adjacency_cat.py",
+      "sha256": "afd8c7561074401b00a18db135826b6ba4cbac038d6ebb5699b0b87467a0136a",
+      "bytes": 2367
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/rotation_wiring.py",
+      "sha256": "aba8b0d6fa937a0c1f66527205404bf8af6bd0c3a5a24ff721df087dc6cfbbd5",
+      "bytes": 4673
+    },
+    {
+      "path": "archived/overnight_20261127/linear_implementation/weighted_word_dfs.py",
+      "sha256": "6818b988fe16119e56b9a49a4fb4feb111613bfa619c60375278b14c56cd16fa",
+      "bytes": 5462
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e1/check_e1.py",
+      "sha256": "c0a2c563d4fc4cf3c41da7d4e9a546c5611ede26ef9f853a1b778f4350bac1cc",
+      "bytes": 11384
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e2/independent_checks.py",
+      "sha256": "ac700e5dd91fbb308757896c911291e45ed03adae95a396080c1617ed64e890d",
+      "bytes": 7266
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e2/rytter_reduction_check.py",
+      "sha256": "5203ebe524d919ad3a2383e5affef29f5efa7ba350d0b2dfb70ee3b5db165a1a",
+      "bytes": 3954
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e3/independent_e3_audit.py",
+      "sha256": "da4b80d3c3cae0cbf841fad708794a7e71fc87316a42517cbdc613df7e47dffd",
+      "bytes": 10285
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e5/check_archival_e5.py",
+      "sha256": "0b0f480e2621e849b2f40d4b38c38de8449b09f738f0f3b12f8be9c4365c7390",
+      "bytes": 1821
+    },
+    {
+      "path": "archived/overnight_20261127/archived_candidates_audit_20261129/e5/check_e5.py",
+      "sha256": "c545253c5903daac2d73aaf02a019ed57b94d366b0f77e3b0a106df18ce86c01",
+      "bytes": 8591
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/bounded_degree_audit/bounded_classes.py",
+      "sha256": "252cd7ea40a2dee9a69ee3b7a7576f98a095d3f10c52a99e152da102a740b015",
+      "bytes": 4883
+    },
+    {
+      "path": "archived/overnight_20261127/forest_extensions/dpt_linear_audit/dpt_linear.py",
+      "sha256": "c44f2ffda0c672a7598bfaf236381347db5090e85da976a407ef34f38e362e3e",
+      "bytes": 5394
+    },
+    {
+      "path": "archived/overnight_20261127/revision_v4_20261128/experiments/fixed_content_linear.py",
+      "sha256": "ea0965e32bfd53f824519d026148d3a6fb3bde24a236a4fa4a043210d3be4072",
+      "bytes": 8182
+    },
+    {
+      "path": "archived/overnight_20261127/revision_v4_20261128/experiments/functional_digraphs.py",
+      "sha256": "af3c8edcc453d071775b94421f06ab7be07f8870763788a4b732cafca6131879",
+      "bytes": 20022
+    },
+    {
+      "path": "archived/overnight_20261127/revision_v4_20261128/experiments/inplace_fixed_content.py",
+      "sha256": "1b0aed2571c679e66b20f9a8b3b054703081fc512f57a7539e782779a5021848",
+      "bytes": 5627
+    },
+    {
+      "path": "archived/overnight_20261127/revision_v4_20261128/experiments/truncated_lcp.py",
+      "sha256": "407c642b05f63c27a850d91972dbe9f488b9820f9a0d62dfbe164a479599e2f6",
+      "bytes": 840
+    },
+    {
+      "path": "e4/check_e4_family.py",
+      "sha256": "903b1f8943acc2dbb4c477f933d5a28a98d1e60f94be26daae4288b7627a728d",
+      "bytes": 7259
+    },
+    {
+      "path": "e4/verify_path_batch.py",
+      "sha256": "678740b626c7fe591fec8f0592e2aae8c7b40c9ba6c376e315092efbd0117f6a",
+      "bytes": 13874
+    },
+    {
+      "path": "e4/verify_heavy_marked_code.py",
+      "sha256": "73bd903a84f992d3521573e42b06be819adc4c7627287a56c982a57f1474418c",
+      "bytes": 6466
+    },
+    {
+      "path": "e6/check_complete_example.py",
+      "sha256": "ee82b125c0fe0e1755924583ada7e66dc2bad652eed365db795636e4dba068c2",
+      "bytes": 13863
+    },
+    {
+      "path": "e6/check_free_tree_index.py",
+      "sha256": "09216a3902b56160e28bfa31ae00162200e54bbe876767e07328e6ebf95d5676",
+      "bytes": 14127
+    },
+    {
+      "path": "bracelets/refined_bracelet.py",
+      "sha256": "9ae3d9f09f8f31412a1fdf0081c2c4e1231e057909249320de80989fd4f7a6ab",
+      "bytes": 25820
+    },
+    {
+      "path": "bracelets/renewal_bracelet.py",
+      "sha256": "5071c1513331d72e6b726ec23543e236060870592118317e29d25db4152e60d1",
+      "bytes": 10386
+    },
+    {
+      "path": "bracelets/explore_canonical_threshold.py",
+      "sha256": "f3a654a690e91761cbef5fdd21959ac57cad484bb3e503d41573d299a3ec55f8",
+      "bytes": 4411
+    },
+    {
+      "path": "residuals/exact_residual_trie_reference.py",
+      "sha256": "7e7742fd169a6133068cfd79aaf79f82b04056b3d9005e74e6c74b222fb65378",
+      "bytes": 15679
+    },
+    {
+      "path": "residuals/check_residual_lower_bound.py",
+      "sha256": "76e738edaf378e716274fb198f933403ed18c188705c2ec9bcccecc437bf04a5",
+      "bytes": 3066
+    },
+    {
+      "path": "periodic/independent_audit.py",
+      "sha256": "18fe04e48626728523b9768e7703ef15828977d053fc4227413a17fabd9a3100",
+      "bytes": 7168
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+\subsection{Further restrictions preserved by the indexing construction}
+\label{sec:forward-core-refinements}
+
+The forward-core construction also permits several simultaneous
+restrictions without changing the parameter-dependent polynomial bit
+bound. These are consequences of the decomposition and its oracles.
+Numeric requests are normalized to their feasible ranges:
+$0\le D\le n$, $0\le m\le n^2$, and at most $n$ components.
+Reading an excessively long binary encoding is an additional input
+cost; the displayed bound uses the normalized $O(\log(n+2))$-bit
+parameters.  No number of resource axes growing with $k$ is introduced.
+
+These refinements use established coefficient marking and typed
+substitution, rather than a separate new counting principle. In
+particular, the joint action on the different decoration types is
+consistent with the earlier vertex--edge index framework
+\cite{Walsh1982,GLL2007}. What must be checked here is that every
+restriction changes the admissible alphabets or the finitely many
+resource counters in the stated way, and that the threshold counts
+needed for ranking remain available. A counting formula alone would
+not supply that indexing interface.
+
+\begin{corollary}[Loop, degree, and resource restrictions]
+\label{cor:forward-core-restrictions}
+In Theorem~\ref{thm:forward-core-indexing}, one may additionally require
+the absence of loops, a specified number of arcs, a specified number
+of weak components, and a maximum indegree $D$, in any combination.
+Counting, ranking, and unranking still take
+$2^{O(k\log(k+1))}\operatorname{poly}(n+1)$ bit time and bit space,
+with polynomial exponent independent of $k$ and $D$.
+\end{corollary}
+\begin{proof}
+First consider loops.  An expanded core loop is a graph loop precisely
+when its path decoration is empty.  Thus the first arc block may be
+assigned the empty sequence only if it contains no kernel loop and
+does not contain two arcs of any parallel bundle.  A nonempty path
+decoration on a kernel loop has at least two graph arcs and creates
+no loop.  Off-core tree arcs cannot be loops.  In the background,
+exclude the cycle components of cycle length one.  The cycle oracle
+already supports selection by cycle length, so this changes its counts
+and index without enumeration of rejected components.
+
+Let $s(G)$ be the number of sinks.  In every graph under consideration,
+\[
+ e_+(G)=|E(G)|-|V(G)|+s(G).
+\]
+Consequently exact excess $j$ and exact arc count $m$ require
+\[
+ s(G)=n+j-m.
+\]
+Each kernel sink contributes one sink in the expansion.  Off-core trees
+and subdivided paths add no sinks, and every background tree component
+adds exactly one.  Thus a prescribed arc count specifies the number
+of background tree components after subtracting the fixed kernel-sink
+count.  Likewise, the total number of weak components is the kernel's
+weak-component count plus the background component count.  Negative
+or impossible residual resources give count zero.
+
+It remains to incorporate the indegree bound.  Values $D>n$ can be
+replaced by $n$.  If $D=0$, the only graph of size $n$ is the edgeless
+graph; check all other restrictions directly.  Suppose $D\ge1$ and let
+\[
+ \mathcal U_D=\mathcal Z\,
+       \operatorname{MSET}_{\le D}(\mathcal U_D),
+ \qquad
+ \mathcal V_{D,d}=\mathcal Z\,
+       \operatorname{MSET}_{\le D-d}(\mathcal U_D)
+       \quad(0\le d\le D).
+\]
+Here $\mathcal Z$ is a single vertex.  In $\mathcal U_D$ every vertex
+has at most $D$ children.  In $\mathcal V_{D,d}$ the root has at most
+$D-d$ children and all other vertices have at most $D$ children.
+Reject kernels with any indegree greater than $D$, counting multiarcs.
+Subdivision does not lower the number of incoming arcs at a kernel
+vertex: each incoming kernel arc contributes exactly one last path
+arc there, whether its path is empty or not.  Thus this rejection is
+necessary even when parallel kernel arcs are allowed.
+A kernel vertex of core indegree $d$ receives a decoration in
+$\mathcal V_{D,d}$; each internal path vertex has core indegree one,
+so arc decorations belong to
+$\operatorname{Seq}(\mathcal V_{D,1})$.
+The background must also be changed: its alphabet is the disjoint sum
+\[
+ \mathcal U_D+\operatorname{Cyc}(\mathcal V_{D,1}),
+\]
+with cycle length one omitted when loops are forbidden.
+These capacities are necessary and sufficient because a core incoming
+arc and an off-core child each contribute one to the same graph indegree.
+
+For completeness, the capped tree oracles have polynomial bit
+complexity.  Mark the number of children by a second resource in the
+root multiset construction and sum the coefficients with child count
+at most the required cap.  The child alphabet is always $\mathcal U_D$,
+with its count, rank, and unrank operations already available at smaller
+weights.  Size-first multiset threshold counts give the recursive
+oracles, exactly as for unrestricted trees but with one additional
+resource bounded by $n$.  There is no enumeration of all child tuples.
+Sequence and cycle closure then provide the edge and background
+component alphabets.
+
+Kernel automorphisms preserve core indegree.  Partition the vertex
+slots by that indegree, treating the resulting alphabets as distinct
+types, and use one joint order type for all vertex types and the arc
+type under the same kernel group.  Each type uses the ordered-block
+DP~\eqref{eq:forward-block-dp}.  There can now be $O(k)$ types, so do
+not enumerate their entire vector of weight budgets.  Instead multiply
+their count series by sequential convolutions and store suffix
+products.  During ranking or unranking, select one type's weight and
+rank using the suffix completion counts, then continue to the next
+type.  This uses polynomially many states and tests with a polynomial
+exponent independent of the number of types.
+
+Finally the background multiset uses the three bounded resources
+(vertices, sinks, components).  A tree component has cost $(w,1,1)$,
+and a cycle component has cost $(w,0,1)$.  The multiset generating
+product, and its alphabet-threshold versions, give these coefficients
+by the same finite-resource DP.  Positive vertex weight bounds every
+multiplicity.  The number of resource axes is constant, so coefficient
+computation and threshold ranking remain polynomial in $n$.
+These background counts combine with the core decoration counts by
+ordinary convolutions.  All added counts have polynomial bit length,
+and the kernel and joint-type scans retain the original parameter
+factor.  This proves the simultaneous assertion.
+\end{proof}
+
+\begin{corollary}[Strong connectivity]
+For positive exact branching excess $k$, the same parameter-dependent
+polynomial-bit indexing bound holds for strongly connected graphs.
+Their forward multikernels have at most $2k$ vertices and $3k$ arcs.
+\end{corollary}
+\begin{proof}
+A strongly connected graph with positive excess has a branch vertex,
+whose forward closure is the whole graph.  There are no off-core trees
+or background.  Thus each vertex decoration is a singleton, and each
+arc decoration is a sequence of singletons.  Retain precisely the
+strongly connected kernels.  Expansion preserves and reflects strong
+connectivity, and the original simplicity rule still applies.
+In such a kernel there are no sinks or vertices of indegree zero;
+the proof of Lemma~\ref{lem:forward-core-bound} therefore gives
+$|V(K)|\le b+I\le2k$ and $|E(K)|=|V(K)|+k\le3k$.
+The same ordered-block indexing applies to these smaller alphabets.
+\end{proof}
+
+The last structural specialization is the familiar strongly connected
+fixed-excess kernel setting discussed in~\cite{DPRRW2024}, with
+classical directed counting antecedents~\cite{WrightDirected1977}; it
+is not claimed as a new kernel theorem. Its ordered path-length
+index is a specialization of the preceding finite-slot construction,
+not a new strongly connected decomposition. At excess zero, strongly connected
+graphs are directed cycles, together with the isolated singleton
+if length-zero paths are admitted in the definition of strong
+connectivity.  All the corollaries in this subsection concern bit
+complexity of indexing; they make no additional claim about linear
+delay or constant amortized generation.

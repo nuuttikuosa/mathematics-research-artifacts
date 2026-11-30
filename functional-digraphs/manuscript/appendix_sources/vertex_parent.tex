@@ -1,0 +1,409 @@
+\section{Exact branching excess and connected graphs by vertex reduction}
+\label{sec:vertex-reduction}
+
+The preceding arc-deletion traversal outputs every excess from zero to
+its cap. Filtering it for one exact excess or for connected graphs does
+not preserve its delay analysis. We now give a different parent forest
+whose reductions preserve the excess and decrease the number of vertices.
+A finite kernel bound supplies its roots, and an explicit extension
+property prevents branches that end before the target size.
+
+Graphs remain simple directed graphs with loops and sinks allowed, and
+\[
+ e_+(G)=\sum_{v\in V(G)}\max\{d^+(v)-1,0\}.
+\]
+Connectedness in this section always means \emph{weak} connectedness.
+The parameter $k$ is fixed, whereas the target vertex count $n$ varies.
+
+\begin{theorem}[Exact excess, with optional connectedness]
+\label{thm:exact-excess}
+For each fixed $k\ge0$ and $n\ge1$, all isomorphism classes of
+$n$-vertex digraphs with $e_+(G)=k$ can be generated with
+$O_k(n^3)$ worst-case delay and $O_k(n)$ working words, including
+initialization and termination. The same bounds hold when only weakly
+connected graphs are required. A safe parameter factor for the time
+bound is $2^{O(k\log(k+1))}$.
+\end{theorem}
+
+The parameter factor includes an exhaustive finite root search. Its
+constants need not be small, and the stated algorithm is not intended
+as a practical implementation for growing $k$. In particular, this theorem does not
+give the same polynomial bound for the whole class of graphs of maximum
+outdegree two: their branching excess can grow with $n$.
+
+\paragraph{Why a kernel alone is insufficient.}
+There are three separate obligations.  The reductions must preserve
+the requested class; their irreducible roots must have bounded size;
+and every smaller search node must extend to the target size.
+The last property is what bounds the delay of an exact-size listing.
+A finite core theorem without this continuation argument would permit
+arbitrarily many unproductive branches.  The canonical-parent framework
+is standard~\cite{McKay1998}; the continuation rule and its accounting
+are made explicit here.  No first-kernel or first-canonization claim
+is intended. The specific combination to compare with prior work is
+exact branching excess, loops and sinks, optional weak connectedness,
+full delay at a prescribed size, and the stated workspace. A small-core
+catalogue for another graph class does not by itself provide this
+combination, while a failure to locate the combination is not evidence
+of historical priority.
+
+\paragraph{A small example.}
+For $k=1$, the four-vertex graph
+\[
+ a\to a,\quad b\to a,\quad c\to b,\quad c\to d,\quad d\to b
+\]
+is irreducible under the rules below.  Its only branch vertex is $c$;
+the ordinary vertex $d$ cannot be suppressed because $c\to b$
+already exists.  This graph is one possible root, not a universal
+root for the excess-one class.  Adding a new source leaf pointing
+to $a$ gives a child whose prioritized leaf deletion returns to
+this root.  This illustrates why the search has many small roots
+but still reaches every larger target size.
+
+\subsection{Reductions and a finite kernel}
+
+Degrees count a loop once. Use the following reductions, each deleting
+one vertex $v$:
+\begin{enumerate}
+\item Delete an isolated sink.
+\item Delete an isolated loop component.
+\item Delete an ordinary source leaf: $d^-(v)=0$ and $d^+(v)=1$.
+\item Delete a sink $v$ with $d^-(v)=1$, provided its unique predecessor
+      $p$ has $d^+(p)=1$.
+\item Suppress a vertex with $d^-(v)=d^+(v)=1$ that is not an isolated
+      loop. Write its incident arcs as $p\to v\to w$. If $p\to w$
+      is absent, delete $v$ and these two arcs, and insert $p\to w$.
+\end{enumerate}
+In the last operation $p=w$ is allowed: a directed two-cycle becomes
+a loop. The isolated-loop exception ensures that $p,w$ survive the
+deletion. The absence test ensures that suppression creates no parallel
+arc. For connected generation, declare both one-vertex graphs terminal
+and apply reductions only above size one.
+
+The collision test in the fifth rule is substantive. For example,
+$p\to v\to w$ together with $p\to w$ cannot be shortened while
+preserving both simplicity and exact excess: merging the two resulting
+copies of $p\to w$ loses one arc. Classical suppression need not make
+this choice. Harary--Krarup--Schwenk's degree-two suppression also
+removes the vertex when its neighbours are already adjacent~\cite{HKS1972}; that
+undirected operation therefore does not directly prove the parameter
+preservation required here. Conversely, the multikernel in
+Section~\ref{sec:forward-core-indexing} permits parallel arcs and can
+suppress such paths. The bound $4k$ below is a bound for these five
+specified simple-digraph reductions, not an optimal bound over all
+possible kernel representations.
+
+Every reduction preserves $e_+$. The removed vertex always contributes
+zero. In the sink reduction, the predecessor's outdegree changes from
+one to zero, leaving its contribution zero. Suppression preserves the
+predecessor's outdegree; all other reductions preserve every surviving
+outdegree. Above size one, each applicable reduction also preserves
+weak connectedness: the source-leaf and sink operations remove an
+undirected pendant vertex, and suppression contracts its two-edge
+path or the directed two-cycle. Isolated sink and loop components
+cannot occur in a connected graph above size one.
+
+\begin{lemma}[Kernel bound]
+\label{lem:vertex-kernel}
+A graph of excess $k$ admitting none of the reductions has at most
+$4k$ vertices. For the connected convention, the terminal graphs also
+include the singleton sink and singleton loop at $k=0$; for $k>0$
+the same $4k$ bound applies. For every $k\ge1$, equality is attained
+even by a weakly connected irreducible graph.
+\end{lemma}
+\begin{proof}
+Let $B=\{v:d^+(v)\ge2\}$, $b=|B|$, and let $s$ be the number of
+sinks. Then
+\[
+ b\le k,\qquad \sum_{v\in B}d^+(v)=k+b\le2k,
+ \qquad |E|=|V|-s+k.
+\]
+Let $z$ count the vertices of indegree zero and put
+$I=\sum_{d^-(v)\ge2}(d^-(v)-1)$. Summing indegree minus one gives
+$I-z=k-s$. In an irreducible graph, every indegree-zero vertex is in
+$B$, since otherwise the isolated-sink or source-leaf reduction applies.
+Let $H$ be the set of vertices of indegree at least two, and $S$ the
+set of sinks. Since $|H|\le I$ and $|S|=s$, we obtain
+\[
+ |H|+|S|\le I+s=k+z\le2k.
+\]
+The sets may overlap, which only makes this upper bound conservative.
+
+Every vertex outside $B\cup H\cup S$ has indegree and outdegree one.
+Let $D$ denote this set. No vertex $v\in D$ is an isolated loop, and
+its suppression is blocked by an existing arc $p\to w$, where
+$p\to v\to w$ are its incident arcs. The two distinct outgoing arcs
+$p\to v$ and $p\to w$ show that $p\in B$. Moreover, $w$ receives
+arcs from the distinct vertices $p$ and $v$, so $w\in H$ and
+$w\notin D$. Thus every branch vertex $p$ with a neighbour in $D$
+also has an outgoing neighbour outside $D$. Consequently
+\[
+ |N^+(p)\cap D|\le d^+(p)-1\quad(p\in B).
+\]
+Each vertex of $D$ has a unique predecessor, which lies in $B$.
+Summing the inequality gives $|D|\le k$. Therefore
+\[
+ |V|\le |B|+|H|+|S|+|D|\le k+2k+k=4k.
+\]
+
+When $k=0$, the unrestricted irreducible graph is empty. Under the
+connected convention, the argument applies above size one and leaves
+exactly the singleton sink and singleton loop as terminal graphs.
+A singleton cannot have positive excess, proving the stated terminal
+exceptions.
+
+For sharpness, use vertices $a_i,b_i,c_i,d_i$ for $i\in\mathbb Z/k\mathbb Z$
+and arcs
+\[
+ a_i\to a_{i+1},\qquad b_i\to a_i,\qquad
+ c_i\to b_i,\qquad c_i\to d_i,\qquad d_i\to b_i.
+\]
+For $k=1$ the first arc is a loop. The graph is weakly connected and
+has excess $k$. Vertices $a_i,b_i$ have indegree two; $c_i$ has
+indegree zero and outdegree two; and suppression of $d_i$ is blocked
+by $c_i\to b_i$. No listed reduction applies, so all $4k$ vertices
+are required in this irreducible graph.
+Sharpness here concerns the stated reduction rules, rather than a lower
+bound on all possible kernelization methods.
+\end{proof}
+
+\subsection{Canonical normalization before selecting a reduction}
+
+It is unnecessary to compute a separately marked canonical code for
+every possible deleted vertex. Instead, first construct a deterministic
+canonical representative and select a vertex in that representative.
+We spell out why the sparse code of
+Lemma~\ref{lem:sparse-coloured-canon} permits this operation.
+
+\begin{lemma}[Decoding the sparse canonical code]
+\label{lem:sparse-canonical-decoding}
+A graph of excess at most $k$ has a deterministically labelled
+canonical representative $C(G)$ computable in $O_k(|V(G)|)$ time and
+$O_k(|V(G)|)$ working words. Isomorphic inputs have identical
+representatives.
+\end{lemma}
+\begin{proof}
+The complete invariant from Lemma~\ref{lem:sparse-coloured-canon} is
+the minimum coloured partial-functional-spine code, together with the
+number $j$ of extra arcs. Each component is typed as either a
+sink-rooted tree or a directed cycle of rooted trees. A tree vertex is
+encoded by opening token $1$, its original colour mask plus $3$, its
+children's words, and closing token $2$. In cyclic components, a zero
+delimiter precedes each cycle-root tree. The colour masks identify the
+ordered extra-arc endpoints; they are not the temporary AHU layer ranks.
+
+Decode vertices in the order of their opening tokens, assigning labels
+$0,1,\ldots$. An explicit stack identifies each nonroot vertex's
+parent, which is its outgoing neighbour in the spine. A sink-component
+root has no outgoing spine arc. For a cyclic component, connect its
+tree roots consecutively in the encoded direction, including the last
+root to the first. For $0\le i<j$, mask bits $2i$ and $2i+1$ specify
+the unique source and target vertices of extra arc $i$; several endpoint
+bits may occur at the same vertex. Add these arcs.
+
+This reconstructs a graph isomorphic to $G$ from the code alone.
+Identical codes therefore give identical labelled representatives.
+Parsing and stack work are linear, and scanning at most $2k$ mask
+bits per vertex takes $O_k(|V(G)|)$ time. Every outgoing row has at
+most $k+1$ entries, so sorting each row separately costs
+$O_k(|V(G)|)$ in total. The stacks, rows, and endpoint arrays use
+linear parameterized space. Computing the input code has the same
+bounds by the preceding canonization lemma.
+\end{proof}
+
+The \emph{pendant chain} starting at an ordinary source leaf $v$
+includes $v$ and then follows outgoing arcs through vertices of
+indegree and outdegree one, stopping before the first other vertex.
+The chain is finite. If it reached a directed cycle, its first cycle
+vertex would have an incoming arc from the entering path as well as
+from the cycle, and would be a stopping point. Different source-leaf
+chains have disjoint interiors: their first intersection would have
+indegree at least two. Consequently, walking all of them to compute
+their lengths takes $O(|V(G)|)$ total time.
+
+Perform reduction selection on $C(G)$, breaking remaining ties by its
+vertex labels. In unrestricted generation, first prioritize deletion
+of an isolated sink. Next prioritize deletion of an ordinary source
+leaf, choosing one with maximum pendant-chain length. Then choose the first applicable remaining reduction in the
+displayed list. In connected generation, use the same rule with the
+size-one terminal convention; the isolated-sink priority never applies
+above size one. Define $P(G)$ as the canonical representative of the
+resulting reduced graph.
+
+This is a well-defined parent on isomorphism classes: normalization
+produces the same labelled graph for isomorphic inputs, so every
+subsequent choice agrees. The selected original vertex need not be
+equivariant under all automorphisms of the input. Only the parent
+isomorphism class is required to be invariant.  In particular, this
+section outputs canonical representatives and does \emph{not} promise
+a small number of changes to a persistent labelled adjacency array.
+
+A degree/predecessor scan finds every other reduction. The suppression
+test scans one outgoing row of length at most $k+1$. Together with
+normalization and a linear relabelling after deletion, this gives
+$O_k(|V(G)|)$ time and space for a successful or failed parent query.
+The parent always preserves exact excess and decreases the vertex
+count by one, so its directed edges form a forest on isomorphism
+classes with the terminal classes of Lemma~\ref{lem:vertex-kernel}
+as roots.
+
+\subsection{Every search vertex has a child}
+
+The root bound alone would not control delay for output at one exact
+size. The following property supplies the missing guarantee.
+
+\begin{lemma}[Prolongability]
+\label{lem:vertex-prolongability}
+Every graph in the unrestricted exact-$k$ parent forest has a child.
+Every graph in the connected exact-$k$ parent forest has a connected
+child. Thus every search vertex has descendants of every larger size.
+\end{lemma}
+\begin{proof}
+For an unrestricted graph $H$, add a fresh isolated sink $x$.
+The prioritized reduction of the enlarged graph deletes an isolated
+sink. Whether it deletes $x$ or one already in $H$, the result is
+isomorphic to $H$. This also handles the empty graph.
+
+Now let $H$ be connected, hence nonempty. If it has an ordinary source
+leaf, choose one, $v$, on a longest pendant chain of length $L$, and
+add a new vertex $x$ with the arc $x\to v$. The old $v$ now has
+indegree one. The new chain beginning at $x$ has length $L+1$.
+Every other source-leaf chain is unchanged: the only old vertex whose
+indegree changes is $v$, which lies on no other such chain. Therefore
+$x$ is the unique source leaf of maximum pendant-chain length.
+This is an intrinsic property preserved by canonical normalization,
+so the chosen parent reduction deletes $x$ and returns $H$.
+
+If $H$ has no ordinary source leaf, add $x\to w$ for any old vertex
+$w$. The new $x$ is the only ordinary source leaf; increasing an old
+indegree cannot create another one. Its deletion is therefore
+prioritized and again returns $H$. Both constructions preserve weak
+connectedness and exact excess. Iteration gives the last statement.
+\end{proof}
+
+\subsection{Complete inverse extensions and child queries}
+
+For a graph $H$ on $m$ vertices, all inverse reductions occur in the
+following list:
+\begin{enumerate}
+\item Add a fresh isolated sink.
+\item Add a fresh isolated loop.
+\item Add a fresh source leaf $x\to w$ for each $w\in V(H)$.
+\item For each existing sink $p$, add a fresh sink $x$ and the arc
+      $p\to x$.
+\item For each existing arc $p\to w$, delete that arc and insert
+      $p\to x\to w$ through a fresh vertex $x$.
+\end{enumerate}
+Subdividing a loop creates a directed two-cycle. The fourth operation
+uses an \emph{existing sink}; using an already nonsink predecessor
+would increase excess. Each listed extension preserves exact excess.
+In connected mode omit the first two operations. All remaining
+extensions preserve weak connectedness. There are at most
+\[
+ 2+m+m+|E(H)|\le3m+k+2
+\]
+candidates, generated one at a time.
+
+For each candidate $G$, compute its code and accept it exactly when
+the code of $P(G)$ equals that of $H$. The list covers every abstract
+child: if a selected reduction of a representative of $G$ gives a
+graph isomorphic to $H$, transport its inverse through that isomorphism.
+The transported target vertex, sink, or arc is among the listed choices.
+This argument does not depend on the labels selected by normalization.
+
+Order children by their complete canonical codes. For the first child
+retain the minimum accepted code. For the next child after a code $c$,
+retain the minimum accepted code strictly greater than $c$. Multiple
+extensions producing isomorphic graphs have the same code and are
+therefore suppressed without a stored child catalogue. Candidate
+construction, canonization, parent computation, and full-code comparison
+each take $O_k(m)$ time. A successful or failed child query consequently
+takes $O_k(m^2)$ time and $O_k(m)$ working words.
+
+\subsection{Finite roots and stackless generation at the target size}
+
+For $k>0$, enumerate the labelled simple digraphs on at most $4k$
+vertices, testing exact excess, irreducibility, and optional weak
+connectedness. Retain a graph precisely when it equals its decoded
+canonical representative $C(G)$. Every terminal isomorphism class has
+exactly one such labelled representative: the canonical representative
+is itself one of the labelled candidates and is fixed by normalization.
+This is a test on the complete graph, not a claim that arbitrary
+labelled prefixes are canonical.  Thus this streams the root
+classes without an isomorphism catalogue. Ignore roots larger than
+the target $n$. At $k=0$, use the empty graph as the unrestricted
+root, or the singleton sink and singleton loop as the two connected
+roots.
+
+The root search can exploit sparsity. An $r$-vertex graph with exact
+excess $k$ and $s$ sinks has $r-s+k\le5k$ arcs when $r\le4k$.
+Consequently, the number of labelled candidates is at most
+\[
+ \sum_{1\le r\le4k}\ \sum_{0\le j\le\min\{r^2,5k\}}
+ \binom{r^2}{j}=2^{O(k\log(k+1))}.
+\]
+The implementation enumerates outgoing rows recursively, tracking the
+remaining excess budget. With $t$ rows left, every excess value from $0$
+to $t(r-1)$ is attainable: a row can contribute any value from $0$ to
+$r-1$, by choosing its degree. It rejects a prospective prefix exactly
+when the remaining budget exceeds this capacity. Thus every entered
+prefix has a complete exact-excess extension, and the number of visited
+prefixes is at most $r+1$ times the number of complete candidates.
+Iterating degrees and row combinations adds only a polynomial factor in
+$k$. Canonization, including at most $2^k k!$ spine trials per candidate,
+is absorbed in the same $2^{O(k\log(k+1))}$ bound. Row choices are
+generated as needed and no root catalogue is stored. With at most $4k$
+rows, the prefix and row-combination iterators use $O(k^2)$ words;
+recursion is confined to this finite parameter-dependent root scan.
+The unbounded-size traversal below uses no ancestor stack. These bounds
+do not assert practical efficiency when $k$ grows.
+
+For each retained root, traverse its parent tree in depth-first order,
+outputting only vertices of the search tree whose graphs have size $n$.
+By Lemma~\ref{lem:vertex-prolongability}, every search vertex below
+size $n$ has a child and every retained root supplies an output.
+By the strictly decreasing vertex count, every size-$n$ isomorphism
+class belongs to exactly one of these rooted trees.
+
+An ancestor stack is unnecessary. On descent request the first child.
+After a size-$n$ output, keep its code, recompute its parent, and request
+the next child of that parent after the saved code. If no such child
+exists, continue ascending. Otherwise descend by first children until
+size $n$ is reached again. Complete codes identify the former child
+even when parent normalization changes every vertex label. Keep only a
+constant number of current, parent, previous-child, and candidate
+codes or representatives, together with the root-enumerator state.
+
+Between two outputs there are at most $n$ ascents and $n$ descents.
+Each step needs a constant number of parent and child queries, the
+most expensive of which costs $O_k(n^2)$. The first descent and final
+ascent obey the same bound. Scanning roots between output blocks costs
+at most the entire parameter-bounded root search. Thus the full delay
+is at most
+\[
+ 2^{O(k\log(k+1))}+O_k(n^3)=O_k(n^3)\qquad(n\ge1),
+\]
+and the retained state uses $O_k(n)$ words. This proves
+Theorem~\ref{thm:exact-excess}. The case $n=0$ is handled directly:
+the empty graph is the sole unrestricted output when $k=0$, and there
+are no connected outputs.
+
+\begin{corollary}[Allowed excess values]
+\label{cor:allowed-excess}
+Fix $k\ge0$. For any specified subset $J\subseteq\{0,\ldots,k\}$,
+all $n$-vertex isomorphism classes with $e_+(G)\in J$, optionally
+restricted to weakly connected graphs, can be generated with
+$O_k(n^3)$ full delay and $O_k(n)$ working words. In particular, the
+same bounds hold for weakly connected graphs with $e_+(G)\le k$.
+\end{corollary}
+\begin{proof}
+Concatenate the exact-$j$ generators for $j\in J$. Different excess
+values give disjoint classes. There are at most $k+1$ blocks, so any
+unsuccessful initializations or terminations between nonempty blocks
+are absorbed in the parameter-dependent bound. Values
+$j>n(n-1)$ can be skipped immediately, but nonemptiness of the remaining
+blocks need not be assumed. Reuse the workspace between blocks.
+\end{proof}
+
+A supplied root collection can replace the finite exhaustive root scan
+only when its completeness and uniqueness have been established.

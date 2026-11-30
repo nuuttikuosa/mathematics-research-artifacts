@@ -1,0 +1,94 @@
+[
+  [
+    "Classical constructions and functional-digraph algorithms",
+    "app:functional",
+    [
+      "classic_response.tex",
+      "linear_local.tex",
+      "linear_arbitrary.tex",
+      "inplace_support_restored.tex",
+      "linear_bit_restored.tex",
+      "rotation_adjacency_restored.tex",
+      "partial_adjacency_restored.tex",
+      "koc_comparison.tex",
+      "restricted_generation.tex",
+      "dpt_tree_conversion.tex",
+      "dpt_order.tex",
+      "dpt_normalization.tex"
+    ]
+  ],
+  [
+    "Canonical reductions and exact-size generation",
+    "app:reductions",
+    [
+      "sparse_canon.tex",
+      "vertex_parent.tex",
+      "kernel_equality_restored.tex",
+      "quadratic_excess.tex",
+      "monotone_degree.tex"
+    ]
+  ],
+  [
+    "The nearly linear generation construction",
+    "app:nearlinear",
+    [
+      "path_bounded_lce.tex",
+      "heavy_rooted_batch.tex",
+      "positive_component_application.tex",
+      "capped_background_lemma.tex",
+      "functional_background_fibres.tex"
+    ]
+  ],
+  [
+    "Weighted alphabets and recursive indexing",
+    "app:weighted",
+    [
+      "weighted_cycle_index.tex",
+      "recursive_index.tex",
+      "restricted_index.tex"
+    ]
+  ],
+  [
+    "Finite-slot actions and directed graph indexing",
+    "app:directed-index",
+    [
+      "typed_index.tex",
+      "forward_core.tex",
+      "forward_refinements.tex",
+      "graph_cost_ledger.tex",
+      "e6_prior_derivation.tex"
+    ]
+  ],
+  [
+    "Reversal and the full undirected application",
+    "app:undirected-index",
+    [
+      "signed_index.tex",
+      "free_tree_index.tex",
+      "weighted_bracelet_index.tex",
+      "undirected_background_index.tex",
+      "undirected_graph_cost_ledger.tex"
+    ]
+  ],
+  [
+    "Further worked examples",
+    "app:examples",
+    [
+      "e4_projection_walkthrough.tex",
+      "worked_examples.tex",
+      "e6_complete_example.tex"
+    ]
+  ],
+  [
+    "Detailed source comparisons and local proof repairs",
+    "app:source-audit",
+    [
+      "baseline_linear_response.tex",
+      "original_repairs.tex",
+      "citing_work_intro.tex",
+      "citing_algebra_response.tex",
+      "citing_endofunctions_response.tex",
+      "literature_answer_map.tex"
+    ]
+  ]
+]

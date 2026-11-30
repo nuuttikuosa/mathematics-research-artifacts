@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "family": "loopless two-two-cycle core with b->r and two in-paths to r",
+  "family_checks": 78,
+  "longest_chain_parent_choices": 90,
+  "preferred_extension_choices": 90,
+  "base_checks": 78,
+  "projected_parent_checks": 11,
+  "exact_target_checks": 169,
+  "target_sizes": "6..30",
+  "all_relabellings_smallest_tied_graph": 720,
+  "source_sha256": "903b1f8943acc2dbb4c477f933d5a28a98d1e60f94be26daae4288b7627a728d",
+  "limits": "Finite illustration checks; not a proof of the general projected-child classification or asymptotic delay. Source priority is verified only where source chains exist; canonical ties are resolved by checking every tied choice."
+}

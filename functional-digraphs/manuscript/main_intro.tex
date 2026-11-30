@@ -1,0 +1,189 @@
+\section{Questions, conventions and contributions}
+\label{sec:compact-introduction}
+
+A functional digraph is a finite directed graph in which every vertex has
+exactly one outgoing arc. Each weakly connected component consists of a
+directed cycle with rooted trees directed towards its vertices. This
+description makes isomorphism testing and counting natural, but it does
+not by itself give an efficient listing of the isomorphism classes.
+An algorithm must also avoid repetitions, find a next object without a
+long unsuccessful search, and account for the size of the objects it
+maintains or prints.
+
+Defrain, Porreca and Timofeeva (DPT) give quadratic-delay, linear-space
+generation algorithms and suggest four directions for further work:
+smaller delay, constant amortized time, restrictions on cycles or tree
+heights, and graph classes beyond uniform outdegree one
+\cite{DPT2024}. We use these directions to organize a response. The main
+quantitative analyses supplied here concern graphs that depart from partial
+functions by a prescribed amount, and direct access to isomorphism
+classes without generating all preceding objects. The technical
+appendices provide the complete arguments and the more specialized
+variants. The main text retains the hypotheses, proof ideas and examples
+needed to understand what the results actually say.
+
+There are three distinct kinds of statement in this response. Some
+answers are explicitly present in older literature. Others are
+consequences obtained here by combining published tools. Finally, some
+require the graph-specific constructions and cost analyses given in the
+appendices. This distinction concerns the evidence for a claim, not the
+intentions or knowledge of earlier authors. In particular, failure to
+locate an earlier statement does not establish historical priority.
+
+We retain the labels \emph{E4} for the exact-excess generation results
+and \emph{E6} for the parameterized indexing results, so that the main
+text and technical companion use the same names. These are labels for
+the two constructions studied here, not questions numbered by DPT.
+
+\subsection{Objects and computational contracts}
+\label{sec:compact-conventions}
+
+For each algorithm, its \emph{computational contract} specifies the graph
+class, output representation and order, time and space model, and the
+costs of initialization and termination. Comparing these requirements
+prevents a fast visit to a compact code from being confused with
+printing a complete graph.
+
+Graphs are unlabelled: two outputs represent the same object exactly
+when a vertex bijection preserves the arcs or edges. An input to a
+ranking algorithm may nevertheless be a labelled adjacency description;
+the algorithm must assign the same rank after any relabelling. Directed
+graphs are simple in the sense that parallel arcs are excluded; loops
+may be allowed or forbidden as stated. A loop contributes one to both
+indegree and outdegree. Connectedness for directed graphs means weak
+connectedness. Undirected input graphs are simple and loopless, although
+intermediate kernels may have loops and parallel edges.
+
+A \emph{canonical representation} assigns the same encoded object
+exactly when the inputs are isomorphic. Canonization computes such a representation; it
+need not preserve the vertex names supplied with the input. This is
+what makes a canonical parent or a numerical graph rank independent
+of a particular labelling.
+
+The directed parameter is the \emph{branching excess}
+\[
+ e_+(G)=\sum_{v\in V(G)}\max\{d^+(v)-1,0\}.
+\]
+Thus $e_+(G)=0$ means a partial function: sinks are allowed. Choosing one
+outgoing arc at each nonsink leaves exactly $e_+(G)$ additional arcs.
+This is a measure of total branching, not a maximum-degree bound. For
+example, a graph with outdegree two at every vertex has $e_+(G)=n$;
+a theorem for fixed excess does not give a polynomial-delay result for
+that entire degree class.
+
+For the undirected application we instead use
+\[
+ \kappa(G)=\sum_{C\text{ component of }G}
+                  \max\{|E(C)|-|V(C)|,0\}.
+\]
+Trees and unicyclic components contribute zero. They cannot cancel the
+positive contributions of other components. The net quantity
+$|E(G)|-|V(G)|$ has a different meaning: arbitrarily many tree
+components could offset an arbitrarily complicated positive-excess
+component. The bounded-kernel argument below therefore uses $\kappa$,
+not net excess.
+
+\emph{Full delay} includes initialization, every interval between two
+outputs, and the time needed to report exhaustion after the last output.
+It also covers an empty output class. Unless explicitly separated,
+preprocessing belongs to the first gap. Generation bounds use ordinary
+words of $\Theta(\log(n+2))$ bits. Parameter-dependent masks are charged
+by their actual word lengths. For fixed branching excess, an adjacency
+list has $O_k(n)$ entries; materializing a complete output therefore fits
+a linear delay, but not a constant-time visit convention.
+
+The notation $O_k(f(n))$ allows the hidden constant to depend on $k$,
+but not on $n$. In a bound $F(k)n^c$, the exponent $c$ is independent
+of $k$. Thus the cost of handling the bounded core may be large in the
+parameter while the dependence on graph size remains uniformly
+polynomial.
+
+\emph{Constant amortized time} (CAT) means $O(n+M)$ total work for $M$
+visits under a stated representation. Exposing a mutable current code and copying an entire
+graph are different operations. Likewise, a CAT analysis alone gives
+no worst-case bound on an individual gap. These distinctions are
+especially important when an iterator is used inside another iterator.
+
+Counting, ranking and unranking use bit complexity. A ranking order must
+be specified: a canonical kernel-decoration order need not be the
+lexicographic order of adjacency arrays or the order of a particular
+generator. For each size and parameter class, rank is a bijection to
+$\{0,\ldots,C-1\}$, where $C$ is the class count, and unrank is its inverse. All indexing tables below
+charge fresh preprocessing; the original input-reading cost is charged
+separately. This matters for arbitrarily long binary encodings of degree
+bounds or invalid ranks.
+
+\subsection{What answers the original directions?}
+\label{resp:questions}
+
+The following map distinguishes an answer to an original direction from
+a broader extension. DPT's conclusion does not number these directions;
+Q1--Q4 are labels used here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{.17\textwidth}P{.76\textwidth}@{}}
+\toprule
+Direction & Response and its scope \\
+\midrule
+Q1: smaller delay & Linear full delay and linear working words are
+available for functional digraphs. A short derivation uses older
+substring minimum-rotation machinery; the appendices also give direct
+candidate-test analyses. The representation and listing order must be
+stated.\\[1ex]
+Q2: CAT & Broad CAT generation of mapping patterns has an explicit
+older antecedent. A word-code implementation does not automatically
+maintain every adjacency-array entry in CAT. Theorem~\ref{thm:main-functional-array}
+states that stronger mutable-array contract for all functional digraphs;
+copying the array remains a separate linear cost.\\[1ex]
+Q3: restrictions & Exact cycle length and maximum distance to the cycle,
+and certain simultaneous global resources, admit uniform linear-delay
+constructions. An arbitrary component predicate has a separate
+preprocessing contract. Uniform CAT under all input restrictions remains
+a stronger question.\\[1ex]
+Q4: extensions & Earlier frameworks already yield exact-excess generation
+with quadratic delay and linear space after a short
+positive-core/background specialization. The additional comparisons
+are connected quadratic and disconnected nearly linear generation. Kernel-decoration indexing is derived with a
+parameter-independent polynomial degree. The undirected $\kappa$ application is an additional consequence,
+not an explicitly undirected question posed by DPT.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Section~\ref{sec:main-literature} develops this map source by source.
+It distinguishes an explicit earlier graph-generation result from a
+consequence that needs an additional composition argument, and separates
+literature available before DPT from later work. In particular, a
+constant-amortized iterator does not by itself prove a worst-case delay
+bound, and intersecting restricted generators by filtering may create
+arbitrarily long gaps.
+
+Section~\ref{sec:main-functional-results} states three complementary
+consequences with their complete output contracts: linear-bit functional
+generation, constant-amortized maintenance of an actual target array,
+and the equality cases of a specified finite-root reduction. The
+in-place string routine used by a subordinate fixed-tree-multiset
+corollary is a supporting tool, not a separate novelty claim.
+
+The main quantitative contributions are the following. The generation
+construction makes exact size, exact branching excess, canonical parent
+selection and output-free gaps compatible. Its nearly linear variant
+uses shared descriptions of many local tree edits and then restores
+all zero-excess components. The indexing construction combines finite
+kernel symmetries with implicit weighted alphabets, including reversal
+symmetries and an arbitrary tree/unicyclic background. The useful claim
+is the complete set of interfaces and explicit bit bounds. Neither
+canonical augmentation nor Burnside counting nor prefix-count
+unranking is presented as a new general principle.
+
+The local audit of DPT's proofs is recorded in
+Appendix~\ref{resp:repairs}. It repairs some proof passages and clarifies
+orders and directions of transformations; it gives no counterexample
+to DPT's main quadratic-delay theorem.
+Section~\ref{sec:main-literature} gives the literature comparison;
+Appendix~\ref{sec:literature-answer-map} retains the longer source audit. In particular,
+the original bibliography omits the earlier mapping-pattern generation
+line, so the broad introduction claim needs a narrower reading;
+that bibliographic issue does not invalidate DPT's delay theorem.
+Appendix~\ref{sec:compact-later-literature} covers later citing work.

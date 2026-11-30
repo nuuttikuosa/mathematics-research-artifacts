@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "size_maximum": 9,
+  "degree_caps": [
+    2,
+    8
+  ],
+  "root_cap": "Delta-2",
+  "nonroot_child_cap": "Delta-1",
+  "count_cases": 63,
+  "rank_unrank_cases": 2235
+}

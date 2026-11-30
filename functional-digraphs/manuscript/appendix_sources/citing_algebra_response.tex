@@ -1,0 +1,88 @@
+\subsection{Cycle division and polynomial equations: later algebraic developments}
+\label{sec:cit-alg-cycles}
+
+Two later works address the algebraic motivation for functional-digraph
+generation.  They concern equations under disjoint union and tensor
+product, rather than a faster traversal of all isomorphism classes.
+There are two works here, not three independent results:
+the SSRN record 5316210 and HAL-05392325v1 have the same authors and
+title and are treated as versions of one manuscript.
+Our detailed reading uses the HAL copy, dated 7 June 2025 and deposited
+on 2 December 2025; the SSRN record was posted on 23 June 2025.
+Different page counts do not establish that these are different works.
+
+\paragraph{A published fixed-divisor counting theorem.}
+Bridoux, Crespelle, Phan and Richard~\cite{BCPR2026}
+study nonempty sums of directed cycles.  If $L(A)$ is the set of cycle
+lengths of $A$, their Theorem~1 counts the solutions of $AX=B$ in
+\[
+ O\!\left(|B|^3
+ \left(\frac{|B|}{|A|}\right)^{d(\operatorname{lcm}L(A))}\right),
+\]
+where $d(t)$ counts the positive divisors of $t$ and $|A|,|B|$ count
+vertices.  The exponent depends on $A$: this is polynomial for a fixed
+divisor, not a uniform polynomial bound for arbitrary $A,B$.
+Their decomposition lemma produces smaller instances in $O(|B|^3)$
+time and reconstructs the solution count from them.
+The inspected author version is arXiv:2504.11943v2,
+3 March 2026; the journal article appeared on 19 February 2026 and
+extends an AUTOMATA 2024 paper.
+Section~3 explicitly cites DPT's quadratic-delay generator.
+Section~6 records further questions about division and small supports
+at that version's date; these are algebraic questions, distinct from
+DPT's four generation directions.
+
+\paragraph{A recursive treatment using prime-power cycle lengths.}
+Crespelle, Phan and Richard~\cite{cpr2025}
+organize cycle sums by the prime factors of their lengths.
+Theorem~3.5 treats division when the target's lengths are powers of
+one prime; describing the solution family and printing all its members
+have different costs.  Theorem~3.8 gives the recursive general procedure,
+whose branching can depend on the solution families.
+Section~4 concerns $X^m=B$ and $P(X)=B$ for a univariate polynomial
+$P\in\mathbb N[X]$, with coefficients representing multiples of the
+one-vertex loop.  It does not cover arbitrary graph coefficients or
+several unknown graphs.
+Theorem~4.8 states $O(\operatorname{card}(B)\log N(B))$, where
+$\operatorname{card}(B)$ is the number of distinct cycle lengths and
+$N(B)$ is the number of vertices.
+Its proof counts exact integer root extraction as constant time and
+polynomial evaluation through arithmetic operations.
+This is not, without further analysis, the same bound in bit operations;
+prime-factor preprocessing and the recursive-call accounting also
+require separate verification.  We therefore do not import the
+abstract's logarithmic terminology into our delay or bit-complexity
+tables.
+
+\paragraph{Why these results are relevant, but not interchangeable.}
+The common algebra is already visible in
+\[
+ C_aC_b=\gcd(a,b)\,C_{\operatorname{lcm}(a,b)}.
+\]
+For example, $C_2X=2C_2$ has both $X=C_2$ and $X=2C_1$ as
+solutions.  A counting algorithm can return the number two without
+providing a small-delay iterator for arbitrary functional graphs.
+Moreover, extracting the periodic part is an information-losing map.
+If $\tau(G)$ is the union of the directed cycles of $G$, then
+\[
+ \tau(G\mathbin{\sqcup}H)=\tau(G)\mathbin{\sqcup}\tau(H),
+ \qquad \tau(GH)=\tau(G)\tau(H).
+\]
+Indeed, a state pair is periodic precisely when both coordinates are
+periodic.  Thus $\tau(A)\tau(X)=\tau(B)$ is necessary for $AX=B$.
+It does not determine the transient trees: a single loop and a loop
+with one incoming leaf have identical periodic parts and different
+functional-digraph types.  Even the trivial equation $C_1X=B$
+illustrates why a valid cyclic part cannot replace the full solution.
+
+These papers consequently strengthen the case for studying the
+algebraic applications of enumeration.  They do not themselves supply
+an improved full-delay bound, an ordinary-word-RAM CAT generator,
+a simultaneous cycle-length/height iterator, or a generator beyond
+outdegree one.  The potentially useful connection is more specific:
+one may use algebraic support restrictions to define candidate families,
+and use generation or indexing to explore their transient decorations.
+That is a proposed application, not a proved speedup.  A polynomial
+test applied to a stream can reject arbitrarily many consecutive
+candidates; an efficient constrained solver needs its own feasibility
+and delay analysis.

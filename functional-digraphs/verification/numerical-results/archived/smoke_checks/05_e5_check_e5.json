@@ -1,0 +1,13 @@
+{
+  "test": "overnight_20261127/archived_candidates_audit_20261129/e5/check_e5.py",
+  "script_sha256": "c545253c5903daac2d73aaf02a019ed57b94d366b0f77e3b0a106df18ce86c01",
+  "status": "PASS",
+  "external_nonstdlib_modules": [],
+  "loaded_package_modules": {
+    "run_checks.py": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f"
+  },
+  "seconds": 5.6083,
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "isolated": true,
+  "no_site": true
+}

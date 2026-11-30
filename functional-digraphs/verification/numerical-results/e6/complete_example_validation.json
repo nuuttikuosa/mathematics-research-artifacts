@@ -1,0 +1,447 @@
+{
+  "status": "PASS",
+  "universe": "weakly connected simple digraphs with loops and sinks allowed, e_plus=1",
+  "order": "vertex count, least row-major kernel multiplicity matrix; canonical typed slot vector; empty background last",
+  "universes": [
+    {
+      "n": 1,
+      "labelled_connected": 0,
+      "isomorphism_classes": 0,
+      "decorated_kernel_classes": 0,
+      "kernel_blocks": 0,
+      "all_rank_unrank_roundtrips": "PASS"
+    },
+    {
+      "n": 2,
+      "labelled_connected": 6,
+      "isomorphism_classes": 3,
+      "decorated_kernel_classes": 3,
+      "kernel_blocks": 3,
+      "all_rank_unrank_roundtrips": "PASS"
+    },
+    {
+      "n": 3,
+      "labelled_connected": 108,
+      "isomorphism_classes": 20,
+      "decorated_kernel_classes": 20,
+      "kernel_blocks": 10,
+      "all_rank_unrank_roundtrips": "PASS"
+    },
+    {
+      "n": 4,
+      "labelled_connected": 1812,
+      "isomorphism_classes": 82,
+      "decorated_kernel_classes": 82,
+      "kernel_blocks": 12,
+      "all_rank_unrank_roundtrips": "PASS"
+    }
+  ],
+  "n4_kernel_counts": [
+    {
+      "vertices": 1,
+      "matrix": [
+        2
+      ],
+      "count": 12
+    },
+    {
+      "vertices": 2,
+      "matrix": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "count": 14
+    },
+    {
+      "vertices": 2,
+      "matrix": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "count": 5
+    },
+    {
+      "vertices": 2,
+      "matrix": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "count": 6
+    },
+    {
+      "vertices": 2,
+      "matrix": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "count": 6
+    },
+    {
+      "vertices": 2,
+      "matrix": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "count": 20
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "count": 3
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "count": 1
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "count": 6
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "count": 4
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "count": 1
+    },
+    {
+      "vertices": 3,
+      "matrix": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "count": 4
+    }
+  ],
+  "preceding_kernel_counts": [
+    12,
+    14
+  ],
+  "target_block_count": 5,
+  "independent_coefficient_checks": {
+    "T_times_P": 12,
+    "T_squared_times_S_squared": 14,
+    "T_squared_times_P": 5
+  },
+  "target_local_rank": 1,
+  "target_global_rank": 27,
+  "target_adjacency": [
+    [],
+    [
+      0,
+      2
+    ],
+    [
+      0
+    ],
+    [
+      2
+    ]
+  ],
+  "target_canonical_decomposition": [
+    [
+      2,
+      [
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        [
+          2,
+          [
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ]
+  ],
+  "target_block_vectors": [
+    [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        [
+          2,
+          [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ],
+    [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        [
+          2,
+          [
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ],
+    [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          1,
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ],
+    [
+      [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        [
+          1,
+          [
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ],
+    [
+      [
+        [
+          2,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          []
+        ],
+        [
+          1,
+          [
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      [
+        0,
+        []
+      ]
+    ]
+  ],
+  "prefix_checks": [
+    {
+      "query": "all",
+      "count": 5
+    },
+    {
+      "query": "v1=T1",
+      "count": 4
+    },
+    {
+      "query": "v1=v2=T1",
+      "count": 3
+    },
+    {
+      "query": "v1=v2=T1, arc1<S1",
+      "count": 2
+    },
+    {
+      "query": "v1=v2=T1, arc1=empty",
+      "count": 2
+    },
+    {
+      "query": "v1=v2=T1, arc1=empty, arc2<S2_tree",
+      "count": 1
+    },
+    {
+      "query": "target full prefix",
+      "count": 1
+    }
+  ],
+  "independent_interval_dp_counts": [
+    5,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1
+  ],
+  "target_relabellings_checked": 24,
+  "source_sha256": "ee82b125c0fe0e1755924583ada7e66dc2bad652eed365db795636e4dba068c2",
+  "limitation": "Exhaustive finite validation, not a proof of polynomial complexity or historical novelty."
+}

@@ -1,0 +1,451 @@
+{
+  "status": "PASS",
+  "elapsed_seconds": 11.2,
+  "regimes": [
+    [
+      [
+        [
+          1,
+          2
+        ]
+      ],
+      7,
+      7
+    ],
+    [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      5,
+      10
+    ],
+    [
+      [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      4,
+      12
+    ],
+    [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      4,
+      12
+    ]
+  ],
+  "arbitrary_vector_operator_equivalences": 161,
+  "threshold_queries": 1077,
+  "weight_and_rotation_checks": 12005,
+  "individual_reflection_type_checks": 18373,
+  "instrumented_coefficient_products": 48065,
+  "small_regime_maximum_small_multiplier_bits": 2,
+  "classical_total_count_checks": 84,
+  "batched_grade_count_checks": 24,
+  "all_small_rank_unrank_classes": 119,
+  "additional_orientation_rank_checks": 238,
+  "huge_implicit_alphabet_checks": [
+    {
+      "length": 1,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 1
+    },
+    {
+      "length": 1,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 1
+    },
+    {
+      "length": 1,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    },
+    {
+      "length": 2,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 181
+    },
+    {
+      "length": 2,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 180
+    },
+    {
+      "length": 2,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    },
+    {
+      "length": 3,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 361
+    },
+    {
+      "length": 3,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 359
+    },
+    {
+      "length": 3,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    },
+    {
+      "length": 4,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 541
+    },
+    {
+      "length": 4,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 538
+    },
+    {
+      "length": 4,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    },
+    {
+      "length": 5,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 721
+    },
+    {
+      "length": 5,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 717
+    },
+    {
+      "length": 5,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    },
+    {
+      "length": 6,
+      "alphabet_bits": 181,
+      "threshold": "zero",
+      "maximum_small_multiplier_bits": 181,
+      "maximum_large_multiplier_bits": 901
+    },
+    {
+      "length": 6,
+      "alphabet_bits": 181,
+      "threshold": "middle",
+      "maximum_small_multiplier_bits": 180,
+      "maximum_large_multiplier_bits": 896
+    },
+    {
+      "length": 6,
+      "alphabet_bits": 181,
+      "threshold": "last",
+      "maximum_small_multiplier_bits": 0,
+      "maximum_large_multiplier_bits": 0
+    }
+  ],
+  "worked_example": [
+    {
+      "threshold": "abc",
+      "rotation_sum": 9,
+      "one_reflection": 1,
+      "at_least": 2
+    },
+    {
+      "threshold": "acb",
+      "rotation_sum": 3,
+      "one_reflection": 1,
+      "at_least": 1
+    },
+    {
+      "threshold": "abb",
+      "rotation_sum": 9,
+      "one_reflection": 1,
+      "at_least": 2
+    }
+  ],
+  "symbolic_mixed_huge_threshold_checks": [
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 10,
+      "target_count_bits": 0
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 6,
+      "target_count_bits": 361
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 10,
+      "target_count_bits": 0
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 8,
+      "target_count_bits": 719
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 8,
+      "target_count_bits": 0
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 8,
+      "target_count_bits": 719
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 10,
+      "target_count_bits": 0
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": true,
+      "threshold_weight": 8,
+      "target_count_bits": 720
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": true,
+      "threshold_weight": 4,
+      "target_count_bits": 719
+    },
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": true,
+      "threshold_weight": 8,
+      "target_count_bits": 361
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 5,
+      "target_count_bits": 898
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 11,
+      "target_count_bits": 0
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 9,
+      "target_count_bits": 898
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 13,
+      "target_count_bits": 0
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 9,
+      "target_count_bits": 361
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 9,
+      "target_count_bits": 0
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 9,
+      "target_count_bits": 0
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": false,
+      "threshold_weight": 9,
+      "target_count_bits": 901
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": true,
+      "threshold_weight": 5,
+      "target_count_bits": 899
+    },
+    {
+      "length": 5,
+      "maximum_weight": 9,
+      "alphabet_bits": 182,
+      "threshold_is_canonical": true,
+      "threshold_weight": 9,
+      "target_count_bits": 361
+    }
+  ],
+  "huge_ordinal_rank_unrank_roundtrips": [
+    {
+      "size": 4,
+      "alphabet_bits": 181,
+      "rank_position": "first",
+      "queries_including_final_rank": 721,
+      "length": 4
+    },
+    {
+      "size": 4,
+      "alphabet_bits": 181,
+      "rank_position": "middle",
+      "queries_including_final_rank": 721,
+      "length": 4
+    },
+    {
+      "size": 4,
+      "alphabet_bits": 181,
+      "rank_position": "last",
+      "queries_including_final_rank": 725,
+      "length": 4
+    },
+    {
+      "size": 5,
+      "alphabet_bits": 182,
+      "rank_position": "first",
+      "queries_including_final_rank": 546,
+      "length": 3
+    },
+    {
+      "size": 5,
+      "alphabet_bits": 182,
+      "rank_position": "middle",
+      "queries_including_final_rank": 906,
+      "length": 5
+    },
+    {
+      "size": 5,
+      "alphabet_bits": 182,
+      "rank_position": "last",
+      "queries_including_final_rank": 911,
+      "length": 5
+    }
+  ],
+  "sparse_tail_operator_product_counts": [
+    {
+      "length": 4,
+      "maximum_weight": 8,
+      "sparse_reset_support": 11,
+      "fast_coefficient_products": 48,
+      "prefix_suffix_coefficient_products": 140
+    },
+    {
+      "length": 8,
+      "maximum_weight": 16,
+      "sparse_reset_support": 23,
+      "fast_coefficient_products": 192,
+      "prefix_suffix_coefficient_products": 888
+    },
+    {
+      "length": 12,
+      "maximum_weight": 24,
+      "sparse_reset_support": 35,
+      "fast_coefficient_products": 432,
+      "prefix_suffix_coefficient_products": 2756
+    }
+  ],
+  "scope": "Finite independent validation of reset+exception Q application, D-only reflection recurrence, scalar all-length counts and actual ordinal indexing. Some all-weight entries are zero or outside the stated per-n threshold domain; no asymptotic or novelty conclusion is inferred from tests.",
+  "source_sha256": "9ae3d9f09f8f31412a1fdf0081c2c4e1231e057909249320de80989fd4f7a6ab"
+}

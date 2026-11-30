@@ -1,0 +1,227 @@
+\section{Local repairs to the original proof}
+\label{resp:repairs}
+
+This section repairs three local arguments in DPT without changing its
+algorithms or its main bounds. We use the supplied thirteen-page author
+version: Lemma~8 is on page~5, Lemma~11 on pages~6--7, and Lemma~12 on
+page~7 \cite{DPT2024}. All statement numbers below refer to this checked
+author version; they are not transferred to the journal's numbering.
+
+A rooted tree has code $(|T|,\ldots)$ obtained by listing its children in
+nondecreasing code order. Its first entry is its total code length. We write
+$a=(1)$ for the singleton tree. A component code is a lexicographically
+least rotation of its cyclic list of tree codes. Unmerging a nontrivial tree
+detaches its last child, so both resulting trees have smaller size, and
+hence smaller code, than the original tree.
+
+\subsection{Lemma 8: the parent remains canonical}
+
+The original proof lists three possible lengths for the initial singleton
+block after a split. That list is incomplete: the split may join the old
+initial block to another singleton block. For instance, put $b=(2,1)$.
+The canonical component $(a,b,a,b)$ has its first nontrivial tree in position
+$h=2$, but its parent is $(a,a,a,a,b)$, whose initial singleton block has
+length four, greater than $h+1$. The conclusion of the lemma remains true.
+The following proof needs only a lower bound for the enlarged block.
+
+\begin{proposition}[Canonical parent]
+\label{resp:parent-repair}
+Let $C=(T_1,\ldots,T_K)$ be a least rotation containing a nontrivial tree.
+Let $X=T_h$ be its first nontrivial tree, let $(U_1,U_2)$ be its unmerge,
+and set $V_1=\min(U_1,U_2)$ and $V_2=\max(U_1,U_2)$. Replacing $X$ by
+the consecutive pair $(V_1,V_2)$, without any further rotation, gives
+another least rotation.
+\end{proposition}
+\begin{proof}
+The split trees are valid and satisfy
+\[
+                     V_1\le V_2<X.
+\]
+The strict final inequality follows from their smaller sizes, not merely
+from a weak comparison of their codes.
+
+First suppose $h=1$. Every old tree is at least $X$, because $C$ is a
+least rotation. Only the two new trees can therefore begin a minimum
+rotation. If $V_1<V_2$, the displayed start wins immediately. If
+$V_1=V_2$, a start at the second copy is worse at its next position, which
+contains an old tree at least $X$, unless the whole new cycle consists
+of these two equal copies. In that exception both rotations are equal.
+
+Now suppose $h>1$ and write
+\[
+                   C=a^r XW,\qquad r=h-1\ge1.
+\]
+The last tree of $C$ is not $a$: otherwise a rotation beginning in the
+trailing singleton block would have a longer initial block than $C$.
+For the same reason, every circular block of $a$ in $C$ has length at
+most $r$. Moreover, whenever another block has length $r$ and is followed
+by a nontrivial tree $Y$, canonicality of $C$ implies $X\le Y$.
+
+If $V_1>a$, the initial singleton block remains of length $r$.
+All other singleton blocks are unchanged. A competing start with a shorter
+block loses at the first non-singleton position. A competing block of
+length $r$ is followed by $Y\ge X>V_1$, so it also loses. Starts at
+non-singleton trees cannot win.
+
+If $V_1=a<V_2$, the initial block has length $r+1$, strictly longer than
+every other singleton block. Finally, if $V_1=V_2=a$, the initial block
+has length $r+2+s$, where $s$ is the length of the initial singleton block
+of $W$. All other blocks retain their old lengths, at most $r$. The new
+initial block therefore determines a least rotation. If no nontrivial
+tree remains, the result is simply an all-singleton cycle. These arguments
+also cover $h=K$ and the empty suffix $W$.
+\end{proof}
+
+Thus the required invariant is domination of the other circular singleton
+blocks, not membership in a three-element list of exact lengths. The same
+proof makes explicit the strict inequality needed in the original proof's
+second nontrivial-split subcase.
+
+\subsection{Lemma 11: unchanged trees and the new child boundary}
+
+A candidate merge need not consist only of singleton trees and the newly
+merged tree. For example, merging the first two entries of
+\[
+                     ((1),(1),(3,2,1))
+\]
+leaves the last nontrivial tree unchanged. This contradicts a sentence in
+the original proof, but creates no algorithmic difficulty: every unchanged
+tree inherits validity from the input component.
+
+Suppose the unique changed tree is $\operatorname{merge}(A,B)$. Its children
+are the old children of $A$, followed by $B$. All those children are already
+valid trees, and the old child list is already nondecreasing. Consequently
+the only new ordering condition is
+\[
+            \operatorname{lastchild}(A)\le B,
+\]
+unless $A$ is a singleton, in which case there is no preceding child.
+The sizes stored at subtree starts allow the last child to be found in
+linear time; one code comparison also costs at most linear time. More
+generally, checking consecutive child pairs remains linear because each
+child code participates in at most two such comparisons.
+
+After this tree check, the circular test in the original proof is sound.
+Prepend a zero to each tree code and concatenate. The resulting integer
+word has length $n+K\le2n$. A smallest rotation starts at a zero, hence at
+a tree boundary. Two distinct valid tree codes cannot be proper prefixes
+of one another: different sizes differ already at the first entry, and
+equal sizes give equal lengths. Thus lexicographic comparison of boundary
+rotations is exactly comparison of the corresponding tree sequences.
+A linear minimum-rotation algorithm consequently gives the claimed
+$O(n)$ candidate-validity test. Periodic words are accepted by equality
+with a minimum rotation; one must not insist that a rotation routine return
+the particular offset zero.
+
+\subsection{Lemma 12: split order, merge direction, and duplicates}
+
+The unmerge pair $(U_1,U_2)$ is ordered by its role in the operation:
+\[
+                  \operatorname{merge}(U_1,U_2)=X.
+\]
+This identity holds independently of which member is smaller. The parent,
+however, contains the sorted pair $(V_1,V_2)$. Therefore the two cases
+needed for child coverage are
+\[
+\begin{array}{ll}
+U_1\le U_2:& X=\operatorname{merge}(V_1,V_2),\\
+U_2<U_1:& X=\operatorname{merge}(V_2,V_1).
+\end{array}
+\]
+This is the notational repair to the original argument. Every child is
+recovered by one of the two merge directions at the position occupied by
+its split pair. The pair is adjacent in the parent's canonical linear list,
+so a separate last-to-first merge is not required for coverage.
+
+Duplicate handling can also be justified locally. Merges at different
+positions cannot give the same unrotated list: at the earlier position,
+one list has the sum of two positive tree sizes and the other still has
+the first of those sizes. At one position, if both directions give the
+same valid tree, its unique unmerge recovers both ordered pairs. The two
+input trees must therefore be equal. Skipping the second direction when
+the adjacent trees are equal removes the only duplicate of this kind.
+Rejected rotations are not canonically rotated into accepted candidates;
+only already canonical lists are retained.
+
+There are $O(n)$ trials. Construction, validity and the parent-equality
+test each cost $O(n)$, and a constant number of component buffers suffice.
+This proves the quadratic child-query bound, including the case of an
+empty child set, with linear word space.
+
+\subsection{What these repairs do, and do not, change}
+
+The parent increases the number of cycle-root trees by one, so the search
+depth is $n-K$. Alternating entry/exit output needs only a constant number
+of tree edges between visits. Recomputing the parent and rescanning a child
+list uses the current code, rather than a stack of complete components.
+The corrected local arguments therefore preserve DPT's quadratic delay
+and linear-word bound. In the disconnected construction every component
+size has a pure cycle, so every integer-partition block is nonempty; no
+new empty-block filtering cost arises from these repairs.
+
+Unmerge should explicitly have nontrivial trees as its domain; the
+algorithm already uses it only there. Repeated equal components require
+weakly increasing order, and the component-multiplicity indexing has a
+minor index-letter typo. These are interface or notation clarifications.
+They should not be promoted into counterexamples to the main theorem.
+Conversely, preserving that theorem does not excuse an inaccurate local
+proof: the corrected arguments above make its actual invariants available
+to subsequent algorithms.
+
+\subsection{Two bibliographic corrections}
+
+The first footnote of the checked author version~\cite{DPT2024} cites
+Booth--Lueker's PQ-tree paper~\cite{BL1976} for linear-time planar
+graph isomorphism. That paper gives consecutive-ones, interval-recognition,
+and planarity algorithms; the appropriate planar-isomorphism reference is
+Hopcroft--Wong~\cite{HW1974}. In DPT's Section~4 remark, the 1976
+paper remains appropriate for the origin of PQ-trees, while their
+interval-graph isomorphism application should be attributed to
+Lueker--Booth~\cite{LB1979}. These citation corrections do not
+affect the generation bounds. Directed isomorphism must, of course,
+preserve arc orientations; simply forgetting them is not a valid test.
+
+\subsection{Generation order, software versions, and experimental evidence}
+\label{resp:dpt-versions}
+
+An individual rooted-tree code and an individual connected-component code
+are unchanged between the checked DPT versions. The \emph{generation
+order} of connected components does change. This also affects a
+disconnected graph's code, because equally sized components are sorted
+by their generation order. The checked \texttt{funkdigen2} main revision
+\texttt{51523d32db01} explicitly links its implemented algorithm to
+arXiv v2, so it is not an oracle for the final-paper generation
+order~\cite{funk-main,dpt-v2}.
+
+The final paper defines its child candidates as a set; an exact output
+order additionally requires a convention for traversing that set.
+Here we take all left-attachment candidates in increasing pair position,
+then all right-attachment candidates in increasing pair position,
+retaining each child once. Output occurs on entry at even depth and on
+exit at odd depth. These choices are explicit in the authors'
+experimental \texttt{new-algorithms} revision
+\texttt{1916718506bb}~\cite{funk-new}.
+
+For a concrete example, let
+\[
+ S=((5,1,1,1,1)),\qquad
+ C=((1),(1),(1),(2,1)).
+\]
+Among the twenty size-five connected components, $C$ and $S$ have
+one-based positions $2$ and $20$ in the v2 order, but $20$ and $18$
+under the stated final-paper convention. The graph $S\sqcup C$ therefore
+has component list $(C,S)$ in the former convention and $(S,C)$ in the
+latter. Neither individual component code changes. Conversion claims for individual
+trees and components survive this version difference, while claims about
+disconnected component order must specify the convention.
+
+The repository's README benchmark compares \texttt{funkdigen2}~1.0.0,
+released in April~2023, with \texttt{nauty \& Traces}~2.8.6 on an M1
+MacBook Air using default output. It evaluates that earlier implementation,
+not the final-paper algorithm or this note's
+algorithms~\cite{funk-main,funk-v100}.
+No practical speed advantage of the present algorithms is established here. A comparative experiment
+must pin revisions, match graph classes and output formats, and distinguish
+throughput from maximum output gaps. In particular, default
+\texttt{digraph6} output has quadratic size; it cannot directly measure
+a linear-delay bound stated for a linear-size representation.

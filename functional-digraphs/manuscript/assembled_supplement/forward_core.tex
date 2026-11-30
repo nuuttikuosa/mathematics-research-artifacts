@@ -1,0 +1,465 @@
+\subsection{Indexing bounded branching excess through a forward core}
+\label{sec:forward-core-indexing}
+
+The vertex-reduction method gives a generator, but its parent forest does
+not by itself count descendants efficiently.  A different decomposition
+gives counting, ranking, and unranking in parameter-dependent polynomial
+bit complexity.  In this section graphs are simple directed graphs with
+loops and sinks allowed; connectedness means weak connectedness.  Write
+$e_+(G)=\sum_v\max\{d^+(v)-1,0\}$, and let $\mathcal T$ be the alphabet of
+unlabelled rooted trees, directed towards the root, with weight equal to
+their number of vertices.  Its size-first index is the one constructed
+in Section~\ref{sec:indexing-composition}.
+
+\begin{theorem}[Indexing exact branching excess]
+\label{thm:forward-core-indexing}
+For $n,k\ge0$, the isomorphism classes of $n$-vertex digraphs with
+$e_+(G)=k$ admit counting, ranking, and unranking in
+\[
+  2^{O(k\log(k+1))}\operatorname{poly}(n+1)
+\]
+bit time and bit space.  The polynomial exponent is independent of $k$.
+The same assertion holds for weakly connected graphs, or when the
+allowed excesses are any supplied subset $J\subseteq\{0,\ldots,k\}$.
+The index order is the explicit kernel, order-type, and decoration order
+defined below; no existing graph-generation order is imposed.
+\end{theorem}
+
+Here an empty class has count zero and no valid ranks.  For connected
+graphs we exclude the empty graph.  The parameter factor is an existence
+bound for finite exhaustive kernel and symmetry calculations, not a claim
+of practicality for large $k$.
+
+\paragraph{Proof roadmap.}
+The argument has three interfaces.  First, an intrinsic forward closure
+and path suppression split the graph into a small multikernel and
+rooted decorations.  Second, the full kernel automorphism group,
+including permutations of parallel arcs, acts on finitely many
+decoration slots.  Third, joint equality-and-order types reduce each
+orbit-counting problem to the selection of increasing weighted letters.
+Only the last selection uses the implicit tree alphabet.  It must be
+done by counts and thresholds, rather than by listing all trees.
+
+This is an application of classical kernel, finite-group, and
+orbit-indexing ideas, not a general new orbit-indexing method.
+In particular, joint vertex--edge symmetry counting is already part
+of the Walsh-index literature~\cite{Walsh1982,GLL2007}. The more
+specific task here is to turn the decomposition into an explicit
+index over implicit weighted alphabets, with a polynomial exponent
+independent of the number of kernel slots.
+The finite number of slots is essential: it is bounded by $7k$.
+The comparison with earlier directed kernels and orderly group actions
+is given at the end of the section.
+
+\paragraph{Reading the two index orders.}
+The decomposition in the next two subsections is used by the final
+index. The block-first index developed later in this appendix is a
+separate, valid order: it puts weak types and weight allocations before
+their letters. A reader following the final decoration-vector
+lexicographic index may skip that preliminary indexing construction and
+continue with Theorem~\ref{thm:slot-index}. Its interval oracle counts
+prefixes across the preliminary blocks; the two rank numbers must not be
+identified. The complete example in Section~\ref{sec:e6-complete-example}
+uses the final order.
+
+\subsubsection{A unique multikernel with at most $3k$ vertices}
+
+Let $B=\{v:d^+(v)\ge2\}$ and let $R$ be the forward reachability closure
+of $B$, including $B$ itself.  Every arc leaving $R$ ends in $R$.
+Every vertex outside $R$ has at most one outgoing arc.  Its forward
+trajectory either first reaches $R$, or belongs to a partial-functional
+component disjoint from $R$.  Thus vertices outside $R$ form unordered
+in-trees attached to vertices of $R$, together with a separate
+partial-functional background.
+
+In the induced graph $G[R]$, suppress each maximal directed path whose
+internal vertices have indegree and outdegree both one.  The degrees
+used here are the degrees in $G[R]$, not the degrees in $G$.
+Retain loops and parallel arcs in the resulting multigraph $K$.
+There is no weak component of $G[R]$ consisting entirely of vertices of
+type $(1,1)$.  Such a component would be a directed cycle, and could not
+be reached from $B$ without an additional incoming arc at the first
+entry vertex.  Hence every suppressed path has endpoints among the
+remaining vertices.  The maximal paths partition the core arcs
+uniquely, including paths returning to their starting vertex.
+Consequently $K$ is determined up to isomorphism by $G$.
+
+\begin{lemma}[Forward-core bound]
+\label{lem:forward-core-bound}
+If $e_+(G)=k>0$, then the forward multikernel $K$ satisfies
+\[
+ |V(K)|\le3k,\qquad |E(K)|\le4k,\qquad e_+(K)=k.
+\]
+Both size bounds are simultaneously attained by weakly connected graphs
+for every $k\ge1$.
+\end{lemma}
+\begin{proof}
+Deleting the outside in-trees and background does not remove any branch
+vertex or any outgoing arc of a core vertex.  Suppression preserves the
+outdegrees of the remaining vertices and removes only vertices of
+outdegree one.  It therefore preserves $e_+$.
+
+All degrees in $K$ count multiarcs with multiplicity.  Let $b$ be the
+number of branch vertices, $z$ the number of vertices of indegree zero,
+$s$ the number of sinks, and
+\[
+ H=\{v:d^-(v)\ge2\},\qquad I=\sum_{v\in H}(d^-(v)-1).
+\]
+Every vertex of $K$ is reachable from a branch vertex.  Thus $z\le b\le k$.
+Writing $v=|V(K)|$ and $a=|E(K)|$, the outdegree and indegree sums give
+$a-v=k-s=I-z$.  No vertex has type $(1,1)$, so every vertex belongs to
+the union of the branch vertices, $H$, and the sinks.  Therefore
+\[
+ v\le b+|H|+s\le b+I+s=b+z+k\le3k,
+ \qquad a=v-s+k\le4k.
+\]
+For sharpness, use vertices $a_i,b_i,p_i$, $1\le i\le k$, with the
+$a_i$ forming a directed cycle, a loop at every $b_i$, and arcs
+$p_i\to a_i$, $p_i\to b_i$.  The graph is weakly connected, all its
+vertices survive suppression, and it has $3k$ vertices and $4k$ arcs.
+\end{proof}
+
+This bound concerns a multikernel that permits parallel arcs.  It is
+different from the sharp $4k$ bound for simple graphs irreducible under
+the vertex-reduction rules of Section~\ref{sec:vertex-reduction}.
+The two bounds concern different reductions and different output classes.
+
+For a fixed $k$, enumerate all multikernels having at most $3k$ vertices
+and $4k$ arcs, exact branching excess $k$, no vertex of type $(1,1)$,
+and every vertex reachable from a branch vertex.  Retain one canonical
+representative of each isomorphism class.  The number of labelled
+candidates is at most
+\[
+ \sum_{v=1}^{3k}\sum_{a=0}^{4k}\binom{v^2+a-1}{a}
+   =2^{O(k\log(k+1))}.
+\]
+Exhaustive vertex permutations, and subsequently permutations of arc
+slots, have the same parameter dependence.  Hence the catalogue can
+be constructed within the parameter factor in the theorem.
+
+\subsubsection{Decorations and their exact isomorphism relation}
+
+Give each vertex of $K$ a decoration from $\mathcal T$, whose root is
+identified with that kernel vertex.  Give each arc a decoration from
+\[
+ \mathcal S=\operatorname{Seq}(\mathcal T),
+\]
+where the sequence is read from the tail to the head of the arc.
+Its tree roots are the suppressed internal path vertices; their tree
+children are the off-core attachments.  The empty sequence represents
+an unsubdivided arc.  The total number of graph vertices is precisely
+the sum of the weights of all decorations and the background.
+
+The expanded graph is simple if and only if each bundle of parallel
+arcs with the same ordered endpoints has at most one empty decoration.
+Indeed, only two unsubdivided arcs in one such bundle can create a
+duplicate ordered pair: distinct nonempty paths have disjoint internal
+vertices.  The rule applies also to parallel loops.  Identical positive
+sequences on several parallel arcs are permitted.
+
+\paragraph{A parallel-arc example.}
+Take the kernel with one vertex $p$ and two loop slots.  It has
+$e_+=1$.  Decorate the vertex by a singleton, one loop by the empty
+sequence, and the other by a singleton sequence.  The expansion has
+two vertices $p,x$ and arcs $p\to p$, $p\to x$, $x\to p$.
+The two assignments obtained by exchanging loop slots are isomorphic:
+the kernel group includes their transposition.  Assigning the empty
+sequence to both loops is forbidden by simplicity.  Assigning the
+same positive singleton sequence to both is allowed: it creates
+distinct new vertices $x,y$ and two internally disjoint paths.
+Its stabilizer is nontrivial, so counting labelled assignments and
+blindly dividing by the group order would be wrong.
+
+The background belongs to
+\begin{equation}
+ \mathcal P=\operatorname{MSET}\bigl(\mathcal T+
+                      \operatorname{Cyc}(\mathcal T)\bigr).
+ \label{eq:forward-background}
+\end{equation}
+The disjoint sum uses a type tag: a tree component has a sink, whereas
+a cycle of rooted trees has one directed cycle.  In particular,
+$\operatorname{MSET}(\operatorname{Cyc}(\mathcal T))$ alone would omit
+the permitted sink components.
+
+In this formula, $\operatorname{Cyc}(\mathcal T)$ contains only nonempty
+cycles. The optional empty-cycle convention mentioned in
+Appendix~\ref{sec:weighted-cycle-oracle} is not used as a component
+alphabet here: multiset closure requires positive component weights.
+The empty background is represented once by the empty multiset.
+
+The decomposition and this expansion are inverse up to isomorphism.
+To see the converse direction, in an expansion every kernel vertex
+is reachable from a branch vertex, every added path vertex has core
+type $(1,1)$, and every off-core tree vertex lies outside the branch
+closure.  Extracting the forward core therefore returns the original
+kernel and decorations.  An isomorphism of expanded graphs restricts
+to a kernel isomorphism, preserves the ordered path decorations, and
+preserves the attached rooted trees and background.  Conversely,
+these data extend to a graph isomorphism.
+
+Fix a canonical kernel with distinguished vertex slots and arc slots.
+Its automorphism group $\Gamma_K$ acts on both types of slots.  It
+includes arbitrary permutations of parallel arcs with fixed endpoints;
+using only vertex automorphisms would overcount.  Its order is at most
+$(3k)!(4k)!$.  For a fixed kernel, graph isomorphism classes are exactly
+the $\Gamma_K$-orbits of admissible typed decoration vectors, independently
+paired with a background from $\mathcal P$.
+
+Order $\mathcal T$ and $\mathcal S$ separately by weight and then their
+within-weight ranks.  Concatenate the vertex and arc decoration vectors.
+Each vector determines two ordered partitions of the slots into equality
+blocks, one for each type.  Call their pair its \emph{joint order type}.
+Comparison of a vector with a group image depends only on this joint
+order type, because the group never changes a slot's type.
+Retain those joint order types that are lexicographically minimal under
+the action of $\Gamma_K$.  It is essential to use the same group element
+on the vertex and arc partitions; minimizing the two partitions
+independently would lose correlations in this action.
+
+There are $2^{O(k\log(k+1))}$ joint order types.  For each retained type,
+assign strictly increasing alphabet objects to its ordered blocks.
+Every such assignment is a lexicographically minimal decoration vector,
+and every minimal vector has exactly one retained type and assignment.
+Group elements stabilizing the type merely permute equal entries and
+produce no further multiplicity.  More explicitly, fix increasing
+values $x_1<\cdots<x_p$ for one type.  Replacing each ordered block
+number by its value is injective, and comparison with any permuted
+vector has the same first unequal block as comparison of the block
+numbers.  Hence the retained type produces exactly one canonical
+vector for this choice of values, regardless of its stabilizer.
+There is no division by $|\Gamma_K|$ in this method.
+
+The word \emph{joint} matters.  A kernel automorphism can exchange two
+vertex slots while simultaneously exchanging two arc slots.
+One cannot use that exchange to sort the vertex decorations and then
+forget its effect on the arc decorations.  Minimizing the two vectors
+separately would introduce an action larger than the actual kernel
+group and could identify nonisomorphic decorated graphs.
+
+The unique zero-weight object of $\mathcal S$ can be assigned only to
+the first arc block.  If that block contains two arcs in one parallel
+bundle, forbid its assignment to the empty sequence.  This removes
+only the zero-weight letter for this type; positive assignments to the
+same block remain valid.  All simplicity constraints have now been
+incorporated into the type's alphabet counts.
+
+\subsubsection{Distinct increasing letters with prescribed multiplicities}
+
+We give the counting and indexing subroutine explicitly, since iterating
+over all concrete decorations or over all $k$-dimensional weight
+allocations would not establish the stated parameter bound.
+
+Let a size-first alphabet have $a_w$ letters of weight $w$,
+$0\le w\le n$.  Let the ordered blocks have positive multiplicities
+$m_1,\ldots,m_p$, where $p=O(k)$.  We seek increasing distinct letters
+$x_1<\cdots<x_p$ satisfying
+\[
+ \sum_{i=1}^p m_i\operatorname{wt}(x_i)=r.
+\]
+The blocks at any fixed weight occupy a consecutive interval.
+For $1\le i\le p+1$, let $D(w,i,r)$ count assignments to the remaining
+blocks using weights at least $w$.  With impossible budgets interpreted
+as zero, the recurrence is
+\begin{equation}
+ D(w,i,r)=\sum_{q=0}^{p-i+1}\binom{a_w}{q}
+ D\left(w+1,i+q,r-w\sum_{j=i}^{i+q-1}m_j\right).
+ \label{eq:forward-block-dp}
+\end{equation}
+The terminal state is $D(n+1,p+1,0)=1$, with the other states at weight
+$n+1$ equal to zero.  Choosing $q$ increasing letters of weight $w$
+requires precisely $\binom{a_w}{q}$ choices, and then all remaining
+letters have greater weight.  This proves the recurrence by a disjoint
+decomposition.  Prefix sums of the $m_i$ give $O(1)$ weight-cost queries.
+The table uses $O(pn^2)$ integers and $O(p^2n^2)$ arithmetic operations.
+For sequences, $a_0=1$, or $a_0=0$ if the first block cannot be empty.
+Thus zero-weight decorations cause no unbounded recursion.
+
+Threshold counts support ranking and unranking without iterating over
+the alphabet.  Suppose blocks $1,\ldots,i-1$ have already been assigned,
+the remaining weight is $r$, and the next letter has weight $w$ and
+within-weight rank $t$.  Let $A=a_w$.  If a further $q$ blocks have
+this same weight, the number of choices for their distinct letters is
+$\binom{A-t-1}{q}$.  Hence the number of completions whose next letter
+has weight $w$ and rank in $[\ell,h)$ is
+\begin{equation}
+ \sum_{q=0}^{p-i}
+ \left(\binom{A-\ell}{q+1}-\binom{A-h}{q+1}\right)
+ D\left(w+1,i+q+1,r-w\sum_{j=i}^{i+q}m_j\right).
+ \label{eq:forward-hockey-stick}
+\end{equation}
+This is the hockey-stick identity applied to
+$\sum_{t=\ell}^{h-1}\binom{A-t-1}{q}$.
+Set $\ell$ strictly above the preceding selected rank when its weight
+is $w$, and set $\ell=0$ for larger weights.  Summing
+\eqref{eq:forward-hockey-stick} over smaller feasible weights and then
+over smaller ranks gives the rank contribution of the next letter.
+For unranking, scan the $n+1$ possible weights and binary-search the
+within-weight rank using the same interval counts.  After selecting
+the letter, subtract $m_iw$ from $r$ and continue with a strict lower
+bound at that letter.  A concrete alphabet object is unranked only
+after its weight and rank have been selected.  The number of oracle
+calls is polynomial in $n$, $p$, and the bit lengths of the $a_w$.
+
+\subsubsection{The base alphabets and the complete index}
+
+The rooted-tree oracle supplies $t_w=|\mathcal T_w|$ and its rank and
+unrank operations.  For the sequence alphabet,
+\[
+ s_0=1,\qquad s_r=\sum_{w=1}^r t_ws_{r-w}\quad(r>0).
+\]
+Within a fixed total weight, use lexicographic sequence order on the
+tree alphabet.  A proper-prefix ambiguity cannot occur between two
+sequences of the same positive total weight.  If the next tree has
+weight $w$ and rank $t$, the smaller trees of that weight contribute
+$t\,s_{r-w}$ completions; smaller weights contribute
+$\sum_{v<w}t_vs_{r-v}$.  Division and remainder select the next tree
+and residual sequence rank.  These formulas give polynomial-bit
+ranking and unranking for $\mathcal S$, including its unique empty
+object.  The cycle and multiset closures already proved give the same
+oracles for $\mathcal P$ in \eqref{eq:forward-background}.
+
+For each kernel and retained joint type, use
+\eqref{eq:forward-block-dp} separately for its vertex and arc blocks.
+Convolve their counts with those of the background.  For indexing,
+first order the kernels, then the joint types, then the three total
+weight budgets $(r_V,r_E,r_P)$ with sum $n$.  Within each block use the
+two increasing-tuple indices and the background index, combined in
+the usual mixed-radix product order.  The budget scan has $O(n^2)$
+possibilities, irrespective of $k$; the block DPs have already summed
+all individual decoration-weight allocations.
+
+To rank a graph, extract its decomposition and find its canonical
+kernel together with one isomorphism to that representative.
+This is a calculation on $O(k)$ kernel vertices and arc slots,
+so exhaustive maps fit the parameter factor.  Transport all
+decorations by this one map, then minimize the entire decoration
+vector over the finite kernel group.  Choosing a different initial
+map changes the transported vector by a kernel automorphism and
+therefore gives the same minimum.  This also removes dependence on
+the arbitrary ordering of extracted parallel paths.
+Rank the resulting alphabets and tuples and add the counts of preceding
+outer blocks.  To unrank, locate the outer block from its count, split
+the residual rank into its product coordinates, select the decoration
+letters using \eqref{eq:forward-hockey-stick}, and expand the decoded
+trees and sequences.  These procedures are inverse by the uniqueness
+of the decomposition and of the retained order-type representation.
+They never materialize the family of $n$-vertex output graphs.
+
+For $k=0$ the kernel is empty and the class is $\mathcal P$ directly.
+For connected graphs with $k>0$, retain only weakly connected kernels
+and require the background to be empty.  Attached in-trees and path
+subdivision preserve and reflect weak connectedness.  For connected
+graphs with $k=0$, use $\mathcal T+\operatorname{Cyc}(\mathcal T)$.
+Finally, excess is an isomorphism invariant, so classes for different
+$j\in J$ form disjoint outer index blocks.
+
+\begin{proof}[Bit-complexity conclusion]
+Kernel, group, and order-type scans contribute
+$2^{O(k\log(k+1))}$ operations on parameter-sized objects.  The DP
+dimensions and the remaining scans have polynomial dependence on $n$
+and $k$ with an exponent independent of $k$; polynomial factors in
+$k$ can be absorbed into the parameter factor.
+
+Tree, sequence, and background counts of weight at most $n$ have
+polynomial bit length in $n$.  For instance, labelled rooted trees
+and labelled partial functions give upper bounds of the form
+$2^{O(n\log(n+2))}$, whose bit lengths are polynomial; sequences
+introduce at most exponentially many compositions of $n$.  A decoration table counts assignments to at most $7k$ slots,
+so its intermediate integers have polynomial bit length in $n$ and
+$k$.  Every binomial coefficient in the DP has lower argument at most
+$7k$, and can be computed exactly in polynomial bit time.
+Within-weight binary searches take a number of iterations polynomial
+in these same bit lengths.  All decoded positive decoration weights
+sum, with multiplicity, to at most $n$, so decoding selected objects
+introduces no exponential family of recursive oracle calls.
+The established tree, cycle, and multiset oracles therefore prove the
+time and space bounds in Theorem~\ref{thm:forward-core-indexing}.
+\end{proof}
+
+An independent counting check is available from Burnside's lemma.
+For each element of $\Gamma_K$, equal decorations are forced on each
+cycle of its vertex-slot and arc-slot permutations.  Assign one tree
+or sequence per such cycle, multiplying its weight by the cycle length,
+and enforce the same empty-path restriction in every parallel bundle.
+Averaging the resulting coefficients gives the same kernel counts.
+This is useful for validation; the ordered-block construction supplies
+the threshold information needed for ranking and unranking.
+
+\subsubsection{Relation to earlier kernel methods}
+
+\paragraph{Directed cores and their expansion.}
+Suppressing directed $(1,1)$ vertices and expanding finite multikernels
+by edge sequences are established techniques. Dovgal et al.
+\cite[Section 3.4, Lemma 3.12 of the arXiv version]{DPRRW2024}
+apply them to labelled strongly connected digraphs of fixed
+$|E|-|V|$, including the condition that at most one path in a parallel
+bundle is unsubdivided. Their treatment credits earlier fixed-excess
+enumeration; Wright's directed counting paper is a historical
+antecedent~\cite{WrightDirected1977}. The detailed comparison here
+relies on Dovgal et al.'s proof, rather than attributing an unlabelled
+indexing theorem to Wright. In the present strongly connected positive-excess
+specialization, $e_+=|E|-|V|$. Sinks and separate weak components are
+the reason that the general case needs the different parameter and
+the forward-closure decomposition.
+
+Directed phylogenetic generators provide a particularly close second
+comparison. In this literature a \emph{generator} is a small core
+network, not automatically a low-delay listing algorithm.
+Kelk--Scornavacca's Definition~3 and Lemma~9 in their author version
+give at most $3r$ vertices and $4r-1$ arcs for a generator of
+reticulation number $r$~\cite{KS2014}. Their side expansions replace
+arcs by paths and attach tree structure; parallel sides cannot both
+remain unsubdivided in a simple expansion. Reversing all arcs changes
+the reticulation sum $\sum_v\max\{d^-(v)-1,0\}$ into $e_+$.
+Thus this is a structural antecedent, not merely similar terminology.
+The original setting is rooted, binary and acyclic, with labelled
+taxa, whereas the present class permits directed cycles, loops,
+sinks, general local degrees and multiple components. Their
+reconstruction result does not give the index in
+Theorem~\ref{thm:forward-core-indexing}, but the small-directed-core
+architecture should not be presented as new.
+
+Gambette--Berry--Paul give a catalogue construction with a bound
+$g_r<(r!)^2 50^r$ on their generators~\cite{GBP2009}. Thus even the
+scale $2^{O(r\log(r+1))}$ has a close prior counterpart. It is not
+the present exact-size delay or indexing theorem: the earlier
+algorithm constructs generator catalogues for its own network class.
+\paragraph{Joint symmetries and counting.}
+The need to act simultaneously on vertex and arc decorations is also
+old. Gagarin--Labelle--Leroux develop Walsh index series recording
+vertex cycles and edge cycles under the same automorphism, including
+different edge types and endpoint reversal~\cite{GLL2007}. Their
+Theorems~3--4 give unlabelled network-substitution formulas, following
+Walsh's earlier decomposition counting~\cite{Walsh1982}. The present
+comparison follows Gagarin--Labelle--Leroux's treatment of that framework.
+Consequently the Burnside calculation above, or the inclusion of
+parallel-arc permutations by itself, is not an independent new
+counting principle. Once the decomposition and decoration counts are
+available, counting is a direct application of this established
+framework.
+
+\paragraph{What the indexing interface adds.}
+Counting all orbits does not directly rank their canonical
+representatives: an initial lexicographic segment need not be
+invariant under the group. The construction here first enumerates
+joint weak order types on a parameter-bounded set of slots, then
+indexes their increasing weighted letters by
+\eqref{eq:forward-block-dp}--\eqref{eq:forward-hockey-stick}.
+Finite order types, binomial coefficient identities and indexing by
+completion counts are standard ingredients. Related orderly
+generation of integer vectors under permutation groups is studied
+by Borie~\cite{Borie2013}; that result is not being cited as an
+implicit weighted rank/unrank oracle.
+
+The specific synthesis to assess is the full chain: the intrinsic
+decomposition for exact $e_+$, its joint symmetry action, admissible
+empty paths, implicit tree and sequence alphabets, an explicitly
+declared index order, and the stated bit bound. Exhausting the
+individual decoration-weight vectors would only give $n^{O(k)}$
+time; the block DP instead keeps the exponent of $n$ independent of
+$k$. This is a useful resource distinction, not a claim to a new
+general orbit-indexing method or to proved historical priority.
+The theorem makes no assertion about arbitrary group actions of
+unbounded degree, nor about preserving an earlier graph listing
+order.
+

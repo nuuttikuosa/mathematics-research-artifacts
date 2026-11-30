@@ -1,0 +1,423 @@
+\subsection{A monotone outdegree class and the role of storage}
+\label{sec:monotone-outdegree}
+
+The following applies Ramon and Nijssen's dense augmentation
+framework~\cite{RN2009} to a monotone outdegree bound. It is a
+deduction, not an outdegree-specific theorem stated in that paper.
+
+\begin{corollary}
+\label{cor:outdegree-two-large-space}
+For a specified $n$, the isomorphism classes of simple directed graphs
+on $n$ vertices, with loops allowed and $d^+(v)\le2$ for every vertex,
+admit a polynomial-delay listing. This application allows potentially
+exponential working storage and includes disconnected graphs.
+\end{corollary}
+\begin{proof}
+Fix the vertex set size throughout the augmentation schema. Its unique
+minimal isomorphism class is the graph $I_n$ with $n$ vertices and no
+arcs. Augmentations add one absent ordered pair $(u,v)$; reductions
+delete one present arc. The translator for two distinct deletions is
+the identity, and the deletions commute. Hence the graph of parents
+is a clique. The exceptional case with only one deletion has the sole
+minimal graph as parent, as required by the density condition.
+Each operation is invariant under vertex renaming, has support on at
+most two vertices, and belongs to a polynomial-size candidate set.
+
+The predicate $d^+(v)\le2$ is preserved by arc deletion and can be
+tested in polynomial time. The source uses undirected simple graphs
+for its presentation, but its constant-support isomorphism-extension
+steps apply to ordered arcs as well: the endpoints must preserve their
+order, and a loop has one-vertex support. The initialization is also
+explicit. Although the root has variable size, its automorphism group
+is $S_n$, for which a base and strong generating set can be constructed
+in polynomial time. Thus the root case of the framework's group
+maintenance hides no graph-isomorphism computation.
+Theorem~1 of Ramon and Nijssen consequently applies, with augmentation
+rank $|E|$. The root is known and the candidate sets are polynomial,
+so the initial and terminal work obey the same polynomial bound.
+The method retains information about previously generated graphs;
+the theorem supplies no polynomial-space bound.
+\end{proof}
+
+\paragraph{Uniform outdegree two is a different restriction.}
+Requiring $d^+(v)=2$ for \emph{every} vertex is not preserved by deleting
+an arc. Merely filtering the preceding generator does not repair this:
+its level order processes the $n$-arc functional digraphs before the
+$2n$-arc outputs. For $n\ge2$, there are at least
+\[
+ \frac{n^n}{n!}\ \ge\ 2^{\lfloor n/2\rfloor}
+\]
+functional-digraph isomorphism classes, since there are $n^n$ labelled
+functions and at most $n!$ labellings per class. All these outputs would
+be rejected before the first exact-two output. This proves exponential
+initial delay for that filtering schedule, not an impossibility result
+for a different exact-two generator.
+
+Weak connectivity is not monotone under fixed-$n$ arc deletion.
+The source's connected schema permits several vertex sizes, so filtering
+sizes needs a separate delay proof. These enumeration statements neither
+supply a canonizer for arbitrary inputs nor decide polynomial-space bounds.
+%
+%
+%
+\subsubsection{An earlier polynomial-delay baseline for the exact excess class}
+\label{sec:e4-rn-seed-baseline}
+
+Exact branching excess is not monotone under arbitrary arc deletion.
+That observation alone does not prevent an application of the older
+dense-augmentation framework: one can change the augmentation schema.
+The following short specialization makes the comparison with
+Ramon--Nijssen explicit.
+
+\begin{proposition}[An exact-excess consequence of dense augmentation]
+\label{prop:e4-rn-exact-seeds}
+For each fixed $k\ge0$ and prescribed $n\ge0$, all isomorphism classes of simple directed
+$n$-vertex graphs with $e_+=k$ admit deterministic polynomial-full-delay
+generation, with loops either allowed or forbidden and with both uniform
+degree upper bounds. More specifically, the construction below gives
+$2^{O(k\log(k+1))}(n+1)^5$ elementary-operation full delay in the
+random-access pointer model used by the dense-augmentation algorithm.
+It may use exponentially many stored graph records. No connectedness
+condition and no polynomial-space bound are asserted.
+\end{proposition}
+
+\begin{proof}
+For a graph $G$, let $B(G)=\{v:d_G^+(v)\ge2\}$. Define its
+\emph{branch-arc seed} $S_n(G)$ to retain all $n$ vertices and exactly
+the arcs whose tails belong to $B(G)$. This is an intrinsic operation:
+every isomorphism of graphs induces an isomorphism of seeds. If
+$b=|B(G)|$, then
+\[
+ b\le k,\qquad |E(S_n(G))|=\sum_{v\in B(G)}d_G^+(v)=k+b\le2k.
+\]
+After deleting isolated vertices from the seed, its support has at most
+$b+|E(S_n(G))|\le3k$ vertices. Every supported seed vertex has outdegree
+zero or at least two. Conversely, any such seed of excess $k$, padded
+by isolated vertices to size $n$, is already an output graph.
+
+Enumerate one representative of each seed support on at most $3k$
+vertices with at most $2k$ arcs, allowing only the chosen loop convention.
+For example, enumerating all sets of at most $2k$ ordered pairs on at
+most $3k$ labels, then testing all permutations, takes
+$2^{O(k\log(k+1))}$ time up to a polynomial factor in $k+1$, which is
+absorbed in the same expression. Discard supports larger than $n$ and
+seeds violating a degree cap. Padding with isolates changes neither
+cap. This scan is finite even when the output class is empty.
+
+Fix a retained padded seed $S$. Starting at $S$, permit an augmentation
+that adds one absent arc $u\to v$ only when $u$ currently has outdegree
+zero. Its inverse deletes the unique outgoing arc of a vertex of
+outdegree one. These operations preserve $e_+$, preserve the branch-arc
+seed, and are invariant under isomorphism. Every graph whose seed is
+isomorphic to $S$ is reachable: remove all arcs with outdegree-one tails,
+or add those arcs back in any order. Thus distinct seed strata are
+disjoint on isomorphism classes and together exhaust the target class.
+
+Distinct permitted reductions have distinct tails. Deleting either arc
+does not change the outdegree of the other tail, so the reductions remain
+available and commute. Use the identity reduction translator. The graph
+of parents in the definition of a dense augmentation schema is therefore
+a clique whenever it has at least two vertices; a singleton is connected.
+Each operation has support at most two vertices. Both degree caps are
+monotone along this schema; loop exclusion may be built into its allowed
+arcs. All these tests take polynomial time. This verifies the hypotheses
+of Ramon--Nijssen's Theorem~1 directly, for this schema rather than for
+arbitrary arc deletion.
+
+Their presentation uses undirected edges. The proof of their group and
+parent-link algorithms uses relabellings, constant-support augmentations,
+commuting reductions and extension of permutations. It applies here to
+ordered pairs, with their two endpoint positions preserved; a loop has
+one vertex of support. One must also initialize the automorphism group
+of the nontrivial minimal seed. If its support is $K$ with $s$ vertices,
+then
+\[
+ \operatorname{Aut}(S)=\operatorname{Aut}(K)\times S_{n-s}.
+\]
+The first factor is found by the parameter-only permutation scan. Its
+full list, together with adjacent transpositions on the isolated vertices,
+gives a strong generating set in a compatible base order; it can be
+reduced by the elementary permutation-group operations used in the
+source. No general graph-isomorphism oracle is hidden in initialization.
+
+For the per-output bound in their Theorem~5, substitute the support bound
+$S_V=2$, $|\rho^+(G)|\le n^2$, and $|\rho^-(G)|\le n$. Its displayed
+expression is then $O((n+1)^5)$; cap tests, graph copying and the directed
+endpoint tests fit this bound. Root initialization and the complete seed
+scan fit the stated parameter-dependent bound.
+
+Every queued graph in their Algorithm~2 is a permitted output, and
+processing one graph has the displayed bound. Consequently that bound
+also covers the work before the first output of a stratum. After its last
+output, the empty-queue test terminates the stratum. A retained seed is
+itself an output, so there is no nonempty-but-unproductive stratum to
+search. Rejected seeds, including all seeds when the class is empty,
+cost at most the complete parameter-only scan. The same accounting
+therefore covers initial, intermediate, inter-stratum and final gaps.
+The algorithm writes whole graphs, whose $n$ vertex records and at most
+$n+k$ arcs fit the bound. No output order is prescribed here.
+
+The source algorithm retains graph, augmentation, reduction and group
+records; their number need not be polynomial. Only one seed stratum
+needs to be live at a time. Its storage can be held in a reusable arena
+whose allocation cursor and root references are reset between strata;
+no exponential object-by-object destruction is part of a transition.
+This is not a reduction of its peak space to polynomial space.
+For $k=0$, the seed is the edgeless $n$-vertex graph and its group is
+$S_n$. Zero caps and $n=0$ are also handled directly by the
+same seed test, with the empty graph occurring exactly at $n=k=0$.
+\end{proof}
+
+\paragraph{Computational model and scope.}
+The exponent five above is the elementary-operation bound in
+Ramon--Nijssen, Appendix~A.2, Theorem~5, pp.~927--928; it is not a claim
+of the same small-word and small-workspace model as our E4 theorems.
+An exponential table can need pointers longer than $O(\log n)$ bits.
+For example, at most $(n^2+1)^{n+k}$ labelled graphs with at most $n+k$
+arcs suffice to bound their lengths by $O((n+k)\log(n+2))$, with
+polynomial per-record overhead. Charging such pointer and index
+arithmetic retains a polynomial factor in an explicitly bit-cost
+random-access model; no simulation by a polynomial-space machine or
+by a sequential tape is inferred. This distinction strengthens the
+need to compare delay and space together.
+
+The proposition proves that polynomial-delay existence for the
+possibly disconnected exact-excess class is already a short consequence
+of earlier machinery. The E4 comparison is quantitative: its quadratic
+or near-linear full delay is achieved with the stated linear or
+near-linear working storage, and the quadratic construction also handles
+weak connectedness. The order in the proposition differs from the
+chosen E4 traversal order. Since neither generation theorem requires a
+particular output order, that difference is not itself a novelty argument.
+Connectedness is not downward closed under the fixed-$n$ seed schema,
+so the proposition does not justify a connected version by filtering.
+%
+\subsubsection{A small-space cubic baseline without vertex reduction}
+\label{sec:e4-cubic-seed-baseline}
+
+The same intrinsic seed partition also gives a simple small-space
+baseline. This uses canonical construction, stackless reverse search
+and alternating output in their established roles
+\cite{McKay1998,avis96,Uno2003}. The sparse coloured-spine canonizer
+of Lemma~\ref{lem:sparse-coloured-canon} is an explicit specialization
+of standard rooted-tree normalization and cycle canonization. The
+following deduction does not use the five vertex reductions, their
+$4k$ bound, or a preferred-ray extension theorem.
+
+\begin{proposition}[Cubic small-space consequence of the seed partition]
+\label{prop:e4-cubic-seed-baseline}
+For prescribed $n,k\ge0$, simple directed graphs with $n$ vertices and
+exact branching excess $k$ can be generated with deterministic
+$O_k(n^3)$ full delay and $O_k(n)$ working words for $n\ge1$. Loops may
+be forbidden, and uniform indegree and outdegree upper bounds may be
+imposed. The class is possibly disconnected and no output order is
+prescribed. A safe parameter factor is $2^{O(k\log(k+1))}$.
+\end{proposition}
+
+\begin{proof}
+Enumerate and pad the branch-arc seeds of
+Proposition~\ref{prop:e4-rn-exact-seeds}. In each seed stratum, every
+graph whose outdegree-one set is nonempty has a canonical parent:
+compute its complete canonical labelled representative, choose the
+first outdegree-one vertex in that representative, and remove its sole
+outgoing arc. This is a deterministic function on isomorphism classes,
+preserves the seed and $e_+$, and decreases the number of outdegree-one
+vertices by one. Its unique terminal class is the padded seed. Computing
+the canonical representative and the parent costs $O_k(n)$ time and
+words by the sparse canonizer; one does not minimize separately over
+all eligible arcs.
+
+On a parent $H$, try every arc from an outdegree-zero vertex to any
+vertex, subject to the loop convention, and retain exactly those
+candidates $G$ for which the canonical parent is isomorphic to $H$.
+An isomorphism from the deleted parent of any abstract child to $H$
+transports its missing arc to a tried ordered pair, so the list is
+complete. Filter the two degree caps, which are closed under the
+parent operation. There are at most $n^2$ trials and each construction,
+canonization, parent test and complete-code comparison costs $O_k(n)$.
+First, last, next and previous child queries are obtained by retaining
+the appropriate accepted code extremum, with strict comparison to a
+supplied child key. This removes repeated labelled realizations while
+storing only constantly many sparse graphs and codes.
+
+Every state already has exactly $n$ vertices and exact excess $k$.
+Apply Uno's alternating-output traversal with the stackless
+parent/child cursor. Its depth is exactly the number of outdegree-one
+vertices, so the parity is available without retaining ancestors.
+Every complete gap involves a constant number of child and parent
+queries and one $O_k(n)$ output materialization. The finite seed scan
+and root transitions are charged as in the previous proposition;
+every retained root is itself an output. Zero caps, $k=0$, and the
+empty target are handled by the same direct seed cases.
+\end{proof}
+
+This is a short derivation from established methods plus the explicit
+seed and sparse-canonization interfaces, not a claim that an earlier
+paper stated this exact proposition. It shows that the small-space
+polynomial-delay existence result should not be presented as the main
+novelty. The stronger quadratic baseline below gives the next comparison;
+this cubic route remains useful because it uses no vertex suppression
+or background composition. Weak connectedness remains outside this baseline because its
+arc deletions can disconnect the graph.
+
+\subsubsection{Which part of preferred-ray projection is generic?}
+\label{sec:e4-generic-ray-comparison}
+
+There is a short general reduction behind the connected exact-size
+construction. Suppose a graded forest has a parent $P$ decreasing size,
+and a chosen extension $E$ increasing size by one and satisfying
+$P(E(x))=x$. Assume $E$ preserves the requested class and is always
+available. Its selected edges form disjoint infinite rays. Contract
+each ray to its base and truncate bases at size $n$. Mapping a base $b$
+to $E^{n-|b|}(b)$ is a bijection onto the objects of size $n$: each such
+object has one ray base, and each base of size at most $n$ has precisely
+one member of size $n$. The contracted parent decreases base size, so
+Uno's alternating traversal applies once its queries are implemented.
+
+This bijection and its composition with alternating output are generic.
+They do not by themselves improve a delay exponent. A child of a base
+may leave its ray at any of $O(n)$ levels. If one simply scans the
+$O_k(n)$ original inverse trials at every level and charges $O_k(n)$
+per parent test, a contracted child query still costs $O_k(n^3)$.
+The quadratic connected E4 proof needs the additional graph-specific
+fact that after only constantly many initial levels, only a constant
+number of nonpreferred inverse possibilities per level survive. It
+also needs the batched base map and direct target-size padding under
+both degree caps. The late-fork and cap-saturation proofs discharge
+these obligations; they are not consequences of contraction alone.
+
+Likewise, isolated-sink padding is a simple intrinsic bijection for the
+disconnected class. Its useful algorithmic fact is the complete
+one-or-two-step projected inverse list. Nonempty background-fibre
+composition is another elementary output transformation: if every core
+has a nonempty, copyable background iterator with full delay, finish
+that fibre before advancing the core cursor. The composition adds the
+core-query and iterator boundary costs; it creates no new traversal
+principle. The work lies in proving the graph-specific interfaces with
+the quantitative bounds used in the theorem.
+
+\subsubsection{A quadratic baseline using only two reductions}
+\label{sec:e4-quadratic-classical-baseline}
+
+The cubic seed bound is a useful independent comparison, but it is not
+the strongest short consequence of classical generation methods. The
+following construction gives a direct positive-component/background
+specialization. It uses neither the five-reduction
+$4k/5k$ kernel theorem nor the projected-ray or dynamic-batch lemmas.
+The parameter bound below is deliberately loose.
+
+\begin{proposition}[Quadratic positive-core/background baseline]
+\label{prop:e4-quadratic-classical-baseline}
+For prescribed $n\ge1$ and $k\ge0$, possibly disconnected simple
+digraphs with exactly $n$ vertices and branching excess $k$ admit
+deterministic $O_k(n^2)$ full delay and $O_k(n)$ working words.
+Loops may be forbidden and arbitrary normalized uniform indegree
+and outdegree upper bounds may be imposed. A safe parameter factor
+is $2^{O(k\log(k+1))}$. No output order or connectedness is prescribed.
+\end{proposition}
+
+\begin{proof}
+Write $G=H\mathbin{\dot\cup}B$, where $H$ consists of all components
+of positive excess and $B$ of the zero-excess components. This split
+is intrinsic. The latter components have outdegree at most one.
+Use the copyable capped background iterator of
+Lemma~\ref{lem:e4-capped-functional-background}, with the uncapped
+case as its specialization. Its catalogue at each residual size
+$N\ge0$ is nonempty, witnessed by $N$ isolated sinks.
+
+For $k>0$, put a parent on positive-component cores using only two
+rules. First delete an ordinary source, if one exists. Otherwise
+suppress an ordinary vertex $v$ of degree pair $(1,1)$ with predecessor
+$p$ and successor $q$, provided the shortcut $p\to q$ is absent and
+its insertion obeys the loop convention. In either phase select the
+first eligible vertex in the complete canonical labelled
+representative. A degree-$(1,1)$ vertex belonging to a positive
+component cannot have a self-loop: that would make it a separate
+zero-excess component. Thus $p,q\ne v$; they may coincide if loops
+are allowed. Both reductions preserve the excess and weak
+connectedness of the affected component, and preserve the degree
+caps. A positive component cannot disappear. The parent decreases
+size by one and takes $O_k(n)$ time and words by
+Lemma~\ref{lem:sparse-coloured-canon}.
+
+Here is a finite-root bound independent of the sharper E4 kernel.
+In a source-free positive core let $z$ count vertices of indegree
+zero, $s$ sinks, and $I=\sum_v(d^-(v)-1)_+$. Since
+$|E(H)|=|V(H)|-s+k$,
+$I+s=k+z$. Every indegree-zero vertex is a branch vertex, so $z\le k$.
+The number $b$ of vertices whose degree pair differs from $(1,1)$ is
+at most $k+I+s\le3k$. There is no bare directed-cycle component.
+Consequently the ordinary vertices lie on internally disjoint directed
+sides between exceptional vertices, possibly with coincident endpoints.
+Direct arcs are sides with no internal vertex. There are exactly
+$b-s+k\le4k$ sides, counted by outgoing arcs of exceptional vertices.
+A side with at least two ordinary internal vertices admits a
+suppression: choose its first ordinary vertex; the next vertex
+has only that incoming arc, hence there is no shortcut, and the
+new arc is not a loop. A terminal core therefore has at most one
+ordinary vertex on each side and at most $7k$ vertices in total.
+
+Enumerate all terminal positive cores of size at most
+$\min(n,7k)$, retaining one canonical representative and applying
+the degree caps. Each has at most $8k$ arcs. Exhaustive labelled
+enumeration with canonical-minimum tests costs
+$2^{O(k\log(k+1))}$ time and parameter-bounded space, without a
+stored catalogue. The finite root scan is included in every root
+transition and initial or final gap.
+
+The complete inverse list at a host $H$ consists of attaching a
+new ordinary source to each host vertex, and subdividing each
+host arc. There are at most $|V(H)|+|E(H)|\le2n+k$ trials.
+Transporting the deleted vertex through a parent isomorphism
+proves completeness. No sink extension is needed because the
+parent has no sink-deletion rule. Subdivision of a permitted loop
+creates a two-cycle; in the loopless class every host arc has
+different endpoints. Every trial stays within its affected positive
+component and is filtered by the caps and by equality of its
+actual canonical parent with $H$. The parent may delete an old
+source instead of the inserted one; the present implementation
+therefore computes its full parent code. An orbit-aware alternative
+is distinguished below in Section~\ref{sec:old-leaf-orbits}.
+
+The list can be shortened by phase priority: a source-free child
+reduced by suppression has a source-free parent, because suppression
+preserves all old degree pairs. A source-bearing host therefore
+needs only source-attachment trials. This observation is optional:
+the complete unshortened list is already linear in $n$.
+For each trial, construction, canonization and the parent comparison
+cost $O_k(n)$. Strict extrema of the accepted complete codes give
+first, last, next and previous distinct-child queries in $O_k(n^2)$
+time while keeping only a constant number of sparse graphs and
+codes. This removes duplicate labelled trials without a table.
+
+Truncate the parent forest at size $n$ and use the alternating
+all-output traversal, with its stackless parent/child cursor.
+Depth parity is $(|V(H)|-|V(R)|)\bmod2$ for the current root $R$.
+At the designated output event of $H$, emit its entire nonempty
+background fibre of size $n-|V(H)|$. Each core event yields an
+output, even when no positive-core extension to size $n$ exists.
+Every inter-fibre gap has constantly many parent/child queries,
+plus linear time for background exhaustion, reinitialization and
+explicit output. Initialization and exhaustion obey the same
+bound. The current fibre is exhausted before traversing onward,
+so no ancestor background states are retained. Uniqueness follows
+from the intrinsic split, the canonical-parent forest and the
+background catalogue. This proves both resource bounds.
+
+For $k=0$, the sole positive core is empty and the algorithm is the
+background iterator. A zero degree cap leaves only the edgeless
+graph; an outdegree cap of one makes positive $k$ impossible. These
+cases and the empty target are handled directly. As elsewhere,
+arbitrarily long raw parameter encodings incur their input-reading cost.
+\end{proof}
+
+This is a short explicit synthesis of canonical construction,
+alternating traversal, sparse canonization and the background
+catalogue, not a theorem quoted verbatim from an earlier paper.
+The complete inverse list and finite-root argument are necessary
+proof obligations, but elementary ones here. The background lemma
+is a separate stated dependency; its capped full-gap guarantee must
+not be inferred merely from a CAT statement in earlier tree work.
+Thus the disconnected quadratic theorem should be classified as a
+derived baseline. The connected quadratic and disconnected nearly
+linear bounds remain separate comparisons.

@@ -1,0 +1,563 @@
+%
+%
+\section{Polynomial indexing of cycles over an implicit weighted alphabet}
+\label{sec:weighted-cycle-oracle}
+
+This is an explicit oracle-closure theorem and proof. No historical
+priority is claimed for its standard ingredients.
+The ingredients are the standard prefix-avoidance automaton, transfer-matrix
+counting, Burnside's lemma, and binary-search unranking. Relevant predecessors
+include Kociumaka--Radoszewski--Rytter~\cite{KRR2016},
+Kopparty--Kumar--Saks~\cite{KKS2016}, Adamson~\cite{Adamson2021},
+Sawada--Williams~\cite{SW2017}, and Hartman--Sawada~\cite{HS2019}.
+Related later decoding results for bounded-weight universal cycles
+concern a more specific task. \cite{GIJS2026}
+The modest point isolated here is that the alphabet need not be
+enumerated: its positive-weight classes can be exponentially large.
+
+\paragraph{A small example before the general construction.}
+Take letters $a<b<c$ with weights $1,2,2$. The weight-three cycles are
+$ab$, $ac$, and $aaa$. In length-first order they occur in exactly that
+order. The first two form a block of length two; the last forms a block
+of length three. For the length-two block, the number of representatives
+strictly below threshold $ac$ is one, and strictly below the noncanonical
+threshold $ba$ is two. A ranking oracle must therefore accept thresholds
+which are not themselves valid representatives. The general construction
+does the same job when the two letters of weight two are replaced by an
+exponentially large, implicitly indexed family.
+
+\paragraph{Oracle assumptions and order.}
+Let $\mathcal A=\bigsqcup_{m\ge1}\mathcal A_m$ be a graded class of objects
+of positive integral weight, with finite $a_m=|\mathcal A_m|$.
+For each $m$, fix a bijection
+$r_m:\mathcal A_m\to\{0,\ldots,a_m-1\}$.
+Assume uniform count, rank, and unrank algorithms for these bijections, with
+polynomial bit cost in $m$ and the input/output encoding lengths. For inputs
+of weight at most $n$, assume these lengths and
+\[
+ B(n)=\left\lceil\log_2\left(2+\sum_{m=1}^n a_m\right)\right\rceil
+\]
+are polynomial in $n$. The weight of an input object must also be recoverable
+in polynomial time. Equivalently one may take these procedures as oracles,
+charging their actual bit costs separately.
+
+Order letters by $(m,r_m(a))$, with size first. On the finite alphabet
+$\Sigma_n=\bigsqcup_{m=1}^n\mathcal A_m$, this gives ordinals
+$0,\ldots,q-1$, where $q=\sum_{m\le n}a_m$.
+The interval of ordinals for weight $m$ is $[s_m,s_m+a_m)$, where
+$s_m=\sum_{i<m}a_i$. An ordinal can be converted to the pair $(m,r)$ by
+searching these $n$ intervals, without unranking an actual object.
+
+\begin{theorem}[Cycle closure under explicit oracle assumptions]
+\label{thm:weighted-cycle-closure}
+Under these assumptions, the objects of $\Cyc(\mathcal A)$ of total weight $n$
+can be counted, ranked, and unranked in polynomial bit time and polynomial
+space in $n$. For each weight $n$, the order used is first the number of
+letters and then lexicographic order of the least cyclic rotation, using the
+letter order above. The procedures do not enumerate $\Sigma_n$.
+
+More precisely, for fixed letter count $1\le k\le n$ and any threshold
+$w\in\Sigma_n^k$, not necessarily canonical and not necessarily of total
+weight $n$, the number of canonical cycles of weight $n$, length $k$, and
+representative strictly smaller than $w$ is polynomial-time computable.
+The scalar trace recurrence below uses $O(k^2n^2+k^3)$ arithmetic operations on
+$O(kB(n)+\log k)$-bit integers and $O(kn)$ such integer cells. These are conservative bounds for the refined implementation, not optimality claims.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+First we recognise periodic words whose every rotation is at least a
+given threshold. Second we aggregate letters of equal weight into
+polynomial edge weights and count closed walks. Third Burnside's lemma
+corrects for periodic words with nontrivial stabilisers. Finally, counts
+below arbitrary thresholds allow binary search for successive letters.
+The unique-closed-path lemma is crucial: without it a trace could count
+one labelled word several times.
+
+\paragraph{A threshold automaton.}
+Fix a nonempty word $w=w_1\cdots w_k$. Let
+\[
+ \mathcal F_w=\{w_1\cdots w_b a:0\le b<k,\ a<w_{b+1}\}.
+\]
+This forbidden set is represented implicitly. An infinite periodic word has
+every length-$k$ window at least $w$ if and only if it contains no factor in
+$\mathcal F_w$: the first differing letter in a smaller window gives such
+a factor, and such a factor makes the window at its starting point smaller.
+
+Use states $0,\ldots,k-1$. State $s$ represents the proper prefix
+$w_1\cdots w_s$. Let $\mathcal B_s$ consist of $0$ and all positive $b\le s$
+for which $w_1\cdots w_b$ is a suffix of $w_1\cdots w_s$; in particular
+$s\in\mathcal B_s$. Set
+\[
+ H_s=\max_{b\in\mathcal B_s}w_{b+1}.
+\]
+Upon reading letter $a$, reject if $a<H_s$. Otherwise move to the length of
+the longest proper prefix of $w$ which is a suffix of
+$w_1\cdots w_s a$. In particular, $a>H_s$ moves to state $0$; when $a=H_s$
+there is one fixed destination $e_s$. A complete match with $w$ is allowed,
+and falls back to the longest proper border. This is important: the
+inequality being enforced is $\ge w$, not $>w$.
+
+\begin{lemma}[Finite-memory and unique closed-path property]
+For any nonempty word $u$ of length $d$, the nonrejecting automaton has
+exactly one closed path labelled $u$ if the infinite periodic word
+$u^\infty$ avoids $\mathcal F_w$, and no such path otherwise.
+\end{lemma}
+\begin{proof}
+Ignoring rejection, the state update is the ordinary longest-prefix/suffix
+update. Its possible active shorter prefixes are exactly the borders of
+the longest active prefix. Thus rejection detects every newly completed
+member of $\mathcal F_w$.
+
+After reading at least $k-1$ letters, the ending state, whenever the path
+has not rejected, is determined by the final $k-1$ letters alone: no proper
+prefix of $w$ is longer. This is true even when the initial state was not
+reachable from the empty state. For $k=1$ the automaton has only state $0$.
+
+If a closed path labelled $u$ exists, repeat it sufficiently often. Every
+factor of length at most $k$ in $u^\infty$ then occurs entirely in the read
+labels, so no forbidden factor can occur. Conversely, for an avoiding
+periodic word, at each position assign the state given by the longest
+proper prefix of $w$ matching the preceding infinite history. These states
+obey the nonrejecting transition rule and repeat after $d$ positions,
+giving a closed path.
+
+Finally, if there were two closed starting states for the same label word
+$u$, repeat $u$ until at least $k-1$ letters have been read. Finite memory
+forces their ending states to coincide. Closedness says the ending states
+are the respective starting states, proving uniqueness.
+\end{proof}
+
+\paragraph{Weighted aggregation.}
+Let $M_w(z)$ be the $k\times k$ transition matrix, with an edge labelled by
+letter $a$ weighted $z^{\wt(a)}$. At state $s$, the letters greater than
+$H_s$ all go to $0$, and the single letter $H_s$ goes to $e_s$. Hence
+\[
+ (M_w(z))_{s,0}\mathrel{+}=\sum_{m=1}^n g_m(H_s)z^m,
+ \qquad
+ (M_w(z))_{s,e_s}\mathrel{+}=z^{\wt(H_s)},
+\]
+where $g_m(b)=|\{a\in\mathcal A_m:a>b\}|$.
+If $b$ has weight $h$ and within-class rank $r$, these coefficients are
+\[
+ g_m(b)=\begin{cases}0&m<h,\\a_h-r-1&m=h,\\a_m&m>h.\end{cases}
+\]
+The two contributions are added when their destinations coincide. There
+are at most two distinct destination states in each row. No sum over the
+individual letters of a weight class is performed.
+
+For the example above with $w=ac$, the states are $0,1$ and the matrix is
+\[
+ M_{ac}(z)=\begin{pmatrix}2z^2&z\\z^2&0\end{pmatrix}.
+\]
+At state $0$, the letters $b,c$ reset and $a$ matches the first prefix
+letter. At state $1$, only $c$ can complete a nonrejecting transition.
+Thus $[z^3]\tr(M_{ac}^2)=2$: the labelled words are $ac$ and $ca$.
+After quotienting by their two rotations there is one cycle at least
+$ac$, and hence one of the two weight-three, length-two cycles lies
+strictly below it. The calculation illustrates both weight aggregation
+and the distinction between labelled words and rotation classes.
+
+The preceding lemma gives the exact identity
+\[
+ [z^t]\tr(M_w(z)^d)
+ =|\{u\in\Sigma_n^d:\wt(u)=t,\ u^\infty\text{ avoids }\mathcal F_w\}|.
+ \tag{WC1}
+\]
+Uniqueness is necessary here: traces of arbitrary deterministic automata
+can count the same cyclic label word multiple times.
+
+\paragraph{Burnside, including all periodicities.}
+Let $C_{n,k}^{\ge w}$ count length-$k$, weight-$n$ cycles whose least
+rotation is at least $w$. This condition is invariant under rotation.
+A word fixed by a rotation with $r$ equal repetitions has the unique form
+$u^r$, with $|u|=k/r$ and $\wt(u)=n/r$. There are $\varphi(r)$ such
+rotations of $k$ positions. Equation (WC1) and Burnside's lemma therefore give
+\[
+ C_{n,k}^{\ge w}=
+ \frac1k\sum_{r\mid\gcd(n,k)}\varphi(r)
+ [z^{n/r}]\tr(M_w(z)^{k/r}).
+ \tag{WC2}
+\]
+No primitivity assumption is made. The automaton keeps the full threshold
+$w$ even for the smaller exponents $k/r$; this avoids replacing a periodic
+comparison by an unjustified comparison with a truncated threshold.
+
+Writing $A_n(z)=\sum_{m=1}^n a_mz^m$, the total number is the standard
+weighted cycle-index formula
+\[
+ C_{n,k}=\frac1k\sum_{r\mid\gcd(n,k)}\varphi(r)
+ [z^{n/r}]A_n(z)^{k/r}.
+ \tag{WC3}
+\]
+Consequently the desired strictly-below rank is
+$R_{n,k}(w)=C_{n,k}-C_{n,k}^{\ge w}$.
+
+For completeness, primitive cycles can also be handled without changing
+the threshold automaton. Let $P_{n,k}^{\ge w}$ denote the number of
+primitive labelled words of length $k$, weight $n$, and least rotation
+at least $w$. Unique primitive-root decomposition and ordinary divisor
+inversion give
+\[
+ P_{n,k}^{\ge w}=\sum_{r\mid\gcd(n,k)}\mu(r)
+ [z^{n/r}]\tr(M_w(z)^{k/r}).
+ \tag{WC4}
+\]
+Dividing (WC4) by $k$ counts the corresponding primitive cycles. Each smaller
+power is still tested against the original full threshold $w$. Merely
+comparing a shorter word with a truncated threshold is unsafe without
+additional boundary conditions. For example, $u=01$ and $w=0102$ satisfy
+$u=w_{(2)}$ but $u^2<w$; and for $w=0100$ the same $u$ satisfies
+$u=w_{(2)}$ but $u^2>w$.
+
+\paragraph{Dynamic program and bit bound.}
+For each initial state $s$, count paths of lengths $0,\ldots,k$, recording
+their ending state and weight $0,\ldots,n$. At a given length, this uses
+$O(kn)$ cells. Each row has at most $n+1$ weighted transition coefficients,
+so one length update takes $O(kn^2)$ arithmetic operations. Repeating for
+$k$ lengths and $k$ initial states costs $O(k^3n^2)$ operations. Accumulate
+the diagonal counts in a length/weight table, also of $O(kn)$ cells.
+Only the previous and current length tables for one initial state are
+needed. Naive border and equal-target preprocessing costs $O(k^3)$
+symbol operations. Coefficients and ordinals are available from the
+$n$ class counts and the threshold's $k$ within-class ranks.
+
+There are at most $q^k$ words, and summing diagonal counts or Burnside
+summands adds only a factor polynomial in $k$. All integers have
+$O(k\log(2+q)+\log k)=O(kB(n)+\log k)$ bits. Thus even elementary
+integer arithmetic makes the above bit cost polynomial. Divisions by $k$
+in (WC2) and (WC3) are exact. Here polynomial means polynomial in the total
+weight $n$, not in $\log n$ when numeric weights are binary encoded.
+
+%
+%
+\paragraph{A scalar recurrence for all required traces.}
+In the notation above, set $\ell=k$, retain the thresholds $H_s$, and let $f(s)$ be
+the destination of the equality transition. The sparse transition matrix has the more specific form
+\[
+ M(z)=E(z)+u(z)e_0^{\mathsf T},\qquad
+ E_{s,f(s)}(z)=z^{\operatorname{wt}(H_s)},\qquad
+ u_s(z)=F_s(z):=\sum_{a>H_s}z^{\operatorname{wt}(a)}.
+\]
+Here $f(s)=e_s$ is the equality destination; each row of $E$ has
+exactly one monomial entry. The reset and equality contributions are
+added if $f(s)=0$, but their letter sets remain disjoint.
+Introduce $x$ to mark the number of letters, keeping $z$ for their
+total weight. Define $s_j=f^j(0)$ and
+$W_j=\sum_{i=0}^{j-1}\operatorname{wt}(H_{s_i})$, with $W_0=0$.
+For $1\le j\le\ell$ put
+\[
+ R_j(z)=z^{W_{j-1}}F_{s_{j-1}}(z),\qquad
+ R(x,z)=\sum_{j=1}^{\ell}x^jR_j(z)
+       \pmod{x^{\ell+1},z^{n+1}}.
+\]
+Thus $R_j$ counts a path starting at state zero, taking $j-1$ equality
+steps and then one strict reset to zero.
+
+For $P_0(z)=1$, calculate successively
+\begin{equation}
+ P_d(z)=\sum_{j=1}^dR_j(z)P_{d-j}(z),\qquad 1\le d\le\ell.
+ \label{eq:cycle-renewal-P}
+\end{equation}
+All polynomials are truncated after degree $n$. If $T_{E,d}(z)=\tr E(z)^d$,
+the required traces are
+\begin{equation}
+ \tr M(z)^d=T_{E,d}(z)+\sum_{j=1}^d jR_j(z)P_{d-j}(z).
+ \label{eq:cycle-renewal-trace}
+\end{equation}
+These identities retain the original length-$\ell$ threshold in every
+divisor term; the shorter power $d$ does not replace that threshold.
+
+To prove them, work first in formal series in $x$, so that $I-xE$
+is invertible. The rank-one determinant identity gives
+\[
+ \det(I-xM)=\det(I-xE)
+ \bigl(1-xe_0^{\mathsf T}(I-xE)^{-1}u\bigr)
+ =\det(I-xE)(1-R).
+\]
+The last equality is modulo $x^{\ell+1}$: the unique equality path
+from zero computes the displayed coefficients of $R$.
+The classical trace--determinant identity
+\cite[Proposition~V.6(ii), pp.~337--338]{FS2009} now yields
+\[
+ \sum_{d\ge1}\tr M^d x^d
+ =\sum_{d\ge1}\tr E^d x^d+
+       \frac{x\,\partial R/\partial x}{1-R}.
+\]
+Since $P=(1-R)^{-1}$, coefficient extraction proves
+\eqref{eq:cycle-renewal-P}--\eqref{eq:cycle-renewal-trace}.
+The argument uses rational formal identities only to prove the formulas;
+their evaluation uses nonnegative integer additions and multiplications.
+
+The functional graph of $f$ supplies $T_{E,d}$ directly. Every directed
+cycle $C$ of length $h_C$ and total equality-edge weight $v_C$ contributes
+\[
+ h_C z^{dv_C/h_C}\quad\hbox{if }h_C\mid d,
+\]
+and contributes zero otherwise. All cycles are included, not only the
+cycle reached from zero. For example, for threshold $ba$ over $a<b$,
+one has $H=(b,b)$ and $f=(1,1)$. There is no strict reset, so $R=0$,
+but the equality cycle at state one contributes $z^{d\operatorname{wt}(b)}$.
+Ignoring this cycle would give an incorrect zero trace.
+
+The recurrence also controls intermediate bit lengths. A term of $P$
+is a concatenation of equality paths ending in strict resets. Given
+the starting state zero and the actual letters, determinism identifies
+every reset position uniquely: $a=H_s$ is equality and $a>H_s$ is reset.
+This remains true when both transitions have destination zero.
+Consequently $P_d$ counts a subset of length-$d$ words, rather than
+multiple decompositions of one word. Its coefficients have
+$O(\ell B)$ bits for $B=\lceil\log_2(2+q)\rceil$.
+If, additionally, $a_j\le C^j$ for a fixed $C$, the number of all words
+of total weight $w$ is at most $2^{w-1}C^w$ for $w\ge1$; thus every
+coefficient truncated at weight $n$, including these intermediates,
+has $O(n)$ bits. Polynomial factors from traces or summands add only
+$O(\log(n+2))$ bits.
+
+There are $O(\ell^2)$ polynomial products, each with a shifted tail
+polynomial $R_j$ whose coefficients have at most $B$ bits. With
+$\beta$-bit intermediate coefficients, their elementary bit cost is
+$O(\ell^2n^2\beta B)$. Multiply a completed convolution by $j$ when
+forming~\eqref{eq:cycle-renewal-trace}; the extra
+$O(\ell^2n\beta\log(\ell+1))$ cost is absorbed by the same bound.
+Storing the $P_d$ and required traces costs $O(\ell(n+1)\beta)$ bits,
+in addition to the threshold and tail data. Hence one threshold query
+costs $O(n^5B^2)$ bits in the generic interface, and $O(n^6)$ bits
+when $a_j\le C^j$ with fixed $C$. This improves the earlier direct
+trace evaluation in this note; the determinant, renewal and transfer-
+matrix principles themselves are classical.
+
+\begin{lemma}[Weight-aware flat-word unranking]
+\label{lem:weight-aware-unrank}
+Suppose a family of words of fixed length $\ell$ and total positive
+weight $n$ is listed lexicographically over a size-first alphabet with
+grade counts $a_w$. Its arbitrary-threshold strictly-below oracle
+suffices to unrank an output with letter weights $w_1,\ldots,w_\ell$
+using
+\[
+ O\!\left(\ell+\sum_i\log(w_i+1)+\sum_i\log(a_{w_i}+1)\right)
+\]
+threshold calls. In particular the number is $O(n)$ if $a_w\le C^w$
+for a fixed $C>1$. This applies to canonical necklaces and bracelets,
+without requiring all words to belong to the family.
+\end{lemma}
+\begin{proof}
+Write $R_{n,\ell}(v)$ for the number of family members strictly below
+an arbitrary word $v$ of length $\ell$. Retain the target's global
+zero-based rank $r$. Suppose its already chosen prefix is $p$.
+Its valid completions form one lexicographic rank interval; retain
+the exclusive upper endpoint $u_p$ of that interval. Initially this
+is the full length-block count. For ordinals $0\le x<q$, put
+\[
+ F_p(x)=R_{n,\ell}(p\,x\,0^{\ell-|p|-1}),\qquad F_p(q)=u_p.
+\]
+The last equality is a known interval endpoint, not a threshold
+containing the nonexistent ordinal $q$. Let
+$A_t=\sum_{w\le t}a_w$, with $A_0=0$. The desired next letter has
+weight $w$ precisely when $w$ is the first integer satisfying
+\[
+ F_p(A_w)>r.
+\]
+Indeed $F_p(A_t)$ is the rank boundary after all next-letter grades
+at most $t$. Empty grades merely produce equal consecutive
+boundaries and cannot be selected.
+
+Query this predicate at $t=1,2,4,\ldots$, capped at
+$M=n-\operatorname{wt}(p)-(\ell-|p|-1)$, and then binary search
+between its last false and first true positions. The final capped
+position is true because the remaining letters have positive weight.
+This locates the actual weight $w$ using $O(\log(w+1))$ queries.
+Next binary search only within the ordinal interval
+$[A_{w-1},A_w)$, using $F_p(x)\le r$, to select the letter $a$.
+This takes $O(\log(a_w+1))$ further queries. Set
+$u_{pa}=F_p(a+1)$, using the known endpoint when $a+1=q$.
+This costs at most one additional query and maintains the invariant.
+No arbitrary-word sentinel is submitted to the threshold oracle.
+
+Summing these costs gives the displayed output-sensitive query bound.
+When $a_w\le C^w$, positivity and $\sum_iw_i=n$ make this $O(n)$.
+The grade endpoints are prepared once from the existing count table;
+this adds $O(nB)$ bit operations and bits when their ordinals have
+at most $B$ bits. Only ordinal symbols are used in internal queries;
+actual output letters are decoded afterwards.
+\end{proof}
+
+The same query bound holds for words of variable length at fixed total
+positive weight, provided the interface supplies cumulative next-letter
+prefix boundaries at the stated query cost. No two such words are
+proper prefixes of one another. Use the remaining weight itself as
+the grade-search cap $M$ and stop when it is zero. The prefix interval,
+empty-grade and within-grade arguments are unchanged. In particular
+this version applies to sorted component words when their multiset-tail
+oracle supplies those boundaries; it does not require reordering them
+by their number of components.
+
+The lemma concerns one flat word whose letter weights sum to $n$.
+It must not be applied across all recursive child-word choices in a
+tree: their weights can sum to $\Theta(n^2)$ along a path. Nor does it
+remove the separate output-letter decoding charge. The generic
+unranking bounds in unrestricted $B$ remain valid; the lemma sharpens
+their exponential-grade specializations.
+
+\paragraph{Ranking and unranking.}
+For ranking a cycle, encode its letters by $(m,r_m)$, take the least
+rotation, and evaluate $R_{n,k}$ at it. Taking a least rotation may be
+done by any polynomial algorithm; linear-time rotation selection is not
+needed for this theorem.
+
+For unranking, use zero-based rank $r<C_{n,k}$. Suppose prefix $p$ of the
+target is known and the next position is $i$. For an ordinal $a$, define
+the threshold
+\[
+ b(p,a)=p\,a\,0^{k-i}.
+\]
+This is the least word with prefix $pa$, regardless of its weight and
+whether it is canonical. The target's next letter is exactly the largest
+$a\in\{0,\ldots,q-1\}$ for which $R_{n,k}(b(p,a))\le r$.
+For letters no larger than the target's letter the threshold does not
+exceed the target; for larger letters the threshold exceeds it and hence
+its rank is at least $r+1$. Binary search finds $a$ using $O(\log(2+q))$
+rank evaluations. Repeating at most $k$ times uses
+$O(k\log(2+q))$ evaluations. All searches operate on ordinals; the class
+unrank oracles are called only for the final $k$ letters.
+
+Finally, compute (WC3) for $k=1,\ldots,n$. The rank in the stated
+length-first order is
+\[
+ \sum_{j<k}C_{n,j}+R_{n,k}(w).
+\]
+For unranking, select the unique nonempty length block containing the
+rank, subtract its starting offset, and use fixed-length unranking.
+This proves the theorem without comparing words of different lengths.
+The weight-zero class, if the empty cycle is allowed, consists of that
+single object. For positive weight an empty alphabet gives no objects.
+
+\paragraph{Scope and limits.}
+Positivity of letter weights is essential for the bound $k\le n$ and
+finiteness of the variable-length class. Count/rank/unrank must use the
+same prescribed within-class order. A different global letter order
+requires an efficient threshold-count oracle $g_m(b)$; arbitrary ordering
+does not follow from the stated class oracles. The theorem is a closure
+statement for one cycle construction (and fixed finite compositions),
+not a proof for arbitrary recursively specified classes. In particular
+it does not by itself prove the required tree or multiset oracles.
+
+\begin{corollary}[Other compatible letter orders]
+The polynomial-time conclusion remains valid for any total order on
+$\mathcal A$ admitting polynomial-time comparison, provided each
+within-class rank/unrank bijection uses the restriction of that order.
+No global rank or select oracle for the union alphabet is required.
+\end{corollary}
+\begin{proof}
+For every threshold letter $b$ and every size $m\le n$, binary search
+through the ranks of $\mathcal A_m$, using unranking and comparison,
+computes $g_m(b)$ in $O(\log(2+a_m))$ oracle calls. The automaton and
+weighted matrix therefore remain polynomial-time constructible. Find the
+least letter of $\Sigma_n$ by comparing the least letters of its nonempty
+size classes. In the unranking step, replace binary search over global
+ordinals by at most $n$ binary searches, one in each nonempty size class,
+for the largest letter satisfying the threshold-rank inequality. Take
+the greatest of those class candidates. Monotonicity in the total order
+makes this exactly the same choice as before. Every selected object's
+encoding length and oracle cost is polynomial by assumption.
+\end{proof}
+
+The compatible-order conclusion is specific to this threshold oracle.
+The obstruction in Appendix~\ref{sec:limits} instead imposes an allowed
+weak-order-type restriction on several free letters; its explanation
+there distinguishes the two tasks.
+
+\begin{corollary}[One lexicographic order across all lengths]
+The cycles of total weight $n$ can also be ranked and unranked in ordinary
+finite-word lexicographic order, without a preceding length key, in
+polynomial bit time. Proper prefixes precede their extensions.
+\end{corollary}
+\begin{proof}
+Let the threshold $w$ have length $\ell\ge1$, possibly different from the
+candidate length $k$ and with arbitrary weight. Construct its $\ell$-state
+automaton as above and define
+\[
+ P_{n,k}(w)=\frac1k\sum_{r\mid\gcd(n,k)}\varphi(r)
+ [z^{n/r}]\operatorname{tr}(M_w(z)^{k/r}).
+\]
+The same unique-closed-path lemma and Burnside argument show that this
+counts length-$k$ canonical words $c$ of weight $n$ for which the first
+$\ell$ letters of $c^\infty$ are at least $w$. Indeed, among rotations of
+a fixed-length word, finite lexicographic order and order of infinite
+periodic extensions coincide. Thus testing all rotations is equivalent
+to testing the canonical one.
+
+If $k\ge\ell$, this periodic-prefix comparison agrees with $c\ge w$ in
+finite lexicographic order. If $k<\ell$, it also agrees unless $c$ is a
+proper prefix of $w$. There is only one possible exceptional word,
+$c=w[0..k-1]$, and its finite comparison is always $c<w$. Consequently
+the desired number of length-$k$ cycles at least $w$ is
+\[
+ G_{n,k}(w)=P_{n,k}(w)-I_{n,k}(w),
+\]
+where $I_{n,k}(w)=1$ exactly when $k<\ell$, $c=w[0..k-1]$ has weight $n$,
+$c$ is canonical, and $(c^\infty)[0..\ell-1]\ge w$. Otherwise it is zero.
+All these exceptional conditions are polynomial-time decidable.
+Computing traces through power $n$ and summing over $k=1,\ldots,n$ gives
+\[
+ R_n^{\mathrm{lex}}(w)=
+ \sum_{k=1}^n\bigl(C_{n,k}-G_{n,k}(w)\bigr).
+\]
+Set $R_n^{\mathrm{lex}}(\varepsilon)=0$. For actual candidate thresholds of
+weight $n$, the proper-prefix exception cannot arise at all: positivity
+would give a proper prefix strictly smaller weight.
+
+For unranking, maintain the known target prefix $p$. The next letter is
+the largest ordinal $a$ satisfying
+$R_n^{\mathrm{lex}}(pa)\le r$. No padding is needed. For letters no larger
+than the target's next letter, $pa$ precedes or equals the target; for
+larger letters it exceeds the target, so the rank inequality fails.
+Binary search therefore finds the correct letter. Stop when the prefix
+weight reaches $n$. Positivity ensures at most $n$ steps and prevents a
+valid full object from being a proper prefix of another valid object.
+This uses $O(n\log(2+q))$ polynomial-time rank evaluations and decodes only
+the selected letters, establishing the claim. The compatible-order
+corollary can be applied by searching separately within each size class.
+\end{proof}
+
+\paragraph{Relationship to prior work.}
+KRR's automaton approach already uses compressed alphabet transitions and
+walk-counting matrices; KKS already removes polynomial dependence on the
+explicit alphabet size. Adamson treats weighted necklaces via a finite
+explicit alphabet, with a factor $q$ in his bounds. Replacing transition
+counts by weight-generating polynomials is a standard lifting, and the
+size-class aggregation above is elementary once the ordering and oracles
+are fixed. The present theorem should therefore be described as a precise
+oracle/closure corollary assembled from known techniques unless a fuller
+literature review establishes a distinct prior-art gap. Its application
+to implicit combinatorial alphabets may be useful even when the abstract
+technique is routine.
+
+There is also a direct polynomial-existence reduction to the construction
+of Kopparty--Kumar--Saks \cite[Section~2.2.5]{KKS2016}, which we spell out as an
+inference rather than a result explicitly stated in that paper. Encode
+each ordinal using $b=\max(1,\lceil\log_2q\rceil)$ bits. Its weight is
+read only at boundaries of these $b$-bit blocks, and binary blocks
+encoding ordinals at least $q$ are rejected. Rotations remain rotations
+by whole letters, not arbitrary bit rotations: KKS's large-alphabet
+construction explicitly remembers the bit position modulo $b$ for
+this purpose. The weight is
+constant on at most $n$ intervals of this binary order. A trie of interval
+boundaries gives a polynomial-size branching program identifying the
+weight of a block: at each depth only $O(n)$ prefix intervals contain a
+boundary; all other prefixes have already determined their weight.
+Add an accumulated-weight counter from $0$ to $n$ and reject overflow.
+Intersect this program with their rotation-threshold program. For a root
+word of length $p\mid k$, require weight $np/k$, or return zero if this
+is not integral; retain all of their periodic boundary corrections,
+checking the weight of any exceptional orbit as well. The product has
+polynomial size in $n,k,b$. Their period inversion and binary search
+therefore apply with the weight restriction. This explains why mere
+polynomial-time oracle closure is unlikely to be a substantial new
+algorithmic claim, even if the exact formulation is useful.
+
+The alignment requirement is substantive. With binary encodings
+$a=00$, $b=01$, $c=10$, the distinct letter necklaces $ab$ and $ac$
+encode as $0001$ and $0010$. They are equivalent under arbitrary
+bit rotation, but not under rotation by two-bit blocks. The reduction
+uses only the latter action; it is not an application of an unrestricted
+binary-necklace quotient to the encoded words.

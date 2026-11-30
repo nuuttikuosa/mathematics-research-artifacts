@@ -1,0 +1,494 @@
+\section{Counting and indexing by bounded cores}
+\label{sec:response-indexing}
+
+Generation visits every isomorphism class, whereas an index supports
+direct access to a specified class. Here \emph{count} returns the number
+of classes, \emph{rank} maps an input graph to its zero-based position,
+and \emph{unrank} reconstructs a graph from that position. The order is
+part of the specification. The central requirement is a bound
+$F(k)(n+2)^c$ with an absolute exponent $c$, rather than
+$n^{O(k)}$. All indexing bounds below count bit operations and include
+the construction of the required numerical tables.
+
+\subsection{The graph classes and their orders}
+\label{sec:main-index-classes}
+
+For a digraph, recall the branching excess
+$e_+(G)=\sum_v\max(d^+(v)-1,0)$. For an undirected graph define instead
+\[
+ \kappa(G)=\sum_{C\in\operatorname{Comp}(G)}
+             \max\bigl(|E(C)|-|V(C)|,0\bigr).
+\]
+Trees and unicyclic components contribute zero to $\kappa$.
+This parameter cannot be replaced by net excess $m-n$: adding isolated
+vertices can cancel arbitrarily large positive excess without simplifying
+the nontrivial components. If there are $t$ tree components, then
+$m-n=\kappa(G)-t$.
+
+Both indices represent a graph by a small \emph{multikernel} and its
+\emph{decorations}. The multikernel retains the branching structure;
+it may have loops and parallel arcs or edges. The decorations recover
+the trees and paths removed during its construction, together with
+the components outside the positive-excess part. The precise directed
+and undirected decompositions are given below.
+A \emph{slot} is one position in the decoration vector: a kernel
+vertex, a kernel arc or edge, or the single background position. Its
+\emph{type} specifies which objects can occupy it, such as a rooted
+tree with a particular root capacity or a path word. A typed action
+preserves these alphabets. A signed action may also reverse a path word
+when it transports an edge. Canonicalization minimizes the complete
+decoration vector over this one finite action; it never minimizes
+its coordinates independently.
+
+Fix a canonical kernel catalogue and its slot order once; the remaining
+order choices are specified by the decoration indices below.
+Concretely, choose a canonically labelled representative of each finite
+multikernel and an effective order of these representatives and their
+individual vertex and edge or arc positions. Order each decoration
+alphabet by weight and its prescribed within-grade index; a \emph{grade}
+is the set of letters of one weight. Minimize the
+whole decoration vector under the kernel action and compare the resulting
+vectors lexicographically. Joint weak types below partition the counting
+problem; they are not extra outer keys in this final ranking order.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Directed graph indexing]
+\label{thm:response-indexing}
+For prescribed $n,k\ge0$, simple digraphs on $n$ vertices with
+$e_+=k$, allowing loops and sinks, admit count, rank and unrank in
+$2^{O(k\log(k+1))}\operatorname{poly}(n+2)$ bit time and space, with
+polynomial exponents independent of $k$ and of input degree caps.
+Weak connectedness, loop exclusion, maximum indegree and outdegree,
+an exact arc count, an exact number of
+weak components and a prescribed outdegree multiset may be imposed
+as in Appendix~\suppref{sec:forward-core-refinements} and
+Corollary~\suppref{cor:outdegree-profile}. These restrictions may be combined.
+The order is canonical multikernel first, followed by the lexicographic
+order of its canonical typed decoration vector, including the entire
+background as a fixed final slot.
+\end{theorem}
+
+\begin{theorem}[Undirected graph indexing]
+\label{thm:response-full-undirected}
+For prescribed $n,k\ge0$, simple undirected graphs on $n$ vertices
+with $\kappa=k$ admit the same form of parameterized bit bound.
+An input maximum degree and bipartiteness may be imposed separately
+or together; the polynomial exponents are also independent of the
+degree bound. The order is canonical positive-excess multikernel first,
+followed by its canonical signed decoration vector, with the background
+as a fixed final slot. In the bipartite version, an edge-parity-pattern
+orbit is inserted between the kernel and the decoration vector.
+\end{theorem}
+
+The complete statements and constructions are
+Theorem~\suppref{thm:slot-index} with its graph specialization and
+Theorem~\suppref{thm:undirected-background-index}. The alphabets and their
+within-grade orders are prescribed by those constructions. In the signed
+case the order uses involution-orbit tokens and orientation bits, as
+specified in Theorem~\suppref{thm:signed-index}. Neither theorem promises
+adjacency-matrix lexicographic order or the original functional-digraph
+generator's order. Empty classes have count zero and no valid ranks.
+At $n=k=0$ the unrestricted class contains the empty graph; imposed
+restrictions are still checked, and the connected class is empty.
+
+For the directed construction, take all vertices reachable from a vertex
+of outdegree at least two. In the induced graph on this forward closure,
+suppress vertices having indegree and outdegree one. Degrees for this
+suppression are measured inside the closure, not in the whole graph.
+The resulting intrinsic multikernel has at most $3k$ vertices and $4k$
+arcs. Its vertices carry rooted trees, and its arcs carry words of rooted
+trees describing the suppressed paths. Whole weak components of the
+original graph disjoint from the closure form a partial-functional
+background; other outside vertices belong to the attached trees.
+This intrinsic kernel differs from
+the terminal object of the generation algorithm's reduction tree.
+
+In the undirected case, first separate the components of positive
+excess. Delete their pendant trees and suppress degree-two paths. The
+remaining multikernel has at most $2k$ vertices and $3k$ edges.
+Its vertex decorations are rooted trees; its edge decorations are
+words that may be reversed by a kernel automorphism. The remaining
+tree and unicyclic components form the background. Loops and parallel
+edges are permitted in both multikernels even though the expanded
+graphs are simple. Their admissible decorations enforce simplicity.
+The structural bounds and reconstruction bijections are proved in
+Appendix~\suppref{sec:forward-core-indexing} and
+Lemma~\suppref{lem:undirected-kernel}.
+
+The weight convention makes the size budget unambiguous. A vertex-tree
+decoration includes its kernel root. Each edge-word letter counts the
+inserted path vertex and its attached rooted tree; an empty word has
+weight zero. The background counts all its vertices. The decoration
+weights therefore sum to $n$, without adding the kernel order again.
+
+Simplicity has concrete local tests. In a directed parallel-arc bundle,
+at most one word may be empty; different nonempty paths use distinct
+new vertices. Excluding directed loops forbids an empty word on a loop
+slot. An undirected nonloop parallel bundle has the same at-most-one-empty
+rule, while an undirected loop needs at least two internal tree letters,
+so its expanded cycle has length at least three. For bipartiteness an
+edge pattern records the parity of its expanded path length. It is
+admissible exactly when colours $c(v)\in\{0,1\}$ can be assigned to
+kernel vertices so that a path from $u$ to $v$ has length congruent to
+$c(u)+c(v)$ modulo two. A loop must have even path length.
+The group acts on these patterns; complementing colours does not create
+an additional graph or a factor of two.
+
+\paragraph{A graph behind the tuple.}
+Take the directed multikernel consisting of one vertex $p$ and two
+loop slots. Give $p$ its singleton tree, one loop the empty word, and
+the other a one-letter singleton-tree word. Expansion gives vertices
+$p,x$ and arcs $p\to p$, $p\to x$, $x\to p$: size two and branching
+excess one. The weights are $1+0+1=2$. Interchanging the loop slots is
+a kernel automorphism, so the two assignments represent one graph.
+Making both words empty would violate simplicity. This example shows
+why both the full slot action and the decoration restrictions belong
+to the index, even when the input graph itself has no parallel arcs.
+
+\subsection{Why many large alphabets do not increase the polynomial degree}
+\label{sec:main-index-alphabets}
+
+There are at most $7k+1$ directed decoration slots or $5k+1$
+undirected slots, including the background. A slot alphabet can contain
+exponentially many trees or words of a given weight, so listing its
+letters is unsuitable. A direct dynamic programme ranging independently
+over one weight budget per slot would have $n^{O(k)}$ states.
+
+The finite-slot interface instead assumes a graded alphabet
+$\mathcal A_t=\bigsqcup_{w\ge0}\mathcal A_{t,w}$ for each type $t$.
+Every finite grade has an index, and letters are ordered first by weight
+and then by their grade rank. The supplied operations count a grade,
+recover the weight and grade rank of an actual letter, and decode a grade
+rank. Their bit time, workspace, preprocessing and encoding costs are
+charged. Uniformity is essential: if a degree cap is an input, these
+operations must have polynomial exponents independent of that cap.
+Grade-count bit lengths and letter encodings must also satisfy the
+uniform polynomial bounds of the interface. This is stronger than
+a separate polynomial-time algorithm for every fixed cap.
+Numerical trial letters are ordinal tokens;
+only selected output letters are decoded. An ordinal token records
+a letter's weight and numerical position within its grade, without
+constructing the tree or word that the letter represents.
+
+Let $\Gamma$ be the finite group acting simultaneously on the slots.
+In the graph applications this is the full multikernel automorphism
+action, including permutations of individual parallel arc or edge
+slots; it preserves the slot types. In the undirected case it also
+records the incidence-compatible orientation reversals.
+For each letter type, record which slots have equal letters and the
+relative order of those equality blocks. Together these records form a
+\emph{joint weak order type}. Canonicalize the whole type under the
+same element of $\Gamma$, rather than sorting each letter type
+independently. There are at most $q^q$ types for $q$ slots. Once a
+canonical type is fixed, its stabilizer fixes the increasing letter
+values assigned to its blocks; no further division by the group order
+is needed.
+
+For example, within one slot type, the tuples $(a,b,a)$ and $(c,d,c)$ have the same weak
+order type whenever $a<b$ and $c<d$: the first and third slots agree,
+and the second is larger. The type records this pattern; the numerical
+fibre supplies the actual ordered pair of letters. The group action
+must still be applied to the complete tuple before choosing the
+canonical type.
+
+The remaining numerical problem selects increasing letters in ordinal
+intervals with a prescribed total weight. Intersect those intervals with
+grade boundaries. For example, if a segment contains $b$ letters of
+one weight and three successive blocks select distinct letters there,
+it contributes $\binom{b}{3}$ choices, without inspecting a single
+letter. A dynamic programme processes these segments and tracks one
+total weight. Sequential convolutions combine the types. The number
+of types contributes to $F(k)$, rather than becoming an exponent of $n$.
+
+To count canonical tuples with a given prefix, restrict the corresponding
+block intervals and apply the same calculation. Counts of preceding
+prefix blocks give rank; monotone prefix counts permit binary-search
+unranking. This is the classical completion-count principle
+\cite{cover73,Kagey2024}. The substantive interface is the
+\emph{canonical prefix count}, not merely the total orbit count or a
+random sampler. The proof uses the classical homomorphism/splitting
+method for group actions~\cite{glm97,gruner99};
+Lemmas~\suppref{lem:types}--\suppref{lem:prefix} supply the weighted numerical
+fibres and their costs.
+
+The permitted finite-slot restrictions are retained joint weak types
+and ordinal intervals for their ordered blocks. Arbitrary efficiently
+testable predicates on actual letters are not included. Graph simplicity,
+degree caps and the stated resource counts are realized by the explicit
+restricted alphabets and type conditions in the cited appendices.
+Fixed slot tuples allow zero-weight letters, including empty path words
+and the empty background. The words and component multisets used to
+build an alphabet have positive-weight constituent letters, so their
+recursive definitions remain finite.
+
+\subsection{Reversal, bracelets and the complete background}
+\label{sec:response-background-extension}
+
+The undirected action also reverses edge words. Its signed finite-slot
+interface therefore requires indices for letters fixed by reversal and
+for the two-element reversal orbits, together with their orientations.
+An involution is a weight-preserving map $\iota$ with $\iota^2$ equal
+to the identity. Each pair $\{a,\iota(a)\}$ of distinct letters is one
+orbit token, with one bit distinguishing its two orientations. These
+tokens and the fixed letters have the prescribed size-first grade order
+used in the signed vector comparison.
+An inexpensive reversal operation alone does not supply these counts.
+Lemma~\suppref{lem:reversal-oracle} constructs the necessary word oracles.
+Nonloop edge reversals are determined by the endpoint action; only
+kernel loops have independent orientation flips. This incidence-compatible
+action prevents an erroneous division by an arbitrary power of two.
+
+The background needs three further constructions. A free tree is
+indexed through its unique centroid or its pair of adjacent centroids,
+using a multiset of rooted branches or an unordered pair of equal-size
+halves. This classical decomposition avoids counting different choices
+of a root~\cite{Wilf1981Free,Wilf1989Update}. A unicyclic component is a
+cycle of rooted trees, modulo both rotations and reversal: a
+\emph{bracelet}; this representation already underlies earlier
+unicyclic-graph generation~\cite{KSAH2013}.
+Finally, tree and unicyclic components form a multiset
+of component letters. The whole multiset is one background letter in
+one fixed slot, irrespective of its number of components.
+
+For a degree cap $\Delta\ge2$, a rooted tree at a cycle vertex has root
+capacity $\Delta-2$ and other-vertex child capacity $\Delta-1$.
+Cycle length at least three enforces simplicity; even length enforces
+bipartiteness. The centroid-tree capacities are different and are
+handled in Lemma~\suppref{lem:free-tree-index}. Together with
+Corollary~\suppref{cor:unicyclic-component-oracle} and
+Lemma~\suppref{lem:mset-index}, these constructions include all small degree
+caps and the case $k=0$. The empty background has count one at weight
+zero; there are no empty component letters or empty bracelets.
+
+\paragraph{A small threshold example.}
+Let $a<b<c$ have weights $1,1,2$. At length three and total weight four,
+the least bracelet representatives are $aac$, $abc$ and $bbc$.
+There are two representatives at least $abc$, but only one at least
+$acb$: $abc$ and $acb$ are rotations of opposite orientations of the
+same bracelet. The wrong-weight threshold $abb$ again has two
+representatives above it. Thus a prefix-count oracle must accept an
+arbitrary threshold word, including noncanonical words and words whose
+weight differs from the target. A one-orientation necklace test does
+not suffice, and division of necklace counts by two mishandles
+reflection-symmetric objects.
+
+The basic closure statement is as follows. Suppose that positive-weight
+letters have finite grades, ordered first by weight and then by a grade
+index. Assume uniform polynomial-bit algorithms for counting a grade,
+ranking an actual letter and decoding a grade rank, including
+preprocessing and the lengths of all ordinal encodings. Then bracelets
+of total weight $n$ admit polynomial-bit count, rank and unrank without
+enumerating their letters. The order first compares word length and
+then the least lexicographic representative under rotations and reversal.
+The same algorithm counts representatives below any threshold word of
+the prescribed length, including noncanonical and wrong-weight
+thresholds. Any specified subset of $\{1,\ldots,n\}$ can be retained
+as the allowed lengths, with its input-reading cost charged separately.
+Uniform exponents in a supplied alphabet parameter are preserved.
+This is Theorem~\suppref{thm:weighted-bracelet-closure}; it is the precise
+interface needed by the unicyclic background.
+
+Here is why the implicit alphabet is manageable. Cut its ordinal range
+at the $n$ possible weight boundaries and at each of the $\ell$
+threshold letters and their successors. There are at most $n+2\ell$
+nonempty intervals. Within an interval, all comparisons with threshold
+letters and the weight agree. The algorithm therefore uses one
+transition pattern and the interval's binary-encoded cardinality,
+rather than visiting its individual letters.
+
+An $\ell$-state threshold test records suffix matches to the threshold
+and rejects cyclic windows that are too small. If $D_a$ is the transition
+matrix for a letter $a$, a closed-path identity makes
+$\operatorname{tr}(D_{u_1}\cdots D_{u_d})$ the zero--one indicator for
+acceptance of the periodic word $u^\infty$. Testing both orientations
+of the \emph{same} word then uses
+\[
+ A(z)=\sum_a z^{\mathrm{wt}(a)}(D_a\otimes D_a^{\mathsf T}),
+\]
+where $\otimes$ is the Kronecker product. The transpose reverses the
+order in the second trace. The sum couples the same actual letter in
+both factors; a product of independent letter sums would count
+different words. Interval aggregation applies to this coupled sum.
+
+Finally, Burnside's lemma averages the fixed-word counts for rotations
+and reflections. Rotation fixed words are repetitions of shorter words;
+reflection fixed words have paired positions, with zero, one or two
+fixed positions. A pair chooses one letter $a$ and contributes weight
+$2\mathrm{wt}(a)$, so an interval of cardinality $b$ contributes $b$,
+not $b^2$. This handles reflection symmetry instead
+of dividing necklace counts by two. The companion proves the
+closed-path identity, treats periods and the small nonfaithful actions,
+and derives sparse renewal recurrences for the sharper cost table
+below (Appendix~\suppref{sec:weighted-bracelet-oracle}). The underlying
+trace and renewal identities are classical~\cite{FS2009}.
+The reset-block decomposition already appears in necklace ranking
+\cite[Section~4]{KRR2016}; finite matrix formulas for periodic points
+and the odd/even reflection cases also predate bracelet ranking
+\cite[Theorems~2.2 and~3.2]{KimLeePark2003}. These facts provide
+structural precedents, without supplying the present implicit-alphabet
+resource bounds by themselves.
+
+\subsection{Explicit costs and the contribution of the composition}
+
+Write $x=n+2$ and $F(k)=2^{O(k\log(k+1))}$, with a constant convention
+at $k=0$. The constructions above give the following conservative
+upper bounds. Input reading is charged in addition to each applicable
+bound; actual graph decoding is included in unrank.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Class & Fresh count & Rank & Unrank & Working bits\\
+\midrule
+Directed & $F(k)x^6\log x$ & $F(k)x^7\log x$ &
+ $F(k)x^7\log x$ & $O(F(k)x^4)$\\
+Undirected & $F(k)x^5\log x$ & $F(k)x^7$ &
+ $F(k)x^8$ & $O(F(k)x^4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The directed ledger is Appendix~\suppref{sec:graph-cost-ledger}; the
+undirected ledger is Appendix~\suppref{sec:ref-undirected-cost}.
+The table retains the restrictions in the two theorem statements.
+It asserts neither optimality nor a measured performance advantage.
+
+Two facts help control the numerical costs. The actual tree, component
+and background grades have exponential-in-weight cardinality, giving
+$O(n)$-bit ordinals. Moreover, flat-word unranking searches first for
+the next letter's weight and then for its ordinal within that grade.
+For a selected weight $w$, exponential grade growth bounds the number
+of threshold queries by $O(w)$; selected weights sum to $n$.
+Lemma~\suppref{lem:weight-aware-unrank} therefore gives $O(n)$ queries in
+total. This argument also applies to the background multiset's flat
+component word. Recursive tree child lists require their own decoding
+accounting because their aggregate weights can be quadratic.
+
+The final slot matters for the order as well as the bound. Background
+size is selected when that slot is reached in the full tuple; it is not
+an additional outer index key. One weight convolution couples the
+positive core and arbitrary background, and no separate dimension is
+introduced for each component. Ranking an actual graph extracts its
+intrinsic kernel and transports all decorations under one group
+action; unranking expands the selected tuple and background.
+Appendix~\suppref{sec:e6-complete-example} follows a four-vertex digraph
+through this complete process, including preceding-kernel counts.
+
+\subsection{Comparison under the same indexing contract}
+\label{sec:main-e6-contract-comparison}
+The finite-slot argument is a direct quantitative specialization of
+classical orbit splitting and enumerative coding
+\cite{glm97,gruner99,cover73,Kagey2024}.
+This includes canonical prefix counts, not only total counts.
+To see the connection with Goldberg--Jerrum's automorphism-weighted
+core-decoration method \cite{GJ2000}, lift a prefix condition $P$
+to all decorations whose canonical representative satisfies $P$.
+For each joint weak type, its stabilizer fixes the whole numerical
+fibre. Burnside's stabilizer weights consequently cancel the number
+of types in the orbit, leaving exactly one increasing-letter count
+per canonical weak type.
+For a concrete warning, let a swap act on two-letter words over $a<b$.
+The raw prefix condition $x_1=b$ selects $ba,bb$: the identity fixes
+two of them and the swap fixes one, giving the noninteger average
+$(2+1)/2$. The invariant condition $P(\operatorname{can}x)$ selects
+only $bb$, whose fixed-point average is one. Thus the lift changes
+which set is counted; it cannot be omitted.
+The interval dynamic programme evaluates
+these counts without listing letters and without a separate weight
+coordinate for each slot. Thus the older framework can be adapted to
+the canonical-prefix interface; its published sampling statement's
+failure to mention that interface is not a novelty barrier.
+
+The graph conclusions still require the intrinsic decomposition,
+admissible alphabets, restriction translations and uniform bit costs
+given here. Degree-capped tree indexing itself already has a uniform
+polynomial antecedent \cite{MSN2019}; a degree cap is bounded by the
+size after its input has been read. The independently derived
+classical-synthesis cyclic baseline in
+Proposition~\suppref{prop:bracelet-elementary-baseline} supplies the remaining
+cycle and bracelet interface; it is not a theorem quoted from an older
+paper. With these oracles the graph-level composition is explicit but
+methodologically routine. A different
+efficiently computable tree or graph order would also solve the
+underlying existence problem for an index; reproducing a bespoke
+order should not be used by itself as evidence of novelty.
+We therefore present the full indexing theorem as a worked-out
+consequence and adaptation of established methods, with explicit
+resource guarantees, rather than claim a new finite-group indexing
+principle or infer priority from the absence of an identical older
+theorem statement. The sharper resource bounds improve the explicit
+dense baseline, without a claim of superiority over every optimized
+adaptation of the earlier methods.
+
+
+Appendix~\suppref{sec:old-method-graph-contract} gives the actual cancellation
+identity and the time/space formula in terms of the charged alphabet
+oracles. It includes fresh preparation, actual input normalization and
+final graph decoding, with a fixed number of resource coordinates.
+This establishes a qualitative $F(k)\operatorname{poly}(n)$ baseline
+in the same order and graph classes; the explicit exponents above need
+their separate accounting.
+
+One quantitative comparison can be made entirely explicit. For a
+bracelet of total weight $N$ and ordinal bit length $B$, the elementary
+coupled-matrix construction has threshold/rank cost $O(N^8B^2)$,
+unrank cost $O(N^9B^3)$ and $O(N^6B)$ working bits. The sparse renewal
+implementation proves $O(N^6B^2)$, $O(N^7B^3)$ and $O(N^4B)$,
+respectively, under exactly the same order, weight and threshold
+conventions. Both columns separately charge the same base-oracle and
+input/output work. These savings are relative to that explicit dense
+implementation, not lower bounds for the older literature.
+
+Even the arbitrary-threshold requirement admits a short old-method
+reduction. Every bracelet representative is a necklace representative.
+For a threshold $w$, first find the greatest necklace $v$ strictly
+below $w$, using ordinal-only \texttt{LargestNecklace}
+\cite[author version, Algorithm~1]{SW2017}. Then the number below $w$
+is the number below $v$, plus one exactly when $v$ itself is a valid
+bracelet of the requested weight. If no such necklace exists, the rank
+is zero. No actual alphabet is listed.
+
+A more precise comparison is available for the earlier enclosure recurrence.
+For a fixed threshold $v$, the anchor $i$ fixes the prefix $v_1\cdots v_i$,
+while $x$ is the retained next letter. Its printed transition does not
+depend on $i$ or $x$ \cite[Section~5, Lemmas~15--16]{AGPD2021full}.
+The boundary factor $[xs>v]$ has only two nonzero profiles in
+$s$, so all initial vectors lie in a space generated by $O(\ell)$
+vectors. Propagate these vectors once, aggregate reset transitions by
+prefix sums, and restore the two initially chosen letters through joint
+weight polynomials. Proposition~\suppref{prop:shared-enclosing-compiler}
+proves $O(N^6B^2)$ evaluation time and $O(N^4B)$ working bits for that
+explicit shared recurrence. A correct old-method oracle satisfying
+this interface would therefore match the sparse bounds, including
+unrank after the same threshold reduction. The earlier coarse
+interpolation bound is not evidence of a quantitative separation.
+
+Evaluation and correctness must, however, be distinguished.
+Appendix~\suppref{sec:bracelet-source-formula-audit}, ``Notes on an older
+bracelet-ranking recurrence'', treats the older canonical-suffix
+interface and a separately defined language of listed properties.
+An exact residual-language repair resolves the two state-partition
+witnesses, but has exponentially many states in the prescribed
+suffix-first interface; this does not exclude aggregate counting or
+other variable orders. Under ordinary finite-word lexicographic order,
+the property-list language can both duplicate representatives and omit
+entire periodic classes. The appendix characterizes its canonical image
+and shows that a prefix-compatible test restores coverage while leaving
+duplicates. The source's unequal-length comparison does not specify the
+proper-prefix case, so this language analysis alone demonstrates no
+incorrect output of the published cell recurrence. These observations
+neither improve the sparse oracle's resource bounds nor separate it from
+all adaptations of the older method.
+
+The complete automaton construction also fits the older rank
+decomposition directly. If $N_{\ge v}$ counts necklace classes whose
+representative is at least $v$, and $M_{\ge v}$ counts those for which
+both the representative and its reversed-class representative are at
+least $v$, then the weak-right enclosure count is
+$E_*(v)=N_{\ge v}-M_{\ge v}$. The rotational part of our coupled
+automaton computes $M_{\ge v}$, and reflection fixed points give the
+palindromic term. This is a concrete realization of the classical
+decomposition, not a new orbit-counting principle. In particular, the
+corrected high-level decomposition is completely realized within the
+sparse bounds; the unrepaired object is the older anchored-cell
+recurrence as an independent implementation. This distinction prevents
+a circular comparison: using our computation of $M_{\ge v}$ is not
+an independent proof that the older anchored-cell recurrence is correct.

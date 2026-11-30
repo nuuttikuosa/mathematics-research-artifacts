@@ -1,0 +1,1135 @@
+%
+\subsection{Removing the exact-size leaf penalty by isolated-sink padding}
+\label{sec:de4-quadratic}
+
+The cubic delay in the vertex-reduction construction has two factors:
+a child query costs quadratic time, and a traversal restricted to
+vertices of the search tree at one target size can take a linear number
+of such queries between outputs.  For the unrestricted graph class the
+second factor can be removed.  This does not follow by accelerating only
+descent to a preferred leaf: failed sibling queries on ascent would
+still be expensive.  Instead, change which search objects are output.
+
+An \emph{isolated sink} is a vertex of indegree and outdegree zero.
+All degree caps in this proof dossier are supplied in normalized form as
+integers in $\{0,\ldots,n\}$, or as an explicit unbounded flag.  Thus
+they fit the stated word model.  If an interface instead accepts
+arbitrarily long binary encodings of caps, their input-reading cost
+must be added before this normalization.
+Let $\mathcal I_k$ be the isomorphism classes of simple directed graphs
+with loops allowed, excess $e_+=k$, and no isolated sinks.  The empty
+graph belongs to $\mathcal I_0$.  For a fixed target $n$, put
+\[
+ \Phi_n(H)=H\mathbin{\dot\cup}(n-|V(H)|)K_1^0,
+ \qquad H\in\mathcal I_k,\quad |V(H)|\le n,
+\]
+where $K_1^0$ is an isolated sink.  Removing all isolated sinks is an
+intrinsic operation, so $\Phi_n$ is a bijection onto the $n$-vertex
+exact-excess-$k$ isomorphism classes.  In particular, every search object
+of size at most $n$ is now an output, rather than merely an internal
+node on a path to one.
+
+Here and below, the preliminary parent refers to the sparse-graph
+reductions of Appendix~\ref{sec:vertex-reduction}, not to DPT's
+functional-digraph parent. Let $P$ be that canonical reduction parent: isolated
+sink deletion has first priority, and longest ordinary source-leaf
+chain deletion has the next priority.  All choices are made after
+canonical normalization.  For a nonterminal $H\in\mathcal I_k$, define
+\[
+ Q(H)=\operatorname{StripIsolatedSinks}(P(H)).
+\]
+The following observation makes this definition algorithmically useful.
+
+\begin{lemma}[The only two-step projection]
+\label{lem:de4-two-step}
+For isolate-free $H$, either $P(H)$ is isolate-free, or $P(H)$ has exactly
+one isolated sink and $H$ contains a separate two-vertex component
+$x\to y$ with $y$ a sink.  In the latter case the selected reduction
+deletes $x$, and the next original parent deletes the isolated $y$.
+Thus $Q$ is either one or two original parent steps, and is computable
+in $O_k(|V(H)|)$ time and working words.
+\end{lemma}
+\begin{proof}
+An isolated-loop deletion changes no other component.  Suppression
+preserves each surviving indegree and outdegree, including the case
+that a two-cycle becomes a loop.  Deleting an ordinary source leaf
+can isolate its target only if the target was a sink with precisely
+that incoming arc.  These two vertices then formed an entire component.
+Only this target can become isolated.
+
+The remaining sink deletion could isolate its predecessor only if
+that predecessor had indegree zero and outdegree one.  It would then
+itself be an ordinary source leaf, whose higher-priority deletion
+prevents this sink rule from being selected.  The sink deletion cannot
+otherwise create an isolate.  These cases exhaust the reduction list.
+When an isolate is created, its deletion is the next prioritized
+operation; the result is exactly the stripped graph up to isomorphism.
+Normalization, one reduction, and stripping all cost $O_k(|V(H)|)$.
+\end{proof}
+
+Every $Q$-edge decreases the vertex count by one or two.  The terminal
+classes are exactly the old terminal classes: an old nonterminal still
+has a $Q$-parent, and an old terminal has none.  In particular the
+finite root bound remains $4k$ for $k>0$, with the empty root at $k=0$.
+
+\begin{lemma}[Projected child selection]
+\label{lem:de4-child}
+A first, last, next, or previous child query for $Q$, restricted to
+children of size at most $n$, takes $O_k((m+1)^2)$ time and $O_k(m+1)$
+working words on an $m$-vertex parent.
+\end{lemma}
+\begin{proof}
+Try each original one-vertex inverse extension, retaining only
+isolate-free candidates within the size bound.  There are $O(m+k+1)$
+such trials.  In addition, try the one candidate
+$H\mathbin{\dot\cup}(x\to y)$ if $m+2\le n$.  Test every candidate
+$G$ by the complete-code equality $Q(G)\cong H$.
+
+If a $Q$-child is connected to its parent by one old reduction, the
+old complete inverse list contains a labelled realization.  If it is
+connected by two, Lemma~\ref{lem:de4-two-step} says that it is precisely
+the additional disjoint-path candidate.  It must still pass the parent
+test: an older, longer pendant chain may cause a different source leaf
+to be deleted.  There are no other projected inverse cases.
+
+Each construction, canonization, projected-parent computation, and
+code comparison costs $O_k(m+1)$.  Retain only the least accepted code
+strictly above a supplied bound for a next query; other directions
+use the corresponding extremum.  Equal codes cannot cause duplicates.
+A constant number of candidates and complete codes suffice, giving
+the asserted bounds without a child catalogue.
+\end{proof}
+
+The following lemma records Uno's established alternating-output
+method~\cite[Section~2, Theorem~1]{Uno2003}, with explicit parent/child
+query counts and accounting for the initial and final gaps. It applies
+here only after every visited state has been made an output.
+
+\begin{lemma}[Alternating traversal of an all-output forest]
+\label{lem:e4-alternating-all-output}
+Consider a finite rooted forest in which every visited node is an output.
+Suppose that a parent, a first child, and a next child after a supplied
+child key can be queried without retaining an ancestor stack. A depth-first
+traversal which outputs even-depth nodes on entry and odd-depth nodes on
+exit uses at most two parent queries and two child queries between
+successive outputs. The same bound applies before the first output and
+after the last output within a tree. Acquiring a new root is charged
+separately. Depth is the depth in this forest, including when its edges
+represent several steps of another forest.
+\end{lemma}
+\begin{proof}
+Immediately after an even-depth entry output, query its first child.
+If an odd-depth child exists, either its first child is an even-depth
+entry output, or the odd child is a leaf and is output on exit.
+If the initial query fails, ascend once to the odd-depth parent and
+ask for the next child: either the returned even-depth node is output
+on entry, or the odd parent is output on exit. A root with no child
+instead finishes its tree. These cases use at most two child queries
+and one parent query.
+
+Immediately after an odd-depth exit output, ascend to its even-depth
+parent and ask for the next child. If one exists, it is odd, and one
+first-child query reaches either an even-depth entry output or that
+odd node's exit output. If none exists, ascend once more and ask for
+the next child there: either an even-depth child is output on entry,
+or the odd-depth parent is output on exit. Reaching the root ends the
+tree earlier. These cases use at most two queries of either kind.
+
+A new root has depth zero and is output immediately on entry. Hence
+initialization and exhaustion obey the stated bounds, apart from the
+separately charged root enumeration and output materialization. Keep
+the departing child's canonical key while querying its parent, and
+toggle one parity bit on each forest edge. This requires only a
+constant number of node states and keys; changes to temporary vertex
+labels do not affect the next-child query.
+\end{proof}
+
+For the projected E4 forests, all retained roots supply an output at
+the target size. A transition may inspect many rejected root candidates,
+but the entire finite root scan costs
+$2^{O(k\log(k+1))}$ times a polynomial in $k+1$; charge this upper bound
+to any such transition, to initialization, and to exhaustion, including
+an empty output class. Combining the lemma with the quadratic projected
+child query and linear parent and materialization bounds gives the full
+delay claim. The lemma would not apply to a traversal outputting only
+target-level leaves while withholding its internal nodes.
+
+\begin{theorem}[Quadratic full delay for exact size and excess]
+\label{thm:de4-quadratic}
+For fixed $k\ge0$, all isomorphism classes of $n$-vertex simple directed
+graphs with loops and sinks allowed and $e_+=k$ can be listed with
+$O_k(n^2)$ full delay and $O_k(n)$ working words for $n\ge1$.
+A safe parameter factor remains $2^{O(k\log(k+1))}$.
+The statement concerns unrestricted, possibly disconnected graphs.
+\end{theorem}
+\begin{proof}
+Use the original streaming finite root search, discarding roots larger
+than $n$.  On each root, traverse the $Q$-tree truncated at size $n$,
+outputting a node on entry at even depth and on exit at odd depth.
+Every visited node is output.  Lemma~\ref{lem:e4-alternating-all-output} therefore gives a constant
+number of parent/child queries between
+successive outputs, including first entry and final exit of a tree.
+Each such query has the bounds of Lemmas~\ref{lem:de4-two-step}
+and~\ref{lem:de4-child}.
+
+Maintain one depth-parity bit and toggle it on every actual $Q$-edge.
+The formula $|V(H)|-|V(\text{root})|\bmod2$ is \emph{not} correct:
+the edge from the two-vertex directed path to the empty graph decreases
+size by two but changes projected depth by one.  Keeping the parity
+bit avoids recomputing the projected depth.  After ascent, the departed
+child's complete code resumes sibling search on the canonical parent;
+no ancestor stack or permanent label correspondence is needed.
+
+At each core output form $\Phi_n(H)$, or its canonical representative,
+in $O_k(n)$ time and words.  The padding bijection proves both completeness
+and uniqueness.  Each retained root supplies at least its own padded
+output, even if it has no child below the size cap.  Consequently no
+prolongability hypothesis is needed in this traversal.  The entire
+finite root scan costs $2^{O(k\log(k+1))}$, which also bounds any gap
+between root blocks.  Initialization and exhaustion have the same
+bound as ordinary gaps.  Constantly many codes, graphs, and temporary
+buffers of size at most $n$, plus parameter-only root-search state,
+give $O_k(n)$ words.  The empty target is handled separately.
+\end{proof}
+
+\begin{corollary}[Uniform degree upper bounds]
+\label{cor:de4-degree-caps}
+The same quadratic-delay and linear-word bounds hold if, in addition,
+every vertex must have indegree at most $\Delta$ and outdegree at most
+$D$, for specified nonnegative integer bounds $\Delta,D$.
+\end{corollary}
+\begin{proof}
+All original reductions weakly decrease both degrees at every surviving
+vertex, except suppression, which preserves them exactly.  Thus the
+restricted class is closed under $P$ and $Q$.  Removing or adding
+isolated sinks preserves both bounds, so the same padding bijection
+holds.  Filter the finite roots and the $O(m)$ local extension trials
+by these two bounds in $O(m)$ time per trial.  Every visited restricted
+core itself gives an output, so no extension-existence argument is
+needed, including for zero degree bounds.  The query and full-delay
+analysis is unchanged.
+\end{proof}
+
+\paragraph{What is inherited and what changes.}
+Canonical normalization, transport of inverse extensions through an
+isomorphism, extremal-code duplicate suppression, and alternating
+reverse search are standard ingredients.  The new work in this
+derivation is the isolated-sink padding bijection together with the
+complete two-step projection lemma; these replace the original
+exact-size leaf traversal.  This is a mathematical improvement of the
+examined construction, not a claim of historical priority over all
+graph generators.  It does not give the same bound for connected
+graphs: padding with isolated vertices destroys their connectedness.
+
+\subsection{Loopless graphs and cap-preserving connected prolongation}
+\label{sec:de4-loopless}
+
+The original reductions preserve both indegree and outdegree upper
+bounds.  They do not preserve looplessness: suppressing a directed
+two-cycle creates a loop.  Simply forbidding this suppression is
+insufficient for unrestricted generation, because an arbitrary disjoint
+union of directed two-cycles would become an unbounded family of
+zero-excess roots.  We instead forbid suppressions with equal surviving
+endpoints, and add deletion of an isolated directed two-cycle as a
+two-vertex reduction.  In connected generation a whole two-cycle is
+terminal, rather than being deleted.  The other rules are unchanged.
+
+In the ordinary parent, the new component rule occupies the position
+of isolated-loop deletion: after isolated-sink and longest-source-leaf
+deletion, and before the remaining sink and suppression rules.  Among
+several isolated two-cycles, choose the least unordered vertex pair in
+the canonical representative.  The longest-ordinary-chain parent
+introduced below explicitly promotes suppression ahead of the remaining
+component rules, including this one.  Deleting an isolated two-cycle
+creates no isolated sink elsewhere, so the two-step projection argument
+is unchanged.
+
+\begin{lemma}[A sharp loopless kernel bound]
+\label{lem:de4-loopless-kernel}
+An unrestricted loopless graph irreducible under these modified rules
+has at most $5k$ vertices, where $k=e_+(G)$.  For connected generation
+the additional zero-excess terminal graphs are the singleton sink and
+the directed two-cycle.  For $k>0$ the same $5k$ bound applies.
+For every $k\ge1$ the unrestricted bound is attained.
+\end{lemma}
+\begin{proof}
+As before, let $B$ be the branch vertices, $b=|B|$, let $S$ be the
+sinks, $s=|S|$, let $Z$ be the indegree-zero vertices, $z=|Z|$, and put
+\[
+ H=\{v:d^-(v)\ge2\},\qquad
+ I=\sum_{v\in H}(d^-(v)-1).
+\]
+Irreducibility gives $Z\subseteq B$, and degree summation gives
+$I-z=k-s$.  Also $b\le k$ and $|H|\le I$.
+
+Every remaining vertex lies in
+$D=V\setminus(B\cup H\cup S)$ and has indegree and outdegree one.
+Write its incident path as $p\to v\to w$.  Its suppression is blocked
+either by $p\ne w$ and an existing $p\to w$ (type $D_1$), or by
+$p=w$ (type $D_2$).  There is no other reason for this ordinary vertex
+to remain.  Type $D_1$ forces $p\in B$ and $w\in H$.
+
+For $w\in H$ let $t_w$ count type-$D_1$ vertices whose target is $w$,
+and let $c_w$ count type-$D_2$ vertices mutually adjacent to $w$.
+If $t_w>0$, $w$ receives the $t_w+c_w$ distinct ordinary incoming arcs
+and at least one further incoming arc from a branch predecessor.
+Thus $t_w+c_w\le d^-(w)-1$.  If $t_w=0$ and $c_w<d^-(w)$, the same
+inequality holds.  The only remaining case is $t_w=0$ and
+$c_w=d^-(w)$.  Here $w$ sends an arc to each of these $c_w\ge2$
+mutual neighbours, so $w\in B\cap H$.  Allowing one unit of slack
+at such a vertex gives
+\[
+ \sum_{w\in H}(t_w+c_w)\le I+|B\cap H|.
+\]
+A type-$D_2$ target outside $H$ has indegree one.  If it also had
+outdegree one, it and its neighbour would form an isolated directed
+two-cycle, contrary to irreducibility.  It therefore belongs to
+$B\setminus(Z\cup H)$.  Its indegree permits only one such mutual
+neighbour.  Consequently
+\[
+ |D|\le I+|B\cap H|+b-z-|B\cap H|
+      =I+b-z=k-s+b.
+\]
+Even allowing overlap among $B,H,S$ in the upper bound, we obtain
+\[
+ |V|\le b+|H|+s+|D|
+       \le 2I+2b+s-z
+       =2k+2b+z-s\le5k.
+\]
+The connected zero-excess exceptions follow directly: a nontrivial
+tree reduces to a singleton sink, and a directed cycle reduces to a
+two-cycle, while the ordinary argument applies to every other
+nonterminal graph.
+
+For sharpness at $k=1$, take vertices $p,u,a,b,v$ and arcs
+\[
+ p\to u,\quad p\to a,\quad u\to a,\quad
+ a\to b,\quad b\to v,\quad v\to b.
+\]
+The vertex $u$ has a transitive collision, $v$ lies on a forbidden
+two-cycle suppression, and $a,b$ have indegree two.  There is no
+applicable reduction.  Disjoint unions of $k$ copies give equality.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{.48\textwidth}\centering
+\begin{tikzpicture}[scale=.8,>=Stealth,every node/.style={circle,draw,inner sep=2pt}]
+\node (p) at (0,0) {$p$}; \node (u) at (1,1) {$u$};
+\node (a) at (2,0) {$a$}; \node (b) at (3,0) {$b$};
+\node (v) at (4,0) {$v$};
+\draw[->] (p)--(u); \draw[->] (p)--(a); \draw[->] (u)--(a);
+\draw[->] (a)--(b); \draw[->] (b) to[bend left=23] (v);
+\draw[->] (v) to[bend left=23] (b);
+\end{tikzpicture}\\[1mm]
+Transitive collision and a two-cycle
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}\centering
+\begin{tikzpicture}[scale=.8,>=Stealth,every node/.style={circle,draw,inner sep=2pt}]
+\node (p) at (0,0) {$p$}; \node (a) at (1.3,1) {$a$};
+\node (u) at (2.8,1) {$u$}; \node (b) at (1.3,-1) {$b$};
+\node (v) at (2.8,-1) {$v$};
+\draw[->] (p)--(a); \draw[->] (p)--(b);
+\draw[->] (a) to[bend left=23] (u);
+\draw[->] (u) to[bend left=23] (a);
+\draw[->] (b) to[bend left=23] (v);
+\draw[->] (v) to[bend left=23] (b);
+\end{tikzpicture}\\[1mm]
+Two two-cycles fed by one source
+\end{minipage}
+\caption{The two five-vertex terminal gadgets at $k=1$. Both have six
+arcs. The degree pairs $(d^-,d^+)$ are $(0,2)$ at $p$, $(2,1)$ at
+$a,b$, and $(1,1)$ at $u,v$. Suppression at an ordinary vertex is
+blocked by a duplicate arc or by the prohibition on creating a loop.}
+\label{fig:five-k-gadgets}
+\end{figure}
+
+\begin{proposition}[Equality cases for the loopless kernel]
+\label{prop:de4-loopless-equality}
+For $k\ge1$, a loopless irreducible graph with $5k$ vertices and
+excess $k$ is a disjoint union of $k$ five-vertex components of the
+following two types:
+\begin{enumerate}
+\item the transitive triangle feeding a two-cycle displayed in the
+      sharpness proof;
+\item a branch source pointing to two separate two-cycles:
+      $p\to a$, $p\to b$, $a\to u$, $u\to a$, $b\to v$, $v\to b$.
+\end{enumerate}
+Consequently there are exactly $k+1$ unrestricted equality classes.
+A connected equality case exists only for $k=1$, when there are two.
+\end{proposition}
+\begin{proof}
+Equality in the kernel inequalities forces $b=z=k$, $s=0$,
+$|H|=I=2k$, and $|D|=2k$.  Thus every branch vertex is a source
+of outdegree two, every vertex of $H$ has indegree two and outdegree
+one, and all other vertices have degree pair $(1,1)$.
+There is no type-$D_2$ target outside $H$, since such a target would
+be a branch vertex of positive indegree.
+
+At a vertex $w\in H$, outdegree one implies $c_w\le1$.
+The inequality $t_w+c_w\le1$ is an equality at every one of the
+$2k$ vertices of $H$, because their sum counts all $2k$ ordinary
+vertices.  Hence each $H$-vertex has exactly one of two forms.
+Either $t_w=1,c_w=0$, and its two incoming arcs are from one
+transitive-collision vertex and its branch predecessor; or
+$t_w=0,c_w=1$, and it is paired with an ordinary vertex in a two-cycle,
+with exactly one further incoming arc available.
+
+A branch vertex having an outgoing neighbour of type $D_1$ must
+use its other outgoing arc for that neighbour's target in $H$.
+Those two arcs fill the target's indegree, so different branch
+vertices cannot share it.  The target's one outgoing arc must go
+to a two-cycle vertex of $H$: branch vertices have indegree zero,
+ordinary vertices already have their unique predecessors, and all
+transitive-collision targets have both incoming arcs filled.
+This gives exactly the first five-vertex component.
+
+A branch vertex with no outgoing neighbour of type $D_1$ must point
+to two distinct two-cycle vertices of $H$.  The same filled-indegree
+argument excludes every other target type.  These arcs fill the
+remaining incoming slot of each two-cycle vertex, giving exactly
+the second five-vertex component.  All vertices in either component
+have their incident arcs accounted for, so no additional connections
+between the components are possible.  There is one branch vertex
+per component.  Choosing how many of the $k$ components have the
+first type gives the $k+1$ classes; the two component types are
+distinguished intrinsically by the transitive triangle.
+\end{proof}
+
+The inverse list gains only the operation of adding a separate directed
+two-cycle.  It still contains $O(m+k+1)$ trials.  The two-step isolate
+projection remains valid: the extra reduction removes a whole component
+and cannot create an isolated sink.  Filtering the local trials by
+looplessness and degree caps preserves the query bounds.
+
+\begin{corollary}[Loopless exact-size listing]
+\label{cor:de4-loopless-quadratic}
+Theorem~\ref{thm:de4-quadratic} and
+Corollary~\ref{cor:de4-degree-caps} also hold for loopless simple
+directed graphs.  The finite root search uses the bound $5k$ and
+still has parameter cost $2^{O(k\log(k+1))}$.
+\end{corollary}
+\begin{proof}
+Use the modified reductions, their projected isolate-free parent,
+and the additional isolated-two-cycle inverse.  A projected parent
+still lowers size by one or two.  Every truncated search node is an
+output after isolated-sink padding.  Thus the alternating traversal
+and the maintained projected-depth parity apply without any extension
+existence assumption.  At most $6k$ arcs occur in a $5k$-vertex root,
+so enumerating its possible labelled sparse arc sets has the stated
+parameter bound.  All reductions preserve the degree caps.
+\end{proof}
+
+\subsubsection{A different priority repairs connected extension under caps}
+
+For connected graphs isolated-sink padding is unavailable.  We retain
+the exact-size traversal, but can make its prolongability lemma work
+simultaneously with upper bounds on both directed degrees and with
+optional looplessness.
+
+An \emph{ordinary chain} is a maximal path of vertices having indegree
+and outdegree one, with its nonordinary endpoints omitted.  The two
+endpoints may be the same exceptional vertex.  If all vertices of a
+component are ordinary, regard the whole directed cycle as one cyclic
+chain.  Distinct chains have disjoint ordinary vertices and all chains
+can be found in linear time by starting after nonordinary vertices,
+then scanning the remaining pure cycles.
+
+Modify the parent priority as follows.  Keep isolated-sink deletion
+first, and the longest ordinary source-leaf chain next.  After these,
+choose a suppressible ordinary vertex lying on a longest ordinary
+chain among chains containing a permitted suppression.  Break ties
+by the labels of the canonical representative.  Only then use the
+remaining isolated-component and sink rules.  This changes choices,
+not applicability, so the preceding kernel bounds remain valid.
+
+\begin{lemma}[Connected cap-preserving prolongation]
+\label{lem:de4-capped-prolongation}
+Assume $\Delta,D\ge1$.  Every nonempty weakly connected graph in the
+modified parent forest, with indegree at most $\Delta$ and outdegree
+at most $D$, has a connected child satisfying both caps and the same
+loop convention.  Its size increases by exactly one and its excess
+is unchanged.
+\end{lemma}
+\begin{proof}
+If an ordinary source leaf exists, prepend a new leaf to a longest
+pendant chain, as in the original prolongability proof.  The old
+source's indegree changes from zero to one; every other old degree is
+unchanged.  The resulting chain is the unique longest source-leaf
+chain, and the prioritized parent deletes the new leaf.
+
+Suppose no ordinary source leaf exists.  If there is an arc, subdivide
+an arc of a longest ordinary chain, allowing even a chain whose single
+vertex currently has a blocked suppression.  If there is no ordinary
+chain, subdivide any arc.  Degrees of old vertices are unchanged and
+the new vertex has indegree and outdegree one.  No ordinary source
+leaf is created.  A former longest chain of length $L$ is now the
+unique longest chain of length $L+1$, with all other chain lengths
+unchanged.  If no chain existed, the new chain of length one is unique.
+
+Every vertex on a noncyclic chain of length at least two can be
+suppressed: an internal ordinary vertex cannot be the target of an
+additional shortcut arc, and the surviving endpoints of such a
+suppression are distinct.  The analogous statement holds for a pure
+cycle of length at least three; a two-cycle is also suppressible when
+loops are allowed.  A newly created one-vertex chain obtained by
+subdividing an existing arc is suppressible because that original
+arc has been removed.  In the loopless case its endpoints were distinct.
+Thus the new longest chain contains permitted suppressions.
+
+Contracting any one of its ordinary vertices simply shortens the
+same unmarked path or cycle by one and yields a graph isomorphic to
+the original.  Therefore the parent's tie-breaking within this chain
+does not matter: its chosen suppression returns the original class.
+This also handles subdividing a singleton loop when loops are allowed,
+or a terminal directed two-cycle when loops are forbidden.
+
+The only connected graph with no arc is the singleton sink.  Adding
+an ordinary source leaf gives its child directly.  Every construction
+preserves weak connectedness and exact excess and satisfies both
+positive degree caps.
+\end{proof}
+
+\begin{corollary}[Connected exact excess with degree caps and loop convention]
+\label{cor:de4-connected-caps}
+For fixed $k$, exact-$n$, exact-$e_+=k$, weakly connected simple directed
+graphs can be generated with $O_k(n^3)$ full delay and $O_k(n)$ words
+under simultaneous uniform upper bounds on indegree and outdegree,
+with loops either allowed or forbidden.  The parameter factor may
+again be $2^{O(k\log(k+1))}$.
+\end{corollary}
+\begin{proof}
+The modified parent preserves all requirements.  Its finite roots
+obey the $4k$ or $5k$ bound, with the stated zero-excess terminals.
+For positive caps, Lemma~\ref{lem:de4-capped-prolongation} guarantees
+that every smaller visited node reaches the target size.  The
+complete filtered inverse list has $O(n)$ candidates, a child query
+costs $O_k(n^2)$, and the original stackless exact-size traversal has
+at most $O(n)$ queries per gap.  If either cap is zero, the only
+nonempty connected admissible graph is the singleton sink; handle
+this directly, including empty target classes.  This covers the
+otherwise invalid use of a prolongation lemma at a zero cap.
+\end{proof}
+
+\paragraph{Scope of the improvements.}
+The quadratic improvement so far is proved for possibly disconnected
+graphs, including degree caps and the loopless case.  The intermediate
+connected construction with simultaneous degree caps retains cubic
+delay.  The next section improves the connected case without an
+indegree cap; Theorem~\ref{thm:de4-both-caps-quadratic} subsequently
+extends that improvement to both caps.
+Exact degree sequences, an exact number of components, and minimum
+degree bounds are not covered: the padding bijection and reduction
+closure need not preserve them.
+
+\subsection{Quadratic connected delay by contracting preferred extension rays}
+\label{sec:de4-connected-rays}
+
+There is no connected analogue of adding isolated sinks.  There is,
+however, a canonical extension that is always undone by the original
+parent.  Contracting chains of this preferred extension again makes
+every search node an output.  The central issue is to find children
+of the contracted tree without scanning a quadratic number of raw
+extensions.  A classification of children beyond the first two
+extension steps supplies the required bound.
+
+Use either the original connected parent when loops are allowed, or
+the connected loopless parent above.  Both prioritize a source leaf
+on a longest pendant chain and have a linear parameterized-time
+canonical parent operation.  Normalize $H$ before defining $E(H)$.
+If $H$ has an ordinary source leaf, prepend one new leaf to the
+smallest-labelled leaf on a longest pendant chain.  Otherwise add a
+new source pointing to vertex $0$ of the canonical representative.
+Normalize the resulting graph.  The new source chain is uniquely
+longest in the first case and the only source chain in the second.
+Therefore
+\[
+                         P(E(H))=H
+\]
+on isomorphism classes.  This identity is independent of temporary
+vertex labels.  The extension preserves excess, connectedness,
+looplessness when required, and every positive outdegree upper bound.
+It need not preserve an indegree upper bound.
+
+Call a graph $G$ a \emph{base} if $P(G)$ is undefined or
+$G\ne E(P(G))$.  The preferred edges $H\to E(H)$ partition the
+parent forest into disjoint infinite rays.  They cannot merge, because
+the displayed identity makes $E$ injective on isomorphism classes.
+Repeated preferred-parent stripping reaches a unique base, denoted
+$\operatorname{Base}(G)$.  For a fixed target $n$,
+\[
+ B\longmapsto E^{\,n-|V(B)|}(B),\qquad |V(B)|\le n,
+\]
+is consequently a bijection from the admissible bases to the
+connected $n$-vertex classes.  Define the parent of a nonterminal
+base by $Q(G)=\operatorname{Base}(P(G))$.  It decreases size and has
+exactly the original terminal roots.
+
+\begin{lemma}[Batched preferred-parent stripping]
+\label{lem:de4-ray-base}
+The maps $\operatorname{Base}(G)$ and $Q(G)$ can be computed in
+$O_k(|V(G)|)$ time and words.
+\end{lemma}
+\begin{proof}
+List all pendant source chains in linear total time.  Every $E$-image
+has a unique longest source chain.  Thus a graph with no such chain,
+or with a tie for the maximum length, is already a base.
+
+Otherwise let $L$ be its unique maximum length and $S$ the second
+largest length, with $S=0$ if there is only one source chain.  Whenever
+$L\ge S+2$, the parent deletes the tip of this unique chain.  Its
+remaining length $L-1>S$ is still uniquely largest, so $E$ restores
+the original graph.  All these preferred parent edges can be
+contracted at once: delete a prefix of the chain until its length
+is $\max(S+1,1)$, then canonize once.
+
+For the remaining graph $G'$, perform one test of
+$G'=E(P(G'))$.  If it fails, $G'$ is a base.  If it succeeds, $P(G')$
+is already a base.  Indeed, if $S\ge1$ the deletion shortens a chain
+of length $S+1\ge2$ to $S$, producing a tie for longest.  If $S=0$,
+the graph has just one source chain, of length one.  Its deletion
+creates no ordinary source leaf: its successor was not a $(1,1)$
+vertex, and if that successor has outdegree one then its old indegree
+was at least two, so its new indegree is still positive.  All other
+vertices keep their indegrees.  The parent is therefore source-free.
+
+The batched deletion, degree scans, and constant number of canonical
+tests all have linear parameterized cost.  Composing this map with
+one ordinary parent computes $Q$ with the same bounds.
+\end{proof}
+
+\begin{lemma}[The only late nonpreferred child]
+\label{lem:de4-late-ray-child}
+Let $H$ have a unique longest pendant source chain
+\[
+ v_0\to v_1\to\cdots\to v_{L-1}\to w,
+\]
+where $L\ge S+2$ and every other source chain has length at most $S$.
+Every original-parent child of $H$ is isomorphic either to $E(H)$ or
+to the single fork candidate $H+(x\to v_1)$.  The latter candidate
+still has to pass the canonical parent test.
+\end{lemma}
+\begin{proof}
+Here $L\ge2$.  The complete connected inverse list has three types.
+
+First add a new ordinary source $x\to u$.  If $u=v_0$, this is the
+preferred extension.  If $u=v_j$ with $1\le j<L$, the old source
+chain now stops after $j$ vertices and the new source chain has
+length one.  For $j>1$, any selected longest source chain has length
+at least two.  Its tip deletion cannot change its far endpoint;
+all source chains in the parent have length less than $L$.  That
+parent is not isomorphic to $H$.  For $j=1$ we have precisely the
+listed fork.  This is the important exception: deleting a length-one
+fork arm can join the surviving arm onto the long suffix.
+
+If $u$ is outside the displayed chain, its length $L$ is unchanged.
+The new source chain has length at most $S+1$ if it extends another
+source chain, and otherwise has length one.  An extra incoming arc
+to a non-source ordinary vertex cuts its old chain rather than
+extending it.  Thus the old length-$L$ chain remains uniquely longest.
+Its mandatory tip deletion shortens it to $L-1$ without changing its
+endpoint.  Every other source chain has length at most
+$S+1\le L-1$, so the parent again cannot be $H$.  This includes
+attaching the new source to $w$.
+
+Second, extend an existing sink $u$ by $u\to x$, where $x$ is a new
+sink.  If $u$ ends the displayed chain and has indegree one, that
+chain together with $u$ is the whole connected graph, a directed
+path.  Extending either end gives the class $E(H)$.  Extending any
+other indegree-one sink increases another source-chain length by at
+most one, or affects no source chain.  An indegree-at-least-two sink
+remains nonordinary.  In all other cases the old chain is still
+uniquely longest and its deletion leaves maximum source-chain length
+less than $L$.
+
+Third, subdivide an existing arc.  All old indegrees and outdegrees
+are unchanged.  If the arc lies on the displayed source chain,
+including its final arc into $w$, this inserts one indistinguishable
+ordinary vertex and gives the class $E(H)$.  Otherwise it increases
+another source-chain length by at most one, or affects none.  The
+unique maximum is again selected and shortened, excluding $H$ as
+parent.  These arguments use the maximum source-chain length as an
+isomorphism invariant, so they do not assume that normalization keeps
+any labels fixed.  The three cases exhaust the inverse list.
+\end{proof}
+
+For example, a loop with a long incoming chain has no second source
+chain.  At every late extension level the fork at the second chain
+vertex is a possible nonpreferred child.  Thus one cannot simply
+skip all late levels; the lemma reduces each such level to one
+candidate, not to zero candidates.
+
+\begin{lemma}[Acceptance of the late fork]
+\label{lem:de4-late-fork-acceptance}
+Under the hypotheses of Lemma~\ref{lem:de4-late-ray-child}, let $S$
+now denote the \emph{actual} maximum length of the other source chains,
+with $S=0$ if there are none, and put $G=H+(x\to v_1)$.
+If $S\ge2$, no longest-source-leaf choice returns $H$.
+If $S=0$, every such choice returns $H$.
+If $S=1$, deleting $x$ or $v_0$ returns $H$, while deleting another
+tied source may or may not do so.  Thus some longest-source choice
+returns $H$ exactly when $S\le1$; for a fixed canonical parent the
+$S=1$ case still requires its parent test.
+
+With positive degree caps, this classification applies only to
+admissible candidates.  Provided $H$ satisfies the caps, the fork is
+degree-admissible exactly when the indegree cap satisfies $\Delta\ge2$.
+It preserves every positive outdegree cap and either loop convention.
+\end{lemma}
+\begin{proof}
+The new arc raises the indegree of $v_1$ from one to two.  Hence the
+chains starting at $v_0$ and $x$ both have length one.  All other source
+chains are unchanged: they cannot pass through $v_1$, whose original
+unique predecessor lies on the displayed chain.
+
+When $S\ge2$, deleting a selected length-$S$ chain's tip shortens it
+to $S-1$ without changing its far endpoint.  Every surviving source
+chain therefore has length at most $S<L$, excluding isomorphism to
+$H$.  When $S=0$, the only ordinary source leaves are $x$ and $v_0$,
+and either deletion returns $H$, literally or after renaming the surviving arm.
+Those same choices are tied for longest when $S=1$.  Deleting another
+length-one source can turn its successor into an ordinary vertex and
+join previously separate path segments, so its outcome cannot be
+excluded using source-chain lengths alone.  Finally, only $v_1$ changes
+its old degree, and the new vertex has degrees $(0,1)$, proving the
+cap statement.
+\end{proof}
+
+\paragraph{A tie need not change the parent class.}
+Write $H(L,S)$ for a looped root with incoming paths of lengths
+$L\ge S\ge0$, where a zero-length path is absent.  The accepting
+choices among longest source leaves number $2/2$ for $H(3,0)$,
+$2/3$ for $H(3,1)$, and $0/1$ for
+each of $H(4,2)$ and $H(5,2)$.  These examples do not imply that $S=1$
+always makes the outcome depend on the tie choice.  For a counterexample
+to that inference, let a looped root $r$ receive
+\[
+ a_0\to a_1\to a_2\to r,
+ \qquad b_0\to z,\quad c_0\to z,\quad z\to t\to r.
+\]
+Its source-chain lengths are $3,1,1$, satisfying the late-child
+hypotheses.  Adding $x\to a_1$ creates two identical Y-shaped branches
+at $r$.  Deleting any of their four source leaves gives the original
+graph up to isomorphism.  The existing parent canonizer and its tie rule
+remain fixed throughout; changing them can change the E4 search forest
+and generation order, not its output set or bounds.  This does not
+alter the separately prescribed E6 numerical index.  The classification
+permits immediate rejection for $S\ge2$, but by itself gives no
+linear-delay improvement.
+
+\begin{lemma}[Quadratic child queries in the base forest]
+\label{lem:de4-ray-child-query}
+First, next, last and previous child queries for $Q$, truncated at
+target size $n$, take $O_k(n^2)$ time and $O_k(n)$ words.
+\end{lemma}
+\begin{proof}
+For a base $B$ write $H_t=E^t(B)$.  A $Q$-child $G$ satisfies
+$P(G)=H_t$ for one $t$ and is not $E(H_t)$.  Conversely every such
+nonpreferred original child is a base and a $Q$-child of $B$.
+Only levels with $|V(H_t)|+1\le n$ need to be considered.
+
+At $t=0,1$ scan the complete $O(n+k)$ inverse list.  From $t=2$
+onward, the selected source chain is uniquely longest by at least
+two: two insertions suffice whether $B$ originally had source leaves
+or none.  Lemma~\ref{lem:de4-late-ray-child} therefore leaves only
+one fork candidate at each of these at most $n$ later levels.
+Test $P(G)=H_t$ and reject $G=E(H_t)$.
+
+Order macrochildren by their size followed by their complete canonical
+code.  Retain only the accepted extremum beyond the supplied bound;
+duplicate raw realizations need no stored catalogue.  The first two
+levels cost $O_k(n^2)$.  Each subsequent level has a constant number
+of $O_k(n)$ operations, including constructing and canonizing
+$H_{t+1}$, so all subsequent levels also cost $O_k(n^2)$.
+Only constantly many graphs and codes are retained.
+\end{proof}
+
+\begin{theorem}[Quadratic full delay for connected exact excess]
+\label{thm:de4-connected-quadratic}
+For fixed $k\ge0$, connected $n$-vertex simple directed graphs with
+exact branching excess $k$ can be listed with $O_k(n^2)$ full delay
+and $O_k(n)$ working words.  Loops may be allowed or forbidden, and
+an optional uniform outdegree upper bound may be imposed.  The word
+model is $\Theta(\log(n+2))$ bits per word, with parameter-sized
+colour masks charged as multiword values.  A safe parameter factor
+is $2^{O(k\log(k+1))}$, including the finite root search.
+\end{theorem}
+\begin{proof}
+Traverse the base forest truncated at size $n$, outputting on entry
+at even depth and on exit at odd depth.  Maintain its depth-parity
+bit: neither graph size nor the old parent depth gives this parity
+when preferred edges have been contracted.  Each advance makes at
+most two child queries and two parent queries.  All visited base
+nodes are outputs, so Lemmas~\ref{lem:de4-ray-base} and
+\ref{lem:de4-ray-child-query} give quadratic full delay without
+an ancestor stack.
+
+To produce the corresponding $n$-vertex output, choose the same first
+attachment site as $E$ on the canonical base and prepend all required
+vertices in one path, then canonize once.  After the first insertion
+the unique longest chain forces every subsequent preferred extension,
+so this $O_k(n)$ construction is isomorphic to the literal repeated
+extension.  The preferred-ray bijection proves completeness and
+uniqueness.  The base and the temporary full output, together with
+constant query buffers, use $O_k(n)$ words.
+
+Use the original finite root scan when loops are allowed, or the
+$5k$ loopless root scan and its zero-excess terminals.  Every retained
+root itself gives a padded output.  Root transitions, initialization,
+and exhaustion cost at most the full parameter-only scan plus a
+quadratic query bound, hence satisfy the stated full delay.
+
+The loopless parent preserves the same source-leaf priority and has
+the same three connected inverse types, so all ray lemmas apply
+unchanged.  The extension also preserves any outdegree cap $D\ge1$;
+filter roots and trial extensions by that cap.  If $D=0$, the only
+nonempty connected graph is the singleton sink, which is handled
+directly.  No indegree-cap statement follows from this construction:
+the source-free attachment site may already have its maximum permitted
+indegree.  The separately modified preferred extension in
+Section~\ref{sec:de4-capped-rays} addresses this obstruction.
+\end{proof}
+
+\subsection{Two kinds of preferred rays for simultaneous degree caps}
+\label{sec:de4-capped-rays}
+
+The source-ray construction can be completed for indegree caps, but
+the preferred extension must change when no vertex has spare incoming
+capacity.  Fix caps $\Delta,D\ge1$, and use the longest-ordinary-chain
+parent of Section~\ref{sec:de4-loopless}.  All graphs considered below
+are connected and satisfy both caps.  Canonical normalization precedes
+every selection.
+
+There are two cases for the preferred extension $E$.
+\begin{enumerate}
+\item If $\Delta=1$ and every vertex has indegree one, choose a longest
+      ordinary chain and subdivide an arc on it.  If no ordinary chain
+      exists, subdivide the first arc.  Ties between chains and arcs are
+      resolved by the canonical representative.
+\item In all other cases, extend a longest pendant source chain if
+      one exists.  If none exists but some vertex has indegree below
+      $\Delta$, add a new source pointing to the first such vertex.
+      If every indegree equals $\Delta$, subdivide the first arc instead.
+\end{enumerate}
+Call the first case the \emph{ordinary-chain case} and the second the
+\emph{source-chain case}.  These names specify which length statistic
+controls the preferred ray; they do not change the graph class.
+
+\begin{lemma}[The capped preferred extension]
+\label{lem:de4-capped-preferred}
+The extension $E$ preserves exact excess, connectedness, both positive
+degree caps, and the chosen loop convention.  It satisfies $P(E(H))=H$.
+For $\Delta=1$, the ordinary-chain and source-chain cases are each
+closed under the parent operation.
+\end{lemma}
+\begin{proof}
+Subdivision preserves every old degree and gives the new vertex
+indegree and outdegree one.  Prepending to an ordinary source changes
+its indegree from zero to one.  The remaining source attachment uses
+a vertex whose incoming capacity is explicitly checked.  These
+operations preserve connectedness and excess and create no loop.
+
+The source-chain choices are undone by the prioritized longest-source
+deletion, exactly as before.  In the ordinary-chain case the selected
+chain becomes uniquely longest.  A new one-vertex chain obtained by
+subdividing an arc is suppressible, and a longer chain is suppressible
+by the argument of Lemma~\ref{lem:de4-capped-prolongation}.  Its chosen
+contraction returns $H$ up to isomorphism.
+
+In the final source-chain subcase, every old indegree equals
+$\Delta\ge2$.  In particular there is no old ordinary vertex.
+Subdivision creates the only ordinary chain, of length one, and the
+parent contracts it.  It also creates a vertex of indegree one with
+spare incoming capacity.  Thus this preliminary subdivision cannot
+be repeated at the next extension: the next step attaches a source.
+For reference, saturation implies
+\[
+ k=|E|-|V|+s=(\Delta-1)|V|+s\ge |V|,
+\]
+so the completely saturated subcase is also parameter-bounded, though
+no catalogue of such exceptions is needed by the algorithm.
+
+When $\Delta=1$, write $z$ for the number of indegree-zero vertices.
+Then $|E|=|V|-z$, while weak connectedness gives $|E|\ge|V|-1$.
+Hence $z\in\{0,1\}$.  If $z=0$ every indegree is one; no source-leaf
+reduction is possible, and all remaining connected reductions preserve
+the indegrees of surviving vertices.  The ordinary-chain case is
+therefore parent-closed.  If $z=1$, equality $|E|=|V|-1$ implies an
+underlying tree with arcs directed away from its unique indegree-zero
+root.  The reductions preserve this property.  Its source-free
+attachment uses that unique root and stays in the source-chain case.
+\end{proof}
+
+Define bases and the contracted parent $Q=\operatorname{Base}\circ P$
+using this new $E$.  The identity $P\circ E=\mathrm{id}$ gives the
+same disjoint-ray decomposition and target-size padding bijection.
+We record the two additional algorithmic details rather than assuming
+that the preceding source-only proof applies unchanged.
+
+\begin{lemma}[Linear base selection with caps]
+\label{lem:de4-capped-base}
+The capped base map is computable in $O_k(n)$ time and words.
+\end{lemma}
+\begin{proof}
+In the source-chain case, perform the same batched removal of a
+unique longest source chain until its length is at most one larger
+than the second maximum.  A graph with a tie is a base, since a
+source-bearing $E$-image has a unique maximum.  After the batch, at
+most two additional preferred-parent edges remain.  The first may
+remove the sole length-one source and reach a source-free graph.
+The second may undo the preliminary subdivision of a fully saturated
+graph.  No third such edge is possible: a source-free $E$-image can
+arise only from that subdivision, its parent is fully saturated,
+and a fully saturated graph is itself not an $E$-image.  Source
+attachment creates an indegree-zero vertex and subdivision creates
+a vertex of indegree one, both incompatible with full saturation at
+$\Delta\ge2$.  A constant number of full equality tests therefore
+finishes the base selection.
+
+In the ordinary-chain case, list the maximal ordinary chains.
+A graph with none, or with a tie for longest, is a base, since every
+$E$-image has a unique longest ordinary chain.  If the whole graph
+is a directed cycle, return the singleton loop when loops are allowed,
+or the directed two-cycle when they are forbidden.  These are the
+minimum admissible cycles on that ray.
+
+Otherwise let $L$ be the unique longest ordinary-chain length and
+$S$ the second maximum, or zero.  When $L\ge S+2$, this chain is
+suppressible and the parent contracts it; the remaining unique
+maximum is restored by $E$.  Contract a prefix of the chain in one
+batch until its length is $\max(S+1,1)$.  This is a path contraction,
+not deletion without reconnection: reconnect the predecessor of its
+first vertex to the first retained vertex.  No parallel arc is
+created, because that retained ordinary vertex previously had only
+one incoming arc.  The batch takes linear time.
+
+One equality test now suffices.  If $S\ge1$, a successful final
+preferred contraction creates a tie for maximum.  If $S=0$ and the
+sole remaining ordinary vertex is suppressible, its removal leaves
+no ordinary chain, hence a base.  If it is the forbidden ordinary
+vertex of a two-cycle through a branch vertex, it is not suppressible;
+no other chain can be contracted.  No sink rule can apply in that
+case either, because an eligible sink predecessor would itself be
+an ordinary vertex on an unblocked chain ending at that sink.
+The graph is then terminal.  The pure-cycle exception was already
+handled separately.  All scans, contractions, normalizations and
+equality tests have total $O_k(n)$ cost.
+\end{proof}
+
+\paragraph{Two additional steps can be necessary.}
+Let $G_0$ be the complete two-vertex digraph with loops:
+\[
+ 0\to0,\quad0\to1,\quad1\to0,\quad1\to1,
+ \qquad e_+(G_0)=2,\quad\Delta=D=2.
+\]
+Every indegree is saturated.  Its first canonical arc is $0\to0$,
+which the first extension subdivides into $0\to z\to0$.  Now $z$
+is the unique vertex with spare incoming capacity.  The next two
+extensions add $x\to z$ and then $y\to x$.  Write $G_i=E^i(G_0)$.
+The unique source chain of $G_3$ has length two, so the batch first
+deletes $y$ and gives $G_2$.  One additional preferred-parent step
+deletes $x$ and gives the source-free $G_1$; a second suppresses $z$
+and gives $G_0$.  Thus exactly two extra steps are needed after the
+batch.  Every graph in this trace satisfies both caps and has excess
+two.  Full saturation makes $G_0$ a base: an $E$-image has a new vertex
+of indegree zero or one, whereas all indegrees of $G_0$ are two.
+
+\begin{lemma}[Late children in the cap-one ordinary-chain case]
+\label{lem:de4-cap-one-late}
+Suppose every indegree is one and there is a unique longest ordinary
+chain of length $L\ge S+2$, where $S$ is the maximum other ordinary-chain
+length.  Assume that this chain admits suppression, as it does after
+two preferred extensions.  Every admissible original-parent child
+is isomorphic to $E(H)$.
+\end{lemma}
+\begin{proof}
+An added source would violate the indegree cap.  The remaining
+connected inverse types are arc subdivision and extension of a sink.
+Subdivision on the unique longest chain, including either boundary
+arc, merely lengthens this unmarked path and gives $E(H)$.
+Subdivision elsewhere lengthens another chain by at most one or
+creates a chain of length one.  The old chain remains uniquely
+longest; its mandatory contraction leaves maximum ordinary-chain
+length below $L$, so the parent cannot be isomorphic to $H$.
+
+Every sink has indegree one.  Extending it turns that old sink into
+an ordinary vertex at the end of its incoming chain and creates a
+new sink.  If this lengthens the unique longest chain, the result is
+again isomorphic to subdivision on that chain.  Otherwise the same
+maximum-length argument excludes it.  Contraction preserves the
+degrees of all surviving endpoints, so it cannot join other chains
+or change the exceptional vertices.  These are all admissible inverse
+operations.
+\end{proof}
+
+\begin{lemma}[Quadratic capped macrochild queries]
+\label{lem:de4-capped-child}
+The capped contracted parent has first, next, last and previous child
+queries in $O_k(n^2)$ time and $O_k(n)$ words at target size $n$.
+\end{lemma}
+\begin{proof}
+First justify using the earlier late-child lemma with this different
+parent.  The parents use the same canonizer and longest-source-chain
+rule and differ only after the source-leaf priority.  Every candidate
+in the connected inverse list of Lemma~\ref{lem:de4-late-ray-child}
+still has an ordinary source leaf: source attachment supplies the new
+leaf $x$; sink extension preserves the displayed leaf $v_0$; and arc
+subdivision also preserves its indegree zero and outdegree one,
+including when the subdivided arc leaves $v_0$.  Thus the later
+ordinary-chain, component and sink priorities are never reached.
+Both parents make the same choice on every candidate, and the complete
+inverse list is unchanged apart from degree-cap filtering.  This
+argument allows ties: a trial that attaches a source inside the long
+chain can have several shorter chains tied for longest.
+
+In the source-chain case with $\Delta\ge2$, at most one preliminary
+subdivision can precede source attachment.  After three preferred
+extensions the unique longest source chain therefore leads every
+other source chain by at least two.  Scan the complete inverse list
+at levels $t=0,1,2$ and only the fork candidate at later levels,
+using Lemma~\ref{lem:de4-late-ray-child}.  Filter every trial by both
+caps.  The three initial levels cost $O_k(n^2)$, and at most $n$
+later levels each cost $O_k(n)$.
+
+For $\Delta=1$ in the source-chain case, two extensions suffice,
+but the late fork itself violates the indegree cap: its target
+already has indegree one.  Thus there are no nonpreferred children
+after those first two levels.  In the ordinary-chain case, two
+extensions also create the required unique lead, and
+Lemma~\ref{lem:de4-cap-one-late} excludes every late nonpreferred
+child.  Again only the first two full inverse lists need scanning.
+For pure cycles the minimum-length exception is passed before this
+late regime.  Complete-code bounds remove duplicate trials without
+a stored catalogue.  A constant number of current ray states and
+best-candidate buffers gives the space bound.
+\end{proof}
+
+\begin{theorem}[Quadratic exact-size generation with both degree caps]
+\label{thm:de4-both-caps-quadratic}
+For fixed $k$, all $n$-vertex simple directed isomorphism classes of
+exact branching excess $k$, subject to uniform indegree and outdegree
+upper bounds, can be generated with $O_k(n^2)$ full delay and
+$O_k(n)$ working words.  Weak connectedness may be required, and
+loops may be allowed or forbidden.  The safe parameter factor is
+$2^{O(k\log(k+1))}$ in the word model stated above.  The constants
+do not require either degree cap to be fixed; the caps are supplied in
+the normalized word-sized form specified at the start of this proof dossier.
+\end{theorem}
+\begin{proof}
+The disconnected case is the isolated-sink construction.  For the
+connected case with positive caps use the capped preferred-ray
+forest.  Every base of size at most $n$ is an output.  Maintained
+contracted-depth parity and the alternating traversal give at most
+two parent and two child queries per advance; the preceding lemmas
+therefore give quadratic full delay and linear parameterized space.
+
+The padding to the target size also takes linear parameterized time.
+In the source-chain case make at most two explicit preferred steps
+until a source exists, if the target has not yet been reached; then
+prepend the remaining vertices in one path.  In the ordinary-chain
+case choose the same first arc as $E$ and insert all remaining
+ordinary vertices on that arc at once.  After its first subdivision
+the selected chain is uniquely longest, so this yields the class
+of the literal preferred iteration.  Canonize once after the bulk
+operation.  This is also valid for pure cycles with their correct
+minimum lengths.
+
+Use the $4k$ or $5k$ finite root scan, filtered by the degree bounds,
+and its appropriate zero-excess terminals.  Each retained root gives
+an output, and the full parameter-only scan is included in every
+possible root-transition, initialization and exhaustion bound.
+If either cap is zero, the connected class consists only of the
+singleton sink, handled directly.  The disconnected zero-cap cases
+are already covered by isolated padding.  The empty target is
+handled separately.  Normalized degree caps fit the stated word model;
+an arbitrarily long unnormalized binary input incurs its separate
+input-reading cost.
+\end{proof}
+
+\subsection{A linear-delay specialization at indegree cap one}
+\label{sec:de4-cap-one-linear}
+
+At indegree cap one the capped-ray child query only visits its first
+two levels.  Its remaining quadratic cost comes from trying a
+subdivision separately at every arc, even though subdivisions on
+the same ordinary path give isomorphic children.  Compressing this
+trial list yields the following constructive specialization.  No
+historical-priority claim is made: reversing all arcs identifies the
+class with connected partial-functional graphs having a prescribed
+number of zero-indegree vertices, so fixed-leaf tree and functional
+graph generators are necessary prior-art comparisons.
+
+\begin{lemma}[A complete linear-parameter inverse list]
+\label{lem:de4-cap-one-inverses}
+For a connected graph $H$ of excess $k$ and indegree at most one,
+all admissible connected inverse-extension classes are represented
+by at most $2k+2$ trials.  The trial list can be streamed after a
+linear scan of $H$.
+\end{lemma}
+\begin{proof}
+Let $B$ be its branch vertices, $S$ its sinks, and $Z$ its
+indegree-zero vertices.  We have $|B|\le k$,
+$\sum_{v\in B}d^+(v)=k+|B|\le2k$, and $|Z|\le1$.
+Every vertex outside $B\cup S\cup Z$ has degree pair $(1,1)$.
+If this exceptional set is nonempty, every arc belongs to a unique
+maximal directed path that starts with an outgoing arc of an
+exceptional vertex, has only ordinary internal vertices, and ends
+at an exceptional vertex.  The endpoints may coincide.  These
+paths are well defined because ordinary vertices have one incoming
+and one outgoing arc.  There are at most $2k+1$ path starts: branch
+vertices contribute at most $2k$, and a nonbranch source at most one.
+If there is no exceptional vertex, the connected graph is one pure
+directed cycle and requires one separate subdivision trial.
+
+Subdividing any arc of one of these paths produces the same
+isomorphism class, by shifting the unmarked ordinary vertices along
+the path while fixing its exceptional endpoints.  Thus one trial
+at each path's initial arc covers all subdivision extensions.
+No walk along the whole path is needed to select these arcs; scan
+the exceptional vertices and their outgoing rows.
+
+Any new source must point to the unique existing indegree-zero
+vertex, if it exists.  This gives at most one additional trial.
+An existing sink in a graph of size greater than one has one
+incoming arc.  Extending the sink by a new outgoing arc to a new
+sink is isomorphic to subdividing that incoming arc: exchange the
+roles of the old and new sink on the extended path.  Thus sink
+extensions add no new class.  For the singleton sink the same
+two-vertex path is already supplied by the source-attachment trial.
+These cases exhaust the connected inverse list and give the
+uniform bound $2k+2$, including $k=0$.
+\end{proof}
+
+\begin{corollary}[Linear delay for the cap-one specialization]
+\label{cor:de4-cap-one-linear}
+For fixed $k$, connected $n$-vertex simple digraphs with exact
+excess $k$ and indegree at most one can be listed with $O_k(n)$
+full delay and $O_k(n)$ working words.  Loops may be allowed or
+forbidden, and an arbitrary normalized outdegree upper bound may
+also be imposed.
+\end{corollary}
+\begin{proof}
+In either cap-one ray case, there are no nonpreferred children
+after the first two extension levels, as proved above.  Use the
+list of Lemma~\ref{lem:de4-cap-one-inverses} at those two levels.
+Each of its $O(k+1)$ trials costs $O_k(n)$ for construction,
+canonization and the parent test.  Hence a macrochild query is
+linear parameterized time; base selection, macroparents and direct
+padding already have that bound.  The alternating traversal and
+the finite root scan therefore give the claimed full delay and
+workspace.  A zero outdegree cap is handled directly.  The
+subdivision trials preserve all old outdegrees, and the added
+source has outdegree one, so filtering by a positive outdegree cap
+does not change inverse coverage or the delay bound.
+\end{proof}
+
+The source-rooted case has $n-1$ arcs and $k+1$ sinks; the
+all-indegree-one case has $n$ arcs and $k$ sinks. Reversing arcs gives,
+respectively, a sink-rooted partial-functional component and a functional
+component, with those numbers of zero-indegree vertices. The uncapped
+arborescence case already follows from Ishikawa, Yamanaka, Otachi and
+Nakano's constant-gap fixed-leaf rooted-tree generator after
+initialization~\cite[Section~5, Corollary~1]{iy}; copying a full tree
+costs linear time separately. That theorem alone does not cover an
+additional outdegree cap or the cyclic branch. This corollary is a
+parent/ray specialization, not a new fixed-leaf tree generator.

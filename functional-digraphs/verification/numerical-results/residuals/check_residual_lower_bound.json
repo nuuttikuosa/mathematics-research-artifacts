@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "pair_checks": 21844,
+  "families": [
+    {
+      "m": 1,
+      "length": 8,
+      "tails": 2,
+      "distinct_completion_columns": 2,
+      "old_state": [
+        0,
+        0,
+        "ccccc",
+        false
+      ],
+      "accepted_pairs": 3,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 2,
+      "length": 10,
+      "tails": 4,
+      "distinct_completion_columns": 4,
+      "old_state": [
+        0,
+        0,
+        "cccccc",
+        false
+      ],
+      "accepted_pairs": 10,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 3,
+      "length": 12,
+      "tails": 8,
+      "distinct_completion_columns": 8,
+      "old_state": [
+        0,
+        0,
+        "ccccccc",
+        false
+      ],
+      "accepted_pairs": 36,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 4,
+      "length": 14,
+      "tails": 16,
+      "distinct_completion_columns": 16,
+      "old_state": [
+        0,
+        0,
+        "cccccccc",
+        false
+      ],
+      "accepted_pairs": 136,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 5,
+      "length": 16,
+      "tails": 32,
+      "distinct_completion_columns": 32,
+      "old_state": [
+        0,
+        0,
+        "ccccccccc",
+        false
+      ],
+      "accepted_pairs": 528,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 6,
+      "length": 18,
+      "tails": 64,
+      "distinct_completion_columns": 64,
+      "old_state": [
+        0,
+        0,
+        "cccccccccc",
+        false
+      ],
+      "accepted_pairs": 2080,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    },
+    {
+      "m": 7,
+      "length": 20,
+      "tails": 128,
+      "distinct_completion_columns": 128,
+      "old_state": [
+        0,
+        0,
+        "ccccccccccc",
+        false
+      ],
+      "accepted_pairs": 8256,
+      "rank_certificate": "upper triangular with all diagonal entries1"
+    }
+  ],
+  "original_witnesses": [
+    {
+      "threshold": "acacacb",
+      "tail1": "bbc",
+      "tail2": "bcc",
+      "distinguishing_left_completion": "ca",
+      "residual1": [
+        "bb",
+        "bc",
+        "cb",
+        "cc"
+      ],
+      "residual2": [
+        "bb",
+        "bc",
+        "ca",
+        "cb",
+        "cc"
+      ]
+    },
+    {
+      "threshold": "acacacc",
+      "tail1": "bbc",
+      "tail2": "cbc",
+      "distinguishing_left_completion": "ca",
+      "residual1": [
+        "bb",
+        "bc",
+        "cb",
+        "cc"
+      ],
+      "residual2": [
+        "bb",
+        "bc",
+        "ca",
+        "cb",
+        "cc"
+      ]
+    }
+  ],
+  "seconds": 0.13804640001035295,
+  "script_sha256": "76e738edaf378e716274fb198f933403ed18c188705c2ec9bcccecc437bf04a5",
+  "scope": "Brute cyclic minima verify finite family instances and old-state collisions. General exponential and linear-rank results require the written proof. No lower bound for every counting algorithm or for space to encode one state."
+}

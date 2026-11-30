@@ -1,0 +1,3 @@
+# Preserve the exact release bytes used by SHA-256 dependency ledgers.
+* -text
+*.pdf binary

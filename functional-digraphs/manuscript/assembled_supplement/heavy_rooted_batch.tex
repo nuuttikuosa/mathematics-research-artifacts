@@ -1,0 +1,604 @@
+%
+%
+\subsection{A rooted-tree batch independent of height}
+\label{sec:e4-heavy-rooted-batch}
+
+The bounded-height calculation can be replaced, for rooted trees, by
+an explicit decomposition into unchanged string intervals. The idea is
+to visit only ancestors where a changed child might change its sorted
+position. This paragraph concerns a specified intrinsic tree order and
+an actual physical leaf selector. It does not claim a new general
+dynamic-tree isomorphism principle: dynamic string methods and their
+tree-isomorphism applications have substantial prior history
+\cite{MSU1997}. In particular, Gawrychowski et al. explicitly derive
+dynamic tree isomorphism from dynamic string equality, following
+Cheng--Ng \cite[Section~1.1, p.~5 of the extended 2016 preprint]{GKKLS2016}.
+The present primitive specifies an intrinsic order, unchanged-substring
+descriptors and a physical leaf selector; those interfaces still need
+their own argument. Nor does the rooted result by itself solve
+canonical rotation for unmarked cycle components.
+
+There are two kinds of information to retain. The canonical code
+identifies a rooted tree up to isomorphism; a \emph{physical handle}
+identifies a particular vertex in the current representation. The parent
+test needs both: it compares canonical codes, then performs a reduction
+at the selected vertex. Equal subtrees have equal codes but may still
+have different physical handles.
+
+For a coloured rooted tree, define
+\[
+ \mathsf c(v)=\textnormal{(}\,\operatorname{col}(v)\,
+       \mathsf c(c_1)\cdots\mathsf c(c_d)\,\textnormal{)},
+ \tag{HT1}
+\]
+where children are sorted by
+$(|T_{c_i}|,\mathsf c(c_i))$, using lexicographic order in the second
+coordinate. Colours and parentheses are symbols in a fixed ordered
+alphabet. The string is a complete rooted coloured isomorphism invariant
+of length $3|T_v|$. Subtree sizes are used to sort children but are
+\emph{not written into the string}. Equal child occurrences may be
+ordered arbitrarily; their physical identities are retained separately.
+
+\begin{lemma}[Rooted local batches without a height bound]
+\label{lem:e4-heavy-rooted-batch}
+Fix $C$. Let $T$ be an $s$-vertex coloured rooted tree, and let $r$
+variants be specified by at most $C$ local edits each: leaf insertion or
+deletion, unary subdivision or suppression, and vertex recolouring.
+Constant-size root changes and constant-size replacements with constantly
+many attachment ports are allowed only when they also change the subtree
+size of every surviving host vertex by at most $C$. Large-subtree
+rerouting is excluded. Surviving vertices retain
+their host identities; new vertices receive new physical handles.
+
+Put $L=\log(s+2)$. The code descriptors and annotations of the variants
+can be constructed in deterministic total time
+\[
+ O_C\bigl(sL^4\log^*(s+2)+rL^3\bigr)
+ \tag{HT2}
+\]
+and $O_C((s+r)L^4)$ working words. Each subsequent comparison of two code
+descriptors takes $O_C(L)$ time; in particular, any specified $O(rL^2)$
+additional comparisons fit in (HT2). Sorting arbitrarily many descriptors
+incurs its own comparison count. Each code uses $O_C(L)$ substrings
+of the single host code and $O_C(1)$ new literal symbols. The algorithm
+also computes the longest pendant-source-chain value and its first
+physical leaf under the recurrence below, within the same bounds.
+Variants may be supplied adaptively; the host preprocessing is reused.
+The empty host has a constant-size direct treatment.
+\end{lemma}
+
+The edit model is essential. Deleting a high-degree vertex and promoting
+all its children is not a constant-port edit. Nor is a move of an
+arbitrarily large subtree counted as one inserted or deleted vertex.
+The statement is in the same word-RAM model as the graph-generation
+bounds; positions, sizes and colour identifiers fit in a word.
+
+\begin{proof}
+We construct the code descriptors first and then their physical-leaf
+annotations, charging both parts explicitly.
+
+\paragraph{The critical ancestors.}
+In the host, choose the last child of maximum size as the heavy child.
+It is the last child in the whole sorted list. All other children are
+light. Record subtree sizes, the runner-up child size, heavy paths, and
+the preorder string interval $[a_v,b_v)$ of every physical subtree.
+
+Follow the constantly many attachment paths of one edit script towards
+the root. Mark its local interfaces, the root, every parent reached from
+a light child, and every parent reached from its heavy child for which
+\[
+        H-R\le C,
+ \tag{HT3}
+\]
+where $H$ and $R$ are the host sizes of its largest and second-largest
+children. Parents with only one child need no mark from (HT3).
+A vertex where two affected paths branch has an affected light child,
+so it is already marked. Local root changes are handled explicitly.
+
+A light child has size at most half its parent's size. At a vertex
+satisfying (HT3), the parent has size at least $2H-C+1$. For $H\ge2C$
+this is at least $3H/2$; the smaller values account for only $O_C(1)$
+vertices on an ancestor path. Thus each attachment path encounters
+$O_C(L)$ marked vertices, and their union has the same bound.
+If two independently perturbed children can each change size by $C$,
+replace $C$ in (HT3) by $2C$ without changing the conclusion.
+
+At every unmarked intermediate vertex there is one changed child, that
+child is the host heavy child, and its host size exceeds every other
+child's size by more than the edit budget. Its sorted position therefore
+stays last. The vertex's own colour and other children are unchanged.
+The sizes $H,R$ and the edit budget in (HT3) refer to the fixed host.
+Consequently its (HT3) sites form a static subset of each heavy path,
+independent of the variant. Precompute predecessor links to this subset
+once for the combined edit budget; the same links serve the adaptive
+second batch as well. They let us skip long unmarked segments.
+Crossing a heavy-path head reaches
+one light-parent site. Standard static ancestor queries merge the
+constant number of attachment paths. This finds all sites in
+$O_C(L^2)$ time without walking through the tree height.
+
+\paragraph{Unchanged segments become substrings.}
+Write $W=\mathsf c(T)$. If $u$ is above $v$ in one unchanged-order
+segment, then its variant code is exactly
+\[
+ W[a_u:a_v]\;\mathsf c(T'_v)\;W[b_v:b_u].
+ \tag{HT4}
+\]
+The subtree of $v$ was a contiguous host interval, and no intermediate
+child permutation changes that interval's position. At a marked vertex,
+remove the constantly many changed child occurrences from its host list,
+locate their new sorted positions by binary search, and insert their new
+descriptors. All intervening unchanged ranges are host substrings.
+The local root or colour change takes constantly many additional pieces.
+
+Each marked site introduces only constantly many new pieces. Each
+modified descendant is used once, so flattening the resulting descriptor
+produces $O_C(L)$ host intervals in total, not an exponentially expanding
+expression. Only actual inserted or recoloured symbols are new literals.
+Existing delimiter and colour tokens are reused at their own physical
+host occurrences. In particular, sharing equal strings does not identify
+different physical vertices.
+
+\paragraph{Exact host preprocessing and comparisons.}
+First construct all host subtree codes bottom-up with the deterministic
+persistent sequence structure of Mehlhorn--Sundar--Uhrig
+\cite[Tables~1--2, p.~184; Section~4.2, Lemmas~12--13, pp.~196--197]{MSU1997}.
+It supports exact equality,
+concatenation and splitting while retaining the input strings. Binary
+search on equal split prefixes gives an LCP query; an auxiliary balanced
+rope reads the first unequal symbol. Hence code comparisons are exact.
+
+There are $O(sL)$ child-sort comparisons and $O(s)$ essential
+concatenations. To account also for the temporary persistent strings,
+let $M$ be the number of sequence operations performed during this
+one host preprocessing. Each binary search uses $O(L)$ prefix splits
+and equality tests, so $M=O(sL^2)$, including all temporary splits.
+Every individual string involved has length $O(s)$. The cited
+deterministic split bound is
+$O(\log(s+2)(\log(M+2)\log^*(M+2)+\log(s+2)))$, which is
+$O(L^2\log^*(s+2))$ here; its incremental space is $O(L^2)$ words.
+Equality tests take constant time. Thus one LCP/lexicographic comparison
+takes $O(L^3\log^*(s+2))$ time and introduces at most $O(L^3)$ words.
+The whole construction costs $O(sL^4\log^*(s+2))$ time and
+$O(sL^4)$ words even if every temporary split result is retained until
+this preprocessing ends. No unproved constant-time garbage collection
+or immediate destruction of persistent versions is needed.
+Materialize only $W$, record the physical subtree intervals, and then
+discard this entire dynamic-string workspace in time linear in its
+allocated size. The later $r$ variant queries use the static index below,
+so they do not enlarge $M$ or the persistent-string history.
+
+Build a static suffix array, LCP array and range-minimum structure for
+$W$. Even a doubling suffix-array construction and a sparse-table RMQ
+fit the preceding preprocessing bounds. Host-substring LCE queries now
+take constant time. To compare two variant descriptors, use host LCE on
+their current pieces, stopping at a piece boundary or the first mismatch;
+literal symbols are compared directly. Each step consumes a piece or
+finds the mismatch. Thus one variant-code comparison takes $O_C(L)$ time.
+The binary searches at $O_C(L)$ marked vertices take $O_C(L^3)$ time
+per variant. Flattening intermediate piece lists costs at most
+$O_C(L^2)$ and is smaller. This proves the code part of (HT2), including
+the case where $r$ exceeds the size of this particular host tree.
+
+\paragraph{Source-chain metadata with physical provenance.}
+We use the pendant-chain recurrence already justified for marked spine
+trees. A term is \emph{open} precisely when it is an unmarked unary path,
+including its bottom leaf; its value is its size. Every other term is
+closed and has the maximum source-chain length closed inside it, or zero.
+An unmarked unary vertex extends an open child by one and leaves a closed
+child's value unchanged. A coloured or branching vertex takes the maximum
+child value without extending it. At a sink or cycle root we force this
+last rule, using the maximum over its children and excluding the root
+itself from an ordinary source chain.
+
+Store the first physical leaf attaining every positive value, with ties
+resolved by the actual canonical preorder. A singleton open chain stores
+its own vertex. These identifiers belong to physical occurrences and
+variant descriptors, not to abstract equal-code types.
+
+Consider a heavy-path context in (HT4). A context vertex is closing if it
+is coloured or has at least two children. At each host vertex precompute
+the maximum value among its side children, excluding its heavy child,
+and the first physical leaf attaining it. Heavy-path range structures
+return the deepest closing vertex, and the maximum $S$ of these side
+values, breaking ties first by the uppermost context vertex and then by
+its first side child. Let $a_{\rm all}$ be the context length. If there is
+a closing vertex, let $a$ count the unmarked unary vertices strictly
+below the deepest such vertex, between it and the hole.
+
+The context acts on the hole metadata as follows:
+\[
+\begin{array}{c|cc}
+ &\text{open input of value }x&\text{closed input of value }x\\\hline
+\text{no closing vertex}
+ &\text{open, value }x+a_{\rm all}&\text{closed, value }x\\
+\text{a closing vertex exists}
+ &\text{closed, value }\max(S,x+a)&\text{closed, value }\max(S,x).
+\end{array}
+ \tag{HT5}
+\]
+Below the deepest closing vertex, only unary unmarked vertices extend an
+open input. That vertex stops the extension; all higher vertices merely
+compare a closed input with their side values. This proves (HT5).
+Whenever the maximum is tied, the side leaf wins: every side subtree
+precedes the hole at every vertex, since the heavy child is last.
+The upper side subtrees precede lower ones as well. The range-query tie
+rule is therefore exactly the first-preorder rule.
+
+At a marked site, combine the constantly many changed children and
+unchanged child-list ranges in their \emph{new} order, using host
+range-maximum queries for the latter. Store the selected physical leaf
+in the resulting descriptor. The root is processed explicitly with its
+forced closing rule. Recovering the target vertex needs no descent
+through the tree height: its physical handle is already in the selected
+hole or side record. These annotations fit the claimed bounds.
+
+Finally, the preprocessing depends only on the host and the fixed edit
+budget. A candidate's selected physical leaf can therefore specify a
+further local deletion without rebasing or materializing that candidate:
+use the combined constant-size edit script relative to the original host.
+Preprocessing for the combined budget covers these adaptive parent tests.
+\end{proof}
+
+\paragraph{Scope of the primitive.}
+The proof relies on size being the first child-sort key. A minimum
+endpoint colour may separately anchor a cycle component, but making it
+the first child-sort key would invalidate (HT3): one new marker on a
+long comb can reorder its large child at every ancestor. Likewise,
+writing subtree sizes into (HT1) would change every ancestor token after
+one bottom-leaf insertion. The lemma leaves both quantities as metadata.
+It supplies the rooted-code and physical-source interfaces needed by a
+graph application; that application must still establish its cycle,
+component, reduction and traversal interfaces separately.
+The MSU implementation above supplies a conservative deterministic
+baseline. Proposition~\ref{prop:e4-abr-rooted-batch} below improves it
+using another older backend. The faster dynamic
+string and tree-isomorphism bounds quoted from Gawrychowski et al. are
+high-probability update guarantees with always-correct answers, and do
+not replace this deterministic preprocessing contract without further
+analysis.
+
+
+\paragraph{Scope relative to older dynamic structures.}
+Persistent lexicographic string comparison also predates this work:
+Alstrup--Brodal--Rauhe provide it explicitly~\cite[Theorem~2.2]{ABR2000}.
+Their displayed update bound assumes constant-time signature-dictionary
+lookup. The specialization below charges deterministic dictionaries
+explicitly and uses only the slower comparison interface.
+It also accounts for host-local initialization and retained versions.
+Nor is the adaptive second edit a new general data-structure operation:
+given a structure that supplies the actual canonical leaf and the
+required comparable codes, insertion followed by its selected deletion
+is a constant-length update sequence. Our proof establishes these
+graph-specific interfaces, including physical-leaf tracking, common
+comparison across spines, and the space occupied by all temporary
+versions. The longest-chain annotation implements the parent chosen
+here; it is not a claim that every near-linear generator must use
+that particular selector.
+
+The preferred-ray argument for connected graphs uses the longest-chain
+selector. The positive-component/background construction, considered
+separately, needs an intrinsic ordinary-source deletion but does not
+require longest-chain priority. For example, selecting the first
+ordinary source in a complete canonical labelled representative still
+preserves a positive component: deleting a pendant source does not
+change its excess and cannot remove a component with positive excess.
+This observation is not a replacement fast implementation; it limits
+what may be claimed as an intrinsic obstacle to an alternative use of
+older dynamic-tree machinery.
+
+\subsubsection{A deterministic specialization of the older persistent-string backend}
+\label{sec:e4-abr-specialization}
+
+The preceding MSU implementation is sufficient but conservative.
+The weaker persistent-string interface of Alstrup--Brodal--Rauhe
+already lowers its cost: constant-time lexicographic comparison from
+their Theorem~2.2 is not needed. We use their Lemma~4.1 and explicitly
+replace its signature-dictionary assumption.
+The detailed precursor is their 1998 DIKU report, whose Lemma~5 and
+Appendices~B--C supply the corresponding algorithms.
+This is a specialization of an earlier data structure, not a new
+persistent-string or dynamic-tree principle.
+
+\begin{proposition}[A lower-cost deterministic rooted batch]
+\label{prop:e4-abr-rooted-batch}
+Under the hypotheses and edit model of
+Lemma~\ref{lem:e4-heavy-rooted-batch}, put $L=\log(s+2)$.
+The same code descriptors, physical-leaf annotations and adaptive
+interface admit total deterministic time
+\[
+             O_C((s+r)L^3)
+\]
+and $O_C((s+r)L^2)$ working words.
+Descriptor comparisons still take $O_C(L)$ time.
+\end{proposition}
+\begin{proof}
+Only host preprocessing changes. Alstrup--Brodal--Rauhe's
+Lemma~4.1 supports persistent concatenation and splitting in
+$O(\log\ell\,\log^*U)$ oracle time and actual lexicographic
+comparison in $O(\log\ell)$ oracle time, where $\ell$ is the
+length of the strings involved and $U$ bounds the signature
+universe. Their Section~2.1 states the constant-time signature
+lookup assumption; Section~4 represents each persistent string
+by its root signature. We use the lemma as a published primitive,
+not its proof as a new contribution.
+\cite[Sections~2.1 and~4, Lemma~4.1]{ABR2000}
+The same interface is proved in the earlier technical report:
+Lemma~5, Lemmas~10--11 in Appendix~B, and Lemma~12 in
+Appendix~C~\cite{ABR1998}. In particular, the comparison algorithm
+descends to the first unequal actual alphabet symbols; it is not an
+ordering of arbitrarily assigned signature identifiers.
+
+For one $s$-vertex host, all strings have length at most $3s$.
+Construct one code per subtree in postorder. The child lists require
+$O(sL)$ comparisons in total; their concatenations and delimiter/colour
+insertions require $O(s)$ persistent-string constructions.
+With the signature maps treated as unit-cost oracles, the total work is
+\[
+ T_0=O(sL^2+sL\log^*U)=O(sL^2)
+\]
+when $U$ is a sufficiently large fixed polynomial in $s+2$.
+The oracle model and $\log^*U$ factor are inherited from the source;
+the polynomial choice of $U$ is our finite-batch instantiation,
+justified by the signature-count bound below, not a general assumption
+of the persistent-string lemma. This includes comparison work and temporary strings.
+The block-decomposition table in Appendix~A, Lemma~7 of
+\cite{ABR1998} has $o(\log U)$ construction cost and space;
+it fits in this budget. The dictionaries start empty, so initialization
+does not allocate or clear a universe-sized array. The choice of $U$
+is consistent: at most $O(T_0)$ signatures can be created, and this is
+smaller than that polynomial for all sufficiently large $s$; the finitely
+many smaller hosts have a direct constant-size treatment.
+
+Implement both the signature map and its inverse by deterministic
+balanced dictionaries. The host's ordered alphabet of delimiters and
+colours is distinct from the alphabet of numeric signature identifiers.
+Use typed keys to distinguish an actual alphabet symbol, a tuple of
+one to four signatures, and a signature--run-length pair.
+Every such key occupies a constant number of ordinary words.
+Assign signatures consecutively;
+their values and all lengths fit in $O(\log(s+2))$ bits. Neither a
+preallocated $U$-cell inverse array nor a constant-time hash table is
+used. Every dictionary access costs $O(\log(T_0+2))=O(L)$ and each
+stored key/value occupies $O(1)$ words. Simulating all the oracle work
+therefore costs $O(sL^3)$ deterministic time. The dictionaries, string
+records and all allocated temporary work occupy $O(T_0)=O(sL^2)$
+words; retaining every temporary version is already covered.
+The lookup dictionaries themselves are ordinary mutable search trees:
+rebalancing their nodes in place changes no signature's immutable
+key/value record. Persistent strings are the retained root identifiers,
+not path-copied dictionary versions. Thus an insertion uses only
+$O(1)$ additional dictionary and record cells.
+The $O(sL)$ comparisons are charged through this simulation, not as
+constant-time comparisons after determinization.
+
+Materialize the final host code and its physical occurrence intervals,
+then discard the entire host-local persistent workspace in time linear
+in its allocated size. Build the static suffix-array/LCP/RMQ structure
+as before. Its preprocessing fits $O(sL^2)$ time and space even with
+comparison sorting in the doubling construction.
+
+The critical-ancestor argument, substring descriptors, binary searches
+and physical source-chain annotations are unchanged. They cost
+$O_C(rL^3)$ time. Final descriptors have $O_C(L)$ pieces each; allowing
+even all intermediate lists generated for one variant gives the safe
+$O_C(rL^2)$ space bound. The static host data fit $O_C(sL^2)$ words.
+The combined-budget preprocessing is reused by the adaptive second
+batch. No string dictionary survives into a later host query, so no
+factor depends on the total length of the enumeration.
+\end{proof}
+
+This is a cheaper implementation of the same rooted interface.
+The graph application below still has to justify stable anchors, complete
+candidate queries and full-delay traversal. Neither historical priority
+nor optimality of the logarithmic factors follows from this specialization.
+
+\subsubsection{An alternative old compressed-text backend}
+\label{sec:e4-nishimoto-catalogue}
+
+There is a second route to the host-preprocessing budget which does not
+use a new dynamic-tree operation or require a persistent family of strings.
+Nishimoto, I, Inenaga, Bannai, and Takeda give deterministic LCE queries
+and copying insertions on one compressed text
+\cite[Theorems~1--2, pp.~72:2--72:3; Section~5, pp.~72:7--72:8]{Nishimoto2016}.
+The following application is a deduction from those published interfaces.
+
+\begin{proposition}[Host preprocessing by an append-only catalogue]
+\label{prop:e4-compressed-catalogue}
+Let $T$ be an $s$-vertex coloured rooted tree, with the ordered
+word-sized colours used in (HT1). Put $L=\log(s+2)$ and
+$L_*=\max(1,\log^*(s+2))$.
+Its (HT1) host code, sorted physical child lists and physical subtree
+intervals can be computed deterministically in $O(sL^2L_*)$ time and
+$O(sLL_*)$ working words. In combination with the unchanged
+critical-ancestor and static-LCE arguments, this supplies the same
+$O_C((s+r)L^3)$ time and $O_C((s+r)L^2)$ space bound as
+Proposition~\ref{prop:e4-abr-rooted-batch}.
+\end{proposition}
+\begin{proof}
+Process host vertices in postorder. Maintain one text $X$ containing,
+as consecutive blocks, the completed codes of the processed physical
+vertices. A block is identified by its start and length in $X$; identical
+codes at different vertices still have separate occurrences. All updates
+append to $X$, so these positions never change.
+If needed, first rank the host's at most $s+2$ distinct colour and
+delimiter symbols in their original order. This takes $O(sL)$ time;
+the local ranks are used only inside this catalogue. The final host
+text uses the original ordered symbols, so independently prepared
+hosts remain semantically comparable.
+
+When processing $v$, first sort its children by size and then by the
+actual lexicographic order of their already completed blocks. A suffix
+LCE in $X$, truncated at the smaller block length, determines equality
+or the first mismatch. In the latter case, read the two differing symbols
+from the logarithmic-height signature representation. This costs
+$O(\log(|X|+2)\log^*M)$ per comparison, including access to the differing
+symbols. The source LCE routine is deterministic and does not consult
+a randomized fingerprint. Append an opening delimiter and the colour,
+copy each child block in its sorted order using the source's
+$\mathrm{INSERT}'$ operation, and append a closing delimiter.
+The new block is exactly (HT1).
+
+There are $3s$ single-symbol appends and $s-1$ copies of previously
+completed blocks. In particular, a copy's source ends before its
+destination starts; self-reference is never used. The current prefix
+of $X$, even during construction of a block, has a non-self-referential
+literal/copy parse with at most $4s-1$ phrases. Its greedy LZ77 parse
+has no more phrases: if a greedy boundary has reached or passed a
+boundary of any such parse, then at the next step it can at least
+finish the phrase of that parse containing it. The remaining suffix
+of a copied phrase has an earlier, disjoint source, so it is a legal
+greedy choice. Induction proves the boundary dominance.
+Consequently $z=O(s)$ at every intermediate state.
+
+The catalogue's \emph{uncompressed} length may be quadratic:
+$|X|\le 3\sum_{v\in V(T)}|T_v|\le 3s^2$.
+Choose a fixed $M\ge12(s+1)^2$ throughout the construction.
+Positions and signature identifiers still fit $O(\log(s+2))$-bit words.
+By the source's signature-size bound
+\cite[Lemma~6]{Nishimoto2016}, its current representation occupies
+$O(z\log(|X|+2)\log^*M)=O(sLL_*)$ words.
+Its deterministic dictionary and free-signature structures are included
+in this bound, and Section~5 explicitly removes unused signatures.
+Only the single current catalogue is kept; no history of its updates
+is retained. Initialization is from an empty or constant-size catalogue,
+as in the source's incremental construction.
+
+There are $O(sL)$ child-sort comparisons, each costing $O(LL_*)$.
+The $O(s)$ appends cost $O(f_{\mathcal A}LL_*)$ each by Theorem~2.
+The published deterministic predecessor bound has
+$f_{\mathcal A}=O(L)$ here, which suffices; its sharper sublogarithmic
+expression is not needed. Thus total time is $O(sL^2L_*)$.
+
+Finally, materialize only the root code $W$ of length $3s$, using the
+now-sorted original child-occurrence lists. An explicit traversal writes
+each physical vertex once and records its $[a_v,b_v)$ interval in $W$.
+This takes $O(s)$ time and words. The quadratic catalogue is never
+decompressed. Discard its entire compressed workspace, then construct
+the static suffix/LCE and ancestor structures used in the preceding
+rooted-batch proof. Their conservative $O(sL^2)$ preprocessing time and $O(sL)$ words
+fit the bound. The existing per-variant work remains $O_C(L^3)$ and the
+physical-leaf annotations are unchanged. Since $L_*=O(L)$, the stated
+rooted-batch time and space bounds follow.
+\end{proof}
+
+This alternative narrows the novelty claim: the host-preprocessing cost
+already follows from another published deterministic text interface.
+It does not remove the proof of the critical-ancestor descriptors,
+cross-spine code comparison, complete inverse trials or full-gap fibre
+traversal. Neither the compressed-text paper nor its literal copying
+operation states that full graph-generation theorem.
+
+\paragraph{Amortization is not by itself an exclusion criterion.}
+An alternative old dynamic-tree implementation need not have a worst-case
+bound for every internal update. Suppose a fresh core query has charged
+initialization $P(n)$, performs at most $c_kn$ internal operations, and
+every such finite sequence has deterministic total cost at most
+$P(n)+c_kn\,u(n)$. Then this is a worst-case bound for the complete
+core query, even if $u(n)$ was proved by amortized analysis. The same
+observation applies to initial potentials and destruction costs, which
+must be included in $P(n)$. The full-delay traversal uses only a constant
+number of these whole queries per gap. Thus deterministic amortization
+may be sufficient. Expected running time or Monte Carlo correctness,
+uncontrolled retained history, and absence of an intrinsic selector or
+comparable complete codes are different issues; none is repaired merely
+by grouping operations into a batch.
+
+
+\paragraph{The closest dynamic-tree comparison and its limit.}
+The reduction of dynamic tree isomorphism to dynamic sequences predates
+this work. Gawrychowski et al.\ explicitly state that the Cheng--Ng
+construction is improved by substituting the Alstrup--Brodal--Rauhe
+structure, and obtain $O(\log^2 n)$ updates with high probability and
+constant-time isomorphism decisions with their own strings
+\cite[Section~1.1, Dynamic Tree Isomorphism]{GKKLS2016}.
+The later account of Lipt\'ak--Masillo--Navarro separates exact answers
+with randomized running time from Monte Carlo comparisons and
+deterministic guarantees \cite[Section~1, pp.~86:2--86:3]{LiptakMasilloNavarro2024}.
+This is strong prior art for the architecture, not a complete comparison
+of the graph-generation contract. The full Cheng--Ng proceedings text
+was not obtained in this focused source review; the author bibliography
+and the cited later primary paper were checked. We therefore do not
+assert that Cheng--Ng lacks an intrinsic selector, a suitable code
+order or a compatible space bound. Those interfaces remain unverified
+in that route, rather than disproved.
+
+The present search did not certify an earlier complete theorem with
+the simultaneous exact-size/exact-excess, degree-cap, loop, full-delay
+and ordinary-word-space guarantees used here. That is not a proof of
+historical priority. The defensible claim is the graph theorem with
+its explicit proof and credited ingredients. In particular, a different
+choice of internal canonical order or a missing identical theorem
+statement is not evidence of a distinct algorithmic contribution.
+
+\subsubsection{Old leaves, candidate trials, and canonical orbits}
+\label{sec:old-leaf-orbits}
+An accepted attachment trial need not delete its newly inserted leaf.
+For example, let $H$ have vertices $0,\ldots,4$ and arcs
+\[
+0\to4,\quad 1\to2,\quad 1\to3,\quad 1\to4,
+\quad 2\to3,\quad 3\to4,\quad 4\to2.
+\]
+For $G_2=H+(5\to2)$, the explicit $C_\dagger$ convention selects
+the old leaf $0$, and $G_2-0\cong H$ although leaves $0$ and $5$
+are not automorphic. Their targets $4$ and $2$ both have indegree
+three, but the unique two-step targets of $0$ and $5$ have indegrees
+$d^-(2)=3$ and $d^-(3)=2$, respectively, so no automorphism can
+exchange the leaves. This is a statement about this candidate trial,
+not about the necessity of accepting it to find its child class:
+$G_3=H+(5\to3)$ is isomorphic to $G_2$ and selects the new leaf $5$.
+The isomorphism $G_2\to G_3$, listed on vertices $0,\ldots,5$, is
+$(5,1,4,2,3,0)$.
+
+More generally, let $D(G)$ denote the canonical deletion orbit.
+If $y\in D(G)$ and $\phi:G-y\to H$ is an isomorphism, then
+transporting the arc $y\to t$ gives the attachment
+$H+(x\to\phi(t))$ with $x$ in its canonical deletion orbit.
+Consequently every child class occurs in some trial whose inserted
+leaf is in that orbit. Orbit membership must not be confused with
+equality to one returned physical handle: identical leaves may be
+exchanged by an automorphism, while a concrete implementation returns
+only one of them.
+The present algorithm uses full parent-code equality and the adaptive
+second batch to implement it. We do not claim that the second batch
+is necessary for every algorithm. The following alternative supplies
+an orbit-membership interface with the same resource bounds; it is
+a proof construction, not a benchmarked software implementation.
+
+\paragraph{A marked-orbit alternative with stable anchors.}
+Consider a source-attachment trial in the positive-excess core of
+Section~\ref{sec:e4-positive-component-batch}.
+Let $y$ be the selected ordinary-source leaf of the candidate $G$ and
+$x$ its inserted source. Equality of complete marked-graph codes for
+$(G,x)$ and $(G,y)$ tests whether $x$ and $y$ lie in the same
+automorphism orbit. The marker needs a specific interface here:
+use a secondary distinguished-vertex bit in each rooted colour,
+while cycle anchors and component order continue to depend only on
+the primary extra-arc endpoint colours. Treating the new marker as
+an anchoring endpoint would not be justified by the unchanged-anchor
+argument.
+
+For each original spine and endpoint ordering, the secondary bit is
+included in the rooted code but ignored when choosing those anchors.
+The resulting word reconstructs the marked graph. Minimization over
+the original spine choices and endpoint orderings is therefore a
+complete invariant of $(G,x)$; equality is equivalent to the existence
+of an automorphism taking $x$ to $y$. The size-first child order is
+unchanged in form, and adding the bit is one recolouring, or a literal
+on the newly inserted leaf. Both marked candidates thus have a
+constant-size edit script relative to the original host.
+
+After the first, unmarked batch has found the actual $y$, a second
+batch can form the two marked codes for each trial. Their anchors
+remain fixed and the same critical-ancestor and common-LCE arguments
+apply. This adds only a constant factor to the number of variants.
+Keeping a trial precisely when the two codes agree gives every child
+class by the deletion-orbit transport argument above; strict extrema
+of the original unmarked candidate codes still remove duplicates.
+It is an alternative implementation of source-child acceptance with
+the same asymptotic bounds, not an asymptotic improvement: it still
+uses an adaptive marked batch and more than one marked variant per
+trial. A single returned physical handle is not substituted for
+this orbit test. The full graph class inherits the option through
+the separate background fibres; no primary anchor is asserted for
+an arbitrary unmarked zero-excess component.

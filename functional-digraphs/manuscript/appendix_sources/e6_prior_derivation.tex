@@ -1,0 +1,396 @@
+\section{Deriving the indexing architecture from earlier methods}
+\label{sec:e6-prior-derivation}
+
+The useful prior-art question is stronger than whether an earlier paper
+contains the same theorem statement: how much of the theorem follows by
+instantiating its methods? We carry out that comparison below. ``Derived
+here'' identifies where an argument is supplied in this note; it is not
+a claim that the argument was historically unavailable.
+
+\paragraph{Step 1: orbit splitting is a direct specialization.}
+Gr\"uner--Laue--Meringer define homomorphisms of group actions and their
+split operation in Section~2 of the inspected eight-page author manuscript,
+pp.~2--3. The split reduces an orbit problem to stabilizer actions on
+fibres of an equivariant map. Gr\"uner's later Satz~4.0.1 and
+Section~4.1, printed pp.~65--67, also supply a transporter to a chosen
+representative. These are the relevant antecedents, including input
+normalization, rather than just a general analogy with group actions.
+\cite{glm97,gruner99}
+
+For the present application let $X_N$ be the finite set of typed tuples
+of total weight $N$, and map a tuple to its joint weak order type:
+\[
+       \tau:X_N\longrightarrow\mathcal W_N,\qquad
+       \tau(\gamma x)=\gamma\tau(x).
+\]
+Here $\mathcal W_N$ is the image of the map, so surjectivity causes no
+extra hypothesis. If $\rho$ is a representative of a type orbit and
+$\Gamma_\rho$ its stabilizer, the homomorphism principle gives
+\[
+ X_N/\Gamma\ \simeq\
+ \bigsqcup_{\rho\in\mathcal W_N/\Gamma}
+                  \tau^{-1}(\rho)/\Gamma_\rho.
+\]
+In this specialization $\Gamma_\rho$ permutes only occurrences of equal
+letters and fixes every tuple in the fibre. Thus there is no residual
+quotient: choose one increasing list of actual letters for each type.
+Moreover, replacing ordered block numbers by increasing letters preserves
+the sign of every lexicographic comparison with a group image. Choosing
+the least packed word therefore chooses exactly the least actual tuples.
+This is the short argument in Lemma~\ref{lem:types}. The group-theoretic
+reduction and its transporter should be credited as classical; this
+elementary instantiation does not justify a new orbit-reduction claim.
+
+\paragraph{Step 2: the numerical fibre must answer prefix queries.}
+The preceding bijection does not yet count a fibre at a prescribed
+weight or below a prescribed letter threshold. For a fixed packed word,
+these are precisely the increasing-letter constraints
+\[
+ x_1<\cdots<x_p,\qquad x_i\in I_i,
+       \qquad\sum_{i=1}^{p}m_i\wt(x_i)=R,
+\]
+with a separate increasing list for each alphabet type. A fixed tuple
+prefix makes some $I_i$ singletons; a cumulative next-letter query
+intersects one interval with a strict upper interval. Constraints from
+repeated occurrences of a block are intersected, not counted independently.
+
+The size-first alphabet order makes every weight grade an ordinal
+interval. Cutting at the $2p$ interval endpoints leaves at most
+$N+1+2p$ constant-weight segments. A segment with $b$ letters contributes
+$\binom{b}{a}$ ways to fill the next $a$ blocks. This yields
+\eqref{eq:interval-dp}; sequential convolution combines types using
+only one total-weight counter. In particular, the method neither lists
+the exponentially many letters nor enumerates an $N^p$ array of individual
+block budgets. The arithmetic is a standard budget dynamic programme
+after the appropriate fibre and segment representation have been supplied.
+The substantive verification is the representation, the handling of
+intervals and zero-weight letters, and the uniform bit-cost bound
+\eqref{eq:H}. We describe this as an explicit quantitative specialization
+of established methods, not as an independent new counting principle.
+
+\paragraph{Step 3: indexing follows classically from those counts.}
+Cover's Propositions~1--2 and inverse algorithm give lexicographic
+enumerative coding from completion counts; Proposition~2 already allows
+a finite alphabet. Kagey's Theorems~9--10 provide a modern formulation
+using word-prefix counts.~\cite{cover73,Kagey2024}
+For a canonical tuple $x$, sum the counts of first-difference classes
+$y_{<i}=x_{<i}$, $y_i<x_i$ to obtain its rank. For unranking, binary-search
+the cumulative next-letter count. The thresholds are ordinal tokens,
+so only $O(\log Q_t)$ queries, rather than $Q_t$ individual letter trials,
+are needed at a slot of type $t$. The last conversion is a direct
+application of enumerative coding. Its hypotheses are discharged by
+Step~2 and by normalizing an input tuple before ranking it.
+
+\paragraph{What total counting already gives.}
+For an unrestricted typed product and
+$A_t(z)=\sum_{w=0}^{N}a_{t,w}z^w$, Burnside's lemma immediately gives
+\begin{equation}
+ |X_N/\Gamma|=\frac{1}{|\Gamma|}
+ \sum_{\gamma\in\Gamma}[z^N]
+          \prod_{C\in\operatorname{Cycles}(\gamma)}
+                    A_{t(C)}(z^{|C|}).
+ \label{eq:e6-classical-total}
+\end{equation}
+Every slot cycle has a common type. Choosing one letter on that cycle
+forces it at all its positions, which proves the formula. Given the grade
+tables, naive truncated products need $O(|\Gamma|q(N+1)^2)$ arithmetic
+operations; bit lengths and table construction must still be charged.
+With $|\Gamma|\le q!$, this already has the desired parameter dependence
+for this count-only product model. Additional admissibility constraints
+require their own fixed-point counts. Thus neither the presence of a
+finite slot group nor efficient total counting is the distinguishing
+indexing issue.
+
+\label{sec:old-method-graph-contract}
+\paragraph{The molecule method can be adapted to canonical prefixes.}
+Goldberg--Jerrum's report treats connected unlabelled multigraphs
+with a unary degree profile and fixed maximum degree. Sections~2,
+4 and~5 give the core-decoration correspondence, coefficient counts,
+and automorphism-weighted rejection sampler \cite{GJ2000}.
+Its method admits the following deterministic prefix-count adaptation.
+
+For a finite $\Gamma$-set $X$ and a condition $P$ on canonical tuples,
+put $X_P=\{x:P(\operatorname{can}(x))\}$. This set is invariant.
+Let $\rho$ range over canonical joint weak types, let
+$\Gamma_\rho$ be its stabilizer, and let $Z_\rho(P)$ count the
+increasing letter assignments in its fibre satisfying the prefix
+intervals. The split of Steps~1--2 gives
+\begin{align}
+ \frac1{|\Gamma|}\sum_{\gamma\in\Gamma}
+   |\operatorname{Fix}(\gamma)\cap X_P|
+ &=\frac1{|\Gamma|}\sum_\rho
+   \frac{|\Gamma|}{|\Gamma_\rho|}
+   |\Gamma_\rho|\,Z_\rho(P)\notag\\
+ &=\sum_\rho Z_\rho(P).
+ \label{eq:e6-prefix-lift}
+\end{align}
+Indeed, the orbit of $\rho$ has
+$|\Gamma|/|\Gamma_\rho|$ weak types. Transport to $\rho$ preserves
+their numerical assignments and the lifted prefix. A group element
+fixes an assignment exactly when it stabilizes that assignment's
+weak type: the stabilizer only moves equal-letter occurrences.
+Each type therefore contributes $|\Gamma_\rho|$ copies of every
+assignment to the automorphism-weighted sum. These factors cancel.
+The interval DP of Step~2 computes every $Z_\rho(P)$.
+This converts the model, rather than counting by sampling.
+
+The lift is essential: for a swap over $a<b$, the raw condition
+$x_1=b$ selects $ba,bb$ and has fixed-point average $(2+1)/2$.
+The canonical condition selects only $bb$. The split resolves this
+incorrect shortcut; it is not an obstruction to adapting the framework.
+
+\paragraph{A coarse uniform cost for the adaptation.}
+Write $q$ for the number of slots, $N$ for total weight,
+$L=\max\{\lceil\log_2(N+2)\rceil,
+ \max_t\lceil\log_2(2+\sum_{w\le N}a_{t,w})\rceil\}$, and
+$F(q)=2^{O(q\log(q+1))}$ with a constant convention at $q=0$.
+Let $A$ be the cost of preparing the grade tables, and $D$ the
+total charged cost of preparing all static, query-independent finite-type
+admissibility and base-interval data.
+Charge their storage too. Admissibility means retained types and
+block intervals, not an arbitrary membership test.
+
+There are at most $q^q$ weak types. For one alphabet with $p\le q$
+blocks, the grade/endpoint partition has $O(N+p+1)$ segments.
+The recurrence in Step~2 has
+$O(p^2(N+p+1)(N+1))$ transitions. Its binomial coefficients have
+lower argument at most $q$, and all numerical counts/intermediates
+have $O(q(L+\log(q+1)))$ bits. Sequential type convolutions use
+one total-weight array. Schoolbook arithmetic therefore gives the
+coarse prefix-query bound
+\[
+ H=A+D+F(q)(N+1)^2(L+1)^2.
+ \tag{OC2}
+\]
+After the prepared data are cached, omit $A+D$ from subsequent
+queries. Query-specific prefix endpoints and segment construction remain
+charged in every query; $L$ includes budget and index arithmetic.
+Numeric workspace beyond those data is
+$F(q)(N+1)(L+1)$ bits; templates and the group can be streamed or
+stored within $F(q)$. There is no $N^q$ table.
+First-difference sums and ordinal binary search give rank and unrank,
+the latter using $O(q(L+1))$ queries. Its numerical part is at most
+\[
+ A+D+F(q)(N+1)^2(L+1)^3.
+ \tag{OC3}
+\]
+Actual input-letter ranking and final decoding remain additional
+charged operations. These are bounds for a direct specialization,
+not claimed optimal bounds for the older literature.
+
+Signed weak types add fixed/pair kinds and orientation bits.
+Their number is at most $4^q q^q$, and their stabilizers again fix
+their numerical fibres (Lemma~\ref{lem:signed-fibre}). The interval
+oracle of Lemma~\ref{lem:signed-prefix} adds only the kind boundary
+within each grade. Thus the same estimates apply to the prescribed
+signed-token order, once its reversal-orbit oracles are supplied.
+Computing an arbitrary involution efficiently would not suffice.
+
+\paragraph{From the adaptation to the same graph contract.}
+Enumerate the bounded kernel catalogue and its groups in $F(k)$
+time instead of sampling the core, and use
+\eqref{eq:e6-prefix-lift} instead of rejection. The directed
+forward-core bijection and $3k,4k$ bounds are the graph-specific
+adaptation proved in Appendix~\ref{sec:forward-core-indexing};
+the undirected pruning/suppression correspondence is classical
+(Lemma~\ref{lem:undirected-kernel}). The other obligations are:
+\begin{itemize}
+\item Simplicity/loop exclusion restrict empty paths and loop lengths.
+ Use the full parallel-slot and incidence-compatible reversal group.
+\item Degree caps change root capacities in the tree alphabets.
+ Masui--Shurbevski--Nagamochi already retain root-capacity and
+ branch-size cutoffs in their counting DP and give polynomial tree
+ indices \cite[Lemma~14, pp.~28--29; Theorem~6, p.~30;
+ Sections~5--6]{MSN2019}. In the inspected 54-page July 2019 report,
+ the counting bound is $O(nm\Delta^2)$ arithmetic time and
+ $O(nm\Delta)$ storage; Theorem~10 (p.~42) and Section~6 (ending
+ on p.~49) supply ranking and unranking.
+ These are the source's arithmetic bounds and tree order, not
+ the bit costs or exact order of this note.
+ Truncating caps at the input size gives a common exponent; polynomial
+ count lengths give a bit bound. The chosen tree order follows from
+ the multiset DP in Appendix~\ref{sec:forward-core-refinements}.
+\item Bipartiteness uses at most $2^{3k}$ edge-parity patterns and
+ their stabilizers, plus even background cycles. Directed exact
+ arcs satisfy $m=n+k-s$; the high outdegrees are kernel data.
+ Thus exact outdegree profiles and components require only the
+ background resources (vertices, sinks, components). Their fixed
+ number of axes is charged in the base costs, not hidden in (OC2).
+\item Weak connectedness selects a connected kernel and empty
+ background for $k>0$, or one component at $k=0$. The whole
+ background is one fixed multiset slot: apply
+ Theorem~\ref{thm:undirected-background-index} or its directed
+ analogue. This step is routine once component indices are supplied.
+\end{itemize}
+
+For the cyclic oracle, the independent classical-synthesis baseline
+of Proposition~\ref{prop:bracelet-elementary-baseline} supplies arbitrary
+threshold counts by a finite-memory automaton, a coupled product
+for the two orientations, and Burnside averaging. Its closed-path
+indicator and same-letter reflection formulas must be proved;
+they are not inferred from a sampler. That baseline is a derivation
+using standard constructions, not a claim that an earlier paper
+published this complete interface. The sharper renewal construction
+improves this explicit dense baseline, not a proved optimum for all
+adaptations of earlier algorithms.
+
+For clarity, the resulting comparison is:
+\begin{center}\small
+\begin{tabular}{@{}P{.19\linewidth}P{.24\linewidth}P{.25\linewidth}P{.22\linewidth}@{}}
+\hline
+Route & Objects and order & Time contract & Space contract\\\hline
+Published GJ \cite{GJ2000} & Connected multigraphs; no index order &
+ Exact uniform sampling; expected polynomial time for fixed degree &
+ Polynomial for fixed degree (reuse trials)\\
+Steps 1--3 and (OC2)--(OC3) & Typed/signed tuples; global canonical lex &
+ (OC2)--(OC3), plus base oracles &
+ Prepared data plus $F(q)(N+1)(L+1)$ bits\\
+Graph composition here & Both graph classes and restrictions stated here;
+ prescribed kernel/decorations order &
+ $F(k)\operatorname{poly}(n+2)$ with a common exponent &
+ $F(k)\operatorname{poly}(n+2)$ bits\\
+Optimized note & Same graph contract &
+ Explicit directed/undirected ledgers &
+ $O(F(k)(n+2)^4)$ bits\\\hline
+\end{tabular}
+\end{center}
+
+More explicitly, let $R(n),U(n),S(n)$ bound actual-letter ranking,
+decoding and base workspace, and let $A(n),D(n),L(n)$ be as above,
+maximized over the required slot alphabets. With input-reading cost
+$\lambda$, coarse full graph rank and unrank costs are respectively
+\[
+ \lambda+F(k)\bigl(A(n)+D(n)+R(n)+(n+1)^2(L(n)+1)^2\bigr),
+\]
+\[
+ \lambda+F(k)\bigl(A(n)+D(n)+U(n)+(n+1)^2(L(n)+1)^3\bigr).
+ \tag{OC6}
+\]
+Kernel extraction, transport and full-tuple minimization fit these
+bounds. Decode only selected objects when reconstructing the graph.
+Use the base data/workspace plus the numeric workspace above; their
+$O(k)$ types are absorbed in $F(k)$. Uniform polynomial alphabet
+bounds therefore give the qualitative graph theorem, with all
+preprocessing included. The explicit ledgers are additional sharper
+analyses; their exponents are not needed to establish this deduction.
+
+\paragraph{Undirected kernels and polymer topologies.}
+Connected multigraphs of minimum degree at least three, with a loop
+contributing two to the degree, also occur as polymer topologies.
+Haruna--Horiyama--Shimokawa studied their enumeration; the later
+Azam--Shurbevski--Nagamochi paper discusses that antecedent.
+\cite{HHS2017,ASN2020}
+For a connected kernel the cycle rank is $r=m-n+1=k+1$.
+For a possibly disconnected graph, however, our parameter is
+$\kappa(G)=\sum_C\max(r(C)-1,0)$, whereas total cycle rank is
+$\sum_C r(C)$. Tree and unicyclic components contribute zero to
+$\kappa$, so a connected catalogue does not describe the whole indexed
+class.
+
+Azam--Shurbevski--Nagamochi's Theorem~3 gives a stated $O(n)$ time per
+graph and $O(n)$ space bound for unrooted graphs with $n$ vertices, a
+prescribed number of self-loops, and a tree as their underlying simple
+graph, without parallel non-loop edges. Their polymer subclass is
+obtained by filtering on degrees; the bound for the larger class does
+not by itself bound delay between retained polymers. Their Table~2
+gives $2,4,11$ for this subclass at $r=2,3,4$.
+\cite{ASN2020}
+These results are relevant catalogue and generation antecedents; they
+do not state the full signed canonical-prefix index used here.
+Haruna--Horiyama--Shimokawa's Table~1 (p.~4) reports $3$, $15$,
+and $111$ connected polymer topologies of cycle ranks $r=2,3,4$,
+respectively: these are precisely the unrestricted connected multikernel
+counts for $k=1,2,3$.\cite{HHS2017}
+Their counts, including the breakdown by the number of vertices, agree
+with our independent small-kernel census.
+This is a catalogue check; it does not establish the count/rank/unrank
+contract for decorated graphs and arbitrary tree and unicyclic components.
+
+\paragraph{Two boundaries of this comparison.}
+First, for integer-vector letters with $\wt(z)=z$, a fixed packed word
+has increasing values $0\le z_1<\cdots<z_p$ and a linear equation
+$\sum_i m_i z_i=N$. Prefix bounds are linear too. Each fibre is therefore
+the integer points of a bounded rational polytope of dimension at most
+$q$. Fixed-dimensional lattice-point algorithms give an alternative
+classical route, beginning with Barvinok's counting theorem.
+\cite{Barvinok1994} See also Barvinok--Woods, Theorem~3.1 and the
+counting specialization discussed after Theorem~1.7.
+\cite{BarvinokWoods2003}
+Summing over packed words and using prefix binary search gives indexing
+for each fixed $q$. The cited fixed-dimension statement does not by
+itself supply a polynomial degree independent of $q$; nor does this
+linear-polytope description cover arbitrary implicit graded alphabets.
+The integer-vector case should consequently remain an illustration,
+not a separate novelty claim.
+
+Second, the signed construction uses the same split, now retaining
+fixed/pair kinds and orientation bits in the finite template. It requires
+effective indices for the involution's fixed letters and two-element
+orbits. Joint edge actions and reversals already have classical counting
+antecedents, as discussed above. Supplying the required reversal-word
+oracles and their costs is an additional algorithmic obligation;
+merely computing the involution does not supply them, as
+Proposition~\ref{prop:involution-obstruction} proves.
+
+\paragraph{Where the directed graph application enters.}
+Let $\mathcal G_{n,k}$ be the set of isomorphism classes of the directed
+graphs under consideration. The required input to the abstract index
+is an actual bijection
+\[
+ \mathcal G_{n,k}\ \simeq\
+ \bigsqcup_{K\in\mathcal K_k}
+ \{x:\wt(x)=n,\ x\text{ is admissible for }K\}/\Aut(K).
+\]
+The catalogue $\mathcal K_k$ consists of canonical forward multikernels,
+including just the empty kernel when $k=0$;
+its automorphisms act on vertices and individual arc slots. The directed
+forward-closure argument in Appendix~\ref{sec:forward-core-indexing}
+proves this bijection and $q\le7k+1$, including the fixed background
+slot. One must then prove that simplicity and the permitted graph
+restrictions become precisely the allowed fibre restrictions or base
+alphabets. Finally all those alphabets must satisfy uniform bit bounds.
+These are graph-specific obligations, not consequences of an abstract
+split theorem or of a structurally similar undirected decomposition.
+They explain why the full application merits a separate theorem even
+when the underlying orbit architecture is classical.
+
+Tree-based decomposition and unranking also appear together in
+Ekim--Shalom--Yirik's framework for weighted coloured trees, whose
+stated graph application is connected block graphs.
+\cite{ESY2024} This supplies further context for the tree oracles;
+the present comparison does not infer the signed kernel-prefix contract
+or its parameter dependence from that framework's abstract.
+
+\paragraph{The zero-excess background does not change the attribution.}
+The unicyclic component is a bracelet of rooted trees, a representation
+already used for graph generation by Karim--Sawada--Alamgir--Husnine
+\cite[Introduction]{KSAH2013}. Explicit-alphabet bracelet indexing is
+also prior art \cite{AGPD2021}; Adamson's thesis treats necklace
+indexing under linear constraints on symbol multiplicities
+\cite[Section~7.2]{Adamson2021}, which include a scalar weight condition.
+Appendix~\ref{sec:bracelet-prior-compression} distinguishes the source's
+numerical-budget bounds from binary-input bounds and explains how a
+retained free letter can be aggregated without enumerating its interval.
+The elementary parts of the present closure proof---finite automata,
+the Hadamard product, Burnside's lemma and budget marking---are thus
+classical or direct adaptations. They are supporting tools, not separate
+priority claims. The remaining graph-level work is to verify the chosen
+order and every interface, including degree caps, allowed cycle lengths,
+the component multiset, and uniform bit costs when the background is
+stored as one slot.
+
+\enlargethispage{\baselineskip}
+\paragraph{The contribution to assess.}
+The same-contract derivation succeeds at the level of qualitative
+parameterized graph indexing. Canonical prefixes and a common
+polynomial exponent can be supplied by specializing the classical
+split/count/code architecture; they are not inaccessible merely
+because an older source stated sampling or generation instead.
+A simpler type-first index would already solve the underlying
+existence question, and reproducing a bespoke order does not by
+itself establish novelty. The contribution to assess is the explicit
+graph specialization and its checked interfaces, together with the
+actual quantitative improvements over the stated dense baseline.
+This is not a new general principle or evidence that the complete
+theorem was previously published. The sharper bounds are not claimed
+superior to every optimized older-method adaptation.

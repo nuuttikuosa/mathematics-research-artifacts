@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper for mathematical results and this package for reproduction software. Permanent archive identifiers will be added after deposit."
+title: "Reproduction materials for Generation and indexing near functional digraphs"
+type: software
+version: "r18"
+license: CC0-1.0
+repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+authors:
+  - family-names: Kuosa
+    given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
+preferred-citation:
+  type: unpublished
+  title: "Generation and indexing near functional digraphs: Exact excess, implicit weighted alphabets, and complete backgrounds"
+  authors:
+    - family-names: Kuosa
+      given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
+  year: 2026
+  notes: "Manuscript revision r18; no permanent archive identifier has yet been assigned."

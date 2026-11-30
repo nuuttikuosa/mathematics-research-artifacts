@@ -1,0 +1,772 @@
+%
+%
+%
+%
+
+\section{Linear-delay generation under cycle and depth restrictions}
+\label{rl:section}
+
+We give explicit linear-space constructions for several restricted classes
+of functional digraphs.  The choice of representation is part of the
+statement.  We use a recursive order of rooted trees, rather than requiring
+the particular tree-code order of \cite{DPT2024}.  For prescribed numerical
+parameters the resulting delay is linear, including initialization and
+exhaustion.  For an arbitrary set of accepted component parameters, we
+separate quadratic preprocessing from the subsequent linear delay.
+
+The decomposition into tree multisets, cyclic arrangements and component
+multisets is classical, including the generic iterator framework of
+Mart\'inez and Molinero \cite{MM2003,MM2004}.  Restricted rooted-tree and
+partition generation also have substantial earlier literature
+\cite{Li1996,LR1999,RJ1976}.  The proof obligation here is the particular
+uniform worst-case interface under simultaneous restrictions.  It has
+three parts: a shape-independent completion test, constant-time selection
+of the next nonempty size--height class, and a copyable state whose size
+is proportional to the generated object.  None follows merely from a
+CAT bound or from testing restrictions on an unrestricted stream.
+
+Throughout this section, a functional digraph has one outgoing arc at each
+vertex.  A connected component consists of a directed cycle with a rooted
+tree attached at every cycle vertex; tree arcs point towards their roots.
+The \emph{depth} of a component is the maximum distance to its cycle, and
+the depth of a nonempty graph is the maximum of its component depths.
+We write $n$ for the number of vertices, $k$ for a component's cycle length,
+and $h$ for its depth.  For a possibly disconnected graph, $K$ denotes the
+total number of cyclic vertices and $m$ its number of components.
+
+Time is measured on a word RAM with $\Theta(\log(n+2))$-bit words.
+When a shared index serves all sizes up to a larger cap $N$, the word
+size is instead $\Theta(\log(N+2))$; the local state still occupies
+$O(n)$ such words.  Numerical parameters are word-sized.  Unless
+preprocessing is explicitly separated, delay includes the time before the
+first output and after the last output.  Working space excludes a read-only
+input and outputs retained by a consumer.  The current output itself has
+linear size and may be included in the workspace bound.  Empty graphs are
+handled separately when a maximum depth is prescribed.
+
+\subsection{A canonical order and the necklace interface}
+\label{rl:representation}
+
+For a rooted tree $T$, let $|T|$ and $\operatorname{ht}(T)$ denote its size
+and height.  Define its order recursively by comparing
+\[
+ \bigl(|T|,\operatorname{ht}(T),\text{the nondecreasing sequence of children of }T\bigr)
+\]
+lexicographically.  The children are themselves compared in the same
+recursive order.  A tree is encoded by the preorder sequence of pairs
+$(|T_v|,\operatorname{ht}(T_v))$, with children in this order.  Subtree sizes
+delimit every child code, so the encoding is unambiguous.  Comparing two
+such preorder encodings gives precisely the recursive tree order: different
+sizes or heights are decided at the root, while equal root classes are
+decided by the first different child.  Equal root sizes give equal code
+lengths, so no unresolved proper-prefix case occurs.  Consequently this
+is a canonical rooted-tree representation of $2|T|$ words.
+
+A multiset of rooted trees is represented by its nondecreasing sequence in
+this order.  A connected functional digraph is represented by the least
+rotation of its sequence of rooted-tree codes.  As in the usual
+tree-decorated-cycle description of functional digraphs
+\cite{DPT2024}, two such components are isomorphic if and only if their
+sequences agree up to rotation.  Reflections are not identified.
+For a disconnected graph we output its multiset of canonical components
+as a list in the deterministic order of the decomposition used below.
+Uniqueness follows from that decomposition; we perform no additional
+comparison sort of the entire graph.  This is the output contract of the
+construction itself.  The separate normalization in
+Theorem~\ref{thm:dpt-linear-original-normalization} can convert the graph
+to the original DPT whole-graph code in linear time and linear words,
+preserving these worst-case delay and word-space bounds.  This observation
+does not preserve a CAT total, constant auxiliary space, or a bit-space
+bound for a different generator.
+
+We use the following precise interface of
+Theorem~\ref{thm:necklace-linear}.  Given positive multiplicities
+$c_0,\ldots,c_{q-1}$ with sum $k$, the canonical fixed-content necklaces on
+the ordered alphabet $0,\ldots,q-1$ are generated exactly once.  First
+output, successor, and exhaustion each take $O(k)$ time.  A state consists
+of $O(k)$ explicitly stored words and can be copied in $O(k)$ time.
+A stateless successor is more than sufficient.  This is a worst-case
+interface, not a constant-amortized-time assertion.  The first-inversion
+structure underlying that theorem is due to Sawada and Williams
+\cite{SW2023}.
+
+\begin{lemma}[Linear alphabet construction]
+\label{rl:alphabet}
+Given a nondecreasing forest of total size $n$ in the recursive tree order,
+its distinct tree alphabet, multiplicities, and the correspondence from
+symbols to tree codes can be constructed in $O(n)$ time and space.
+\end{lemma}
+\begin{proof}
+The root-tree codes have total length $n$ pairs.  Compare adjacent codes
+and start a new alphabet block precisely when they differ.  A comparison
+costs at most the sum of the two code lengths, and every code participates
+in at most two comparisons.  Thus all equality tests, code copying, and
+block bookkeeping cost $O(n)$.  The codes are already sorted in the required
+alphabet order, so no sorting is needed.  The multiplicities sum to the
+number of roots, which is at most $n$.
+\end{proof}
+
+\subsection{Exact forest feasibility}
+\label{rl:forest-feasibility}
+
+The forest generator uses size and height classes before recursively
+choosing the shapes within a class.  A tree class $(a,g)$ is nonempty
+exactly when
+\begin{equation}
+\label{rl:tree-class}
+ (a,g)=(1,0)\quad\hbox{or}\quad a\ge2,\quad 1\le g\le a-1.
+\end{equation}
+The second case is realized by a path of length $g$ from the root, with
+the remaining vertices added as leaves of the root.
+
+Let $y$ be an admissible lower-bound tree of size $s$ and height at most
+$b$.  We ask for a nondecreasing sequence of exactly $j$ trees, all at
+least $y$, with total size $R$ and heights at most $b$.  A Boolean flag
+$\eta$ specifies whether some tree must have height exactly $b$.
+Write $\Phi_b(R,j,s,\eta)$ for feasibility.  Despite its definition using
+$y$, the answer depends only on $s$ and the displayed parameters.
+
+\begin{lemma}[Forest feasibility]
+\label{rl:phi}
+Negative remainders are infeasible.  For $R\ge0$,
+\begin{align}
+ \Phi_b(R,0,s,\eta)
+  &\iff R=0\ \hbox{and}\ \neg\eta,\label{rl:phi-empty}\\
+ \Phi_0(R,j,s,\eta)
+  &\iff s=1\ \hbox{and}\ R=j \qquad (j\ge1),\label{rl:phi-zero}\\
+ \Phi_b(R,j,s,\eta)
+  &\iff \begin{aligned}[t]
+       &js\le R\ \hbox{and}\\
+       &\bigl(\neg\eta\ \hbox{or}\ s\ge b+1\ \hbox{or}\
+       R-(j-1)s\ge\max(s+1,b+1)\bigr),\quad b,j\ge1.
+       \end{aligned}\label{rl:phi-positive}
+\end{align}
+If the number of trees is unrestricted, write
+$\Phi_b^*(R,s,\eta)=\bigvee_{j\ge0}\Phi_b(R,j,s,\eta)$.  Then
+\begin{align}
+ \Phi_b^*(0,s,\eta)&\iff\neg\eta,\label{rl:phi-star-empty}\\
+ \Phi_0^*(R,s,\eta)&\iff s=1\qquad(R>0),\label{rl:phi-star-zero}\\
+ \Phi_b^*(R,s,\eta)&\iff R\ge s\ \hbox{and}\
+                  (\neg\eta\ \hbox{or}\ R\ge b+1)
+                  \qquad(R,b>0).\label{rl:phi-star-positive}
+\end{align}
+All these tests take constant time.
+\end{lemma}
+\begin{proof}
+The empty case is immediate.  Height zero permits only the one-vertex
+tree, proving~\eqref{rl:phi-zero}.  Suppose $b,j\ge1$.  Every tree has size
+at least $s$, so $R\ge js$ is necessary.  If no maximum height is required,
+take $j-1$ copies of $y$ and one tree of size $R-(j-1)s$.  When this last
+size equals $s$, use another copy of $y$; when it is larger, a star has
+height at most $b$ and exceeds $y$ by size.  Sorting the chosen trees
+therefore gives a valid sequence.
+
+Now require height $b$.  If $s\ge b+1$, a height-$b$ tree of size $s$
+exists.  It exceeds $y$ by height when $\operatorname{ht}(y)<b$; when
+$\operatorname{ht}(y)=b$, use $y$ itself.  Any surplus size can be put
+into this tree by adding root leaves, retaining height $b$.  If $s\le b$,
+a height-$b$ tree must have size at least $b+1>s$.  The other $j-1$ trees
+require at least $(j-1)s$ vertices.  This proves the necessary inequality
+in the final alternative of~\eqref{rl:phi-positive}, and the path-with-root-
+leaves construction proves sufficiency.  These arguments do not depend
+on the shape of $y$.
+
+For unrestricted length, the case $R=0$ and the height-zero case are
+already settled.  When $R,b>0$, any nonempty sequence needs $R\ge s$;
+requiring height $b$ also needs $R\ge b+1$.  Conversely a single tree
+of size $R$ can be chosen at least $y$, with height $b$ if required,
+by the preceding constructions.  This proves the starred formulas.
+\end{proof}
+
+\subsection{Tied generation and constant-time class selection}
+\label{rl:tied-search}
+
+For example, take height bound $b=2$, three remaining roots, and a
+lower tree $y$ of size two.  If height two is required, total size six
+is impossible: three copies of the two-vertex path have height one.
+Total size seven is possible, using sizes $(2,2,3)$ and making the last
+tree a three-vertex path.  This is the surplus alternative in
+\eqref{rl:phi-positive}.  The test depends on the lower tree's size,
+not on a costly search through possible shapes.
+
+There are two mutually recursive tasks.  A tree task generates all trees
+of a given nonempty class $(a,g)$, possibly subject to being at least a
+reference tree $Y$ of that same class.  A sequence task generates a
+nondecreasing forest with remaining size $R$, root count $j$ (or $*$),
+height bound $b$, and requirement flag $\eta$.  It has a previous tree as
+a lower bound and may be tied to a reference sequence of the same total
+size and satisfying the same constraints.  A tie means that all earlier
+trees equal the corresponding reference trees.
+
+At a sequence position, use the next reference tree as the lower bound
+if the sequence is tied, and otherwise use its previous tree.  If neither
+exists, the lower class is $(1,0)$.  For a candidate class $(a,g)$ at least
+this lower class, test the tail using
+\begin{equation}
+\label{rl:tail-test}
+ \Phi_b(R-a,j-1,a,\eta\mathbin{\wedge}(g<b))
+ \quad\hbox{or}\quad
+ \Phi_b^*(R-a,a,\eta\mathbin{\wedge}(g<b)).
+\end{equation}
+If the test succeeds, enumerate trees of class $(a,g)$ above the lower
+tree when the classes agree, and without a reference when the class is
+strictly larger.  Append the selected tree and recurse on the tail.
+The tie remains exactly when that tree equals the reference tree.
+A nontrivial tree task is a sequence task for its children, with total
+size $a-1$, unrestricted child count, bound $g-1$, and a required maximum
+height $g-1$.  The children of $Y$, when present, are the reference sequence.
+
+\begin{lemma}[Correctness and absence of dead branches]
+\label{rl:no-dead-ends}
+The mutually recursive construction generates exactly the requested trees
+and forests in recursive lexicographic order, without repetitions.  Every
+visited search branch has an output completion.  A tree task with a
+same-class reference $Y$ outputs $Y$ first and only strictly larger trees
+afterwards.
+\end{lemma}
+\begin{proof}
+Proceed by induction on total size.  The one-vertex tree and empty
+sequence cases are immediate.  Every nontrivial tree is uniquely its
+sorted child sequence, and every nonempty sequence is uniquely its first
+tree followed by its tail.  Thus the displayed choices are disjoint and
+exhaust all valid objects, in the stated order.
+
+In a free sequence, Lemma~\ref{rl:phi} shows that feasibility of the tail
+depends on the selected tree's size, not its shape.  Hence every tree
+returned by an accepted class has a tail completion.  In a tied sequence,
+if the selected tree is strictly larger than the corresponding reference,
+the tie is released and the same argument applies.  If it equals the
+reference tree, the reference tail itself is a completion.  A valid
+same-class reference tree provides a valid reference child sequence, so
+the induction also applies inside a tree task.  There are therefore no
+dead branches hidden inside an accepted class.
+
+The reference object is feasible and is the least object admitted by its
+lower bound.  It is consequently the first output of a referenced task.
+All later outputs are strictly larger, by uniqueness.  A tied sequence
+cannot end before its reference while remaining equal: both have the same
+total size and all trees have positive size.
+\end{proof}
+
+It remains to avoid scanning quadratically many size--height classes at
+a sequence position.  For a fixed candidate size $a$, valid heights form
+$\{0\}$ when $a=1$ and $[1,\min(b,a-1)]$ when $a\ge2$.  All candidates
+with $g<b$ have the same test~\eqref{rl:tail-test}; only $g=b$ clears the
+maximum-height requirement.
+
+\begin{lemma}[Constant-time next class]
+\label{rl:class-jump}
+Given a sequence state, a non-strict lower class $L=(s,g_0)$ and an optional
+strict previous-class bound $A=(a_0,g_1)$, its next feasible class can be
+found, or its absence certified, in $O(1)$ word operations.
+\end{lemma}
+\begin{proof}
+Cases $R\le0$ and $j=0$ have no next class.  For $b=0$, the only possible
+class is $(1,0)$; it is feasible exactly when $j=*$ or $j=R$, and it must
+satisfy the two class bounds.  Suppose henceforth that $b\ge1$.
+
+Set $M=\max(1,s,a_0)$, omitting $a_0$ when $A$ is absent.  At size $M$,
+intersect the valid height interval with $g\ge g_0$ if $M=s$ and
+$g>g_1$ if $M=a_0$.  At most two tests are needed: the smallest remaining
+height below $b$, and the possible endpoint $b$.  If either succeeds,
+return the smaller feasible class.  Otherwise all later candidates have
+size $a\ge M+1$, so neither bound imposes any further height restriction.
+
+For a fixed tail requirement $\nu$, ignore temporarily whether the
+candidate height exists.  The possible candidate sizes form the following
+sets, where intervals with reversed endpoints are empty:
+\begin{align*}
+ j=1:\quad &
+ \mathcal I_0=\{R\},\qquad \mathcal I_1=\varnothing;\\
+ 2\le j<\infty:\quad &
+ \mathcal I_0=[1,\lfloor R/j\rfloor],\\
+ &\mathcal I_1=
+ [1,\min\{b,\lfloor(R-b-1)/(j-1)\rfloor\}]
+ \ \cup\ [b+1,\lfloor R/j\rfloor];\\
+ j=*:\quad &
+ \mathcal I_0=[1,\lfloor R/2\rfloor]\ \cup\ \{R\},\\
+ &\mathcal I_1=[1,\min\{\lfloor R/2\rfloor,R-b-1\}].
+\end{align*}
+For finite $j\ge2$, the required-height condition from Lemma~\ref{rl:phi}
+is
+\[
+ ja\le R,\qquad
+ a\ge b+1\quad\hbox{or}\quad
+ R-(j-1)a\ge\max(a+1,b+1).
+\]
+For $a\le b$, the last maximum is $b+1$, and
+$R\ge(j-1)a+b+1$ already implies $R\ge ja$.  For $a\ge b+1$, only
+$ja\le R$ remains.  This proves the two-interval formula.  For $j=*$,
+a nonempty tail needs $R-a\ge a$ and, if required, $R-a\ge b+1$;
+the empty tail is permitted exactly at $a=R$ with $\nu=0$.
+
+For submaximal candidate heights use $\mathcal I_\eta$.  If $b=1$,
+such a height exists only at $a=1$; if $b\ge2$, it exists at every
+$a\ge1$, with smallest value $0$ at $a=1$ and $1$ otherwise.
+For the candidate height $g=b$, use $\mathcal I_0$ and restrict to
+$a\ge b+1$.  Intersect each of these at most four intervals with
+$a\ge M+1$ and the relevant height-existence domain, take its smallest
+element, and compare the resulting at most four classes.  This is a
+constant number of arithmetic operations, including exhaustion.
+\end{proof}
+
+\begin{theorem}[Linear-delay exact forests]
+\label{rl:forest-linear}
+Forests of total size $n$, exactly $k$ roots and exact maximum height $h$
+can be generated in $O(n)$ worst-case delay and $O(n)$ workspace.  The
+state is explicit and can be copied in $O(n)$ time.
+\end{theorem}
+\begin{proof}
+Flatten the recursive construction into preorder decisions.  A complete
+output chooses one size--height token per vertex and a constant number of
+sequence-opening and sequence-closing controls per vertex.  Its decision
+path has length $O(n)$.  By Lemma~\ref{rl:no-dead-ends}, every visited
+branch has an output completion.  Between consecutive leaves, and before
+the first and after the last leaf, depth-first traversal therefore crosses
+$O(n)$ decision/control edges.  Lemma~\ref{rl:class-jump} implements the
+next choice or exhaustion at a decision in constant time.
+
+Two implementation details are essential.  First, store the current
+preorder tokens in two length-$n$ arrays.  A reference is an index into
+an already completed earlier sibling subtree, which stays unchanged
+while the later subtree is being filled.  No growing prefix tuple is
+copied.  Second, do not compare a completed tree with its reference.
+By Lemma~\ref{rl:no-dead-ends}, the first output of a referenced tree
+task is exactly its reference, and all subsequent outputs are greater.
+A one-bit first-output flag therefore updates the caller's tie in
+constant time.
+
+An explicit interpreter stores a constant-size record for each active
+tree or sequence continuation, with array indices rather than copied
+subtrees.  There are $O(n)$ such records: one tree record per selected
+vertex and at most a constant number of associated sequence records.
+A free list reuses finished records, so memory does not accumulate with
+the number of outputs.  The resume stack contains record indices only.
+All transitions have constant cost apart from the already bounded class
+query.  Copying the token arrays, record pool, free list, and resume stack
+takes $O(n)$ time and space.  This is an explicit-data snapshot, not an
+assumption that language-level generator objects can be copied.
+Finally, writing the current forest code costs $O(n)$ and fits the delay.
+\end{proof}
+
+\begin{corollary}[A prescribed connected component class]
+\label{rl:fixed-connected}
+Connected $n$-vertex functional digraphs with exact cycle length $k$ and
+exact depth $h$ have $O(n)$ worst-case delay and $O(n)$ workspace in the
+recursive-order representation.  Their states can be copied in $O(n)$ time.
+\end{corollary}
+\begin{proof}
+Generate the forests of Theorem~\ref{rl:forest-linear}, construct their
+alphabets by Lemma~\ref{rl:alphabet}, and generate all necklaces of the
+resulting content through the stated necklace interface.  Every forest
+has at least one necklace.  Thus a forest transition consists of one
+necklace exhaustion, one forest successor, one alphabet construction,
+and one necklace initialization, altogether $O(n)$.  Inside a forest,
+the necklace cost is $O(k)\le O(n)$, and expanding symbols to tree codes
+costs $O(n)$.  Each component determines its tree multiset and necklace,
+so there are no repetitions.  All simultaneously live arrays and states
+occupy $O(n)$ words and have explicit snapshots.
+\end{proof}
+
+\subsection{A one-dimensional index for arbitrary allowed part sizes}
+\label{rl:partitions}
+
+We next need integer partitions with parts in an arbitrary prescribed set
+$S\subseteq[1,N]$.  Multiply restricted partition generation has a long
+history; for example, Riha and James allow prescribed part sets and
+multiplicity restrictions \cite{RJ1976}.  We give the following elementary
+index because the required simultaneous delay and space bounds follow
+directly from it.  We make no novelty claim for the max--min dynamic
+programming principle.
+
+For $R>0$, let $M[R]$ be the largest possible minimum part among
+$S$-partitions of $R$, and put $M[R]=0$ when no such partition exists.
+Set $M[0]=N+1$, a feasibility sentinel for the empty partition.
+
+For instance, with $S=\{3,5\}$ we have $M[10]=5$ from $(5,5)$ and
+$M[11]=3$ from $(3,3,5)$.  A remainder of eleven can therefore be
+completed with minimum three, but not minimum four.  The scalar $M[R]$
+answers every lower-bound query for that same remainder; no separate
+table indexed by both $R$ and the lower bound is needed.
+
+\begin{lemma}[Maximum-minimum index]
+\label{rl:maxmin}
+The array $M[0],\ldots,M[N]$ is computed by
+\begin{equation}
+\label{rl:maxmin-recurrence}
+ M[R]=\max_{\substack{a\in S\\a\le R}}
+                 \min\{a,M[R-a]\}\qquad(1\le R\le N),
+\end{equation}
+where a maximum over the empty set is zero.  Preprocessing takes
+$O(N|S|+N)$ time and $O(N)$ space.  For positive $R$, a completion with
+all parts at least $L$ exists if and only if $M[R]\ge L$.
+\end{lemma}
+\begin{proof}
+Appending a part $a$ to a partition of $R-a$ changes its minimum to the
+minimum of $a$ and the former minimum.  Conversely, remove any part
+from a partition of $R$.  Sorting the resulting multiset does not change
+its minimum.  Maximizing these two observations gives
+\eqref{rl:maxmin-recurrence}.  A zero entry for an unreachable remainder
+cannot produce a false positive.  Increasing $R$ permits ordinary
+one-dimensional dynamic programming with at most $|S|$ candidates per
+entry.  Membership in $S$ can be stored in a length-$N$ Boolean array.
+The threshold statement is exactly the definition of $M$.
+Moreover, if $R>0$ and $M[R]>0$, then $M[R]$ is itself an allowed part
+and is the first part of some feasible nondecreasing partition.
+\end{proof}
+
+\begin{theorem}[Linear-delay prescribed-part partitions]
+\label{rl:partition-linear}
+After the preprocessing of Lemma~\ref{rl:maxmin}, all nondecreasing
+$S$-partitions of any target $n\le N$ can be generated in lexicographic
+order with $O(n)$ worst-case delay, including first output and exhaustion
+after preprocessing.  The index occupies $O(N)$ words and can be shared
+between all target sizes; a current partition occupies $O(n)$ words.
+\end{theorem}
+\begin{proof}
+First consider the lexicographically least completion of remainder $R$
+with lower bound $L$.  The empty remainder has the empty completion.
+For positive $R$, fail immediately if $M[R]<L$.  Otherwise scan
+$a=L,L+1,\ldots$ for the first value satisfying
+\begin{equation}
+\label{rl:part-choice}
+ a\in S,\qquad M[R-a]\ge a.
+\end{equation}
+A choice exists by $a=M[R]$.  Append the smallest such $a$ and continue
+with remainder $R-a$ and lower bound $a$.  The test is exact, so the
+greedy construction is the lexicographically first completion.  A
+successful scan checks at most $a$ integers, even though its starting
+point can be greater than one.  Summing the chosen parts over the
+descent gives exactly the original remainder $R$.  Thus all candidate
+checks during a complete descent cost $O(R)$, rather than $O(R^2)$.
+
+Now let $p=(p_0,\ldots,p_{\ell-1})$ be the current partition, and let
+$R_i=\sum_{j=i}^{\ell-1}p_j$.  A replacement of the suffix at pivot $i$
+by a partition whose first part exceeds $p_i$ exists exactly when
+\begin{equation}
+\label{rl:pivot}
+ M[R_i]>p_i.
+\end{equation}
+Necessity follows from the definition of $M$.  For sufficiency, a
+partition attaining minimum $M[R_i]$ is the required witness.  Scan
+pivots from right to left, accumulating their suffix sums; each failed
+pivot costs constant time by~\eqref{rl:pivot}.  At the first successful
+pivot, scan $a=p_i+1,p_i+2,\ldots$ for the first choice satisfying
+\eqref{rl:part-choice}, and complete $R_i-a$ by the preceding greedy
+routine with lower bound $a$.  The replacement scan costs at most $a$,
+and the completion costs $O(R_i-a)$.  All pivot work and output copying
+therefore cost $O(n)$.  If every pivot fails, the current partition is last.
+
+The rightmost feasible pivot, smallest feasible replacement and smallest
+completion give the immediate lexicographic successor.  Positive
+fixed-sum partitions cannot be proper prefixes of one another, so
+varying the number of parts creates no exception.  Candidate loops are
+entered only at positive remainders; $M[0]$ is consulted only to accept
+an exactly exhausted suffix.  It is never selected as an actual part.
+\end{proof}
+
+\subsection{Arbitrary component-wise restrictions}
+\label{rl:arbitrary-P}
+
+Let $P$ be a stable read-only set of accepted pairs $(k,h)$, supplied by
+constant-time membership queries.  Every component, rather than only
+the whole graph, must satisfy $P$.
+
+\begin{lemma}[Component existence and shared row metadata]
+\label{rl:component-sizes}
+A connected component of size $i$ with exact $(k,h)$ exists precisely when
+\[
+ h=0\ \hbox{and}\ i=k,
+ \qquad\hbox{or}\qquad
+ h\ge1\ \hbox{and}\ i\ge k+h.
+\]
+Consequently the allowed component sizes up to $N$ are
+\begin{equation}
+\label{rl:allowed-sizes}
+ S=\{k:(k,0)\in P\}\ \cup\ [q,N],
+ \qquad q=\min\{k+h:(k,h)\in P,\ h>0\},
+\end{equation}
+where the interval is empty if the minimum does not exist or exceeds $N$.
+In $O(N^2)$ queries and $O(N)$ words, one can prepare metadata that lets
+a size-$i$ connected iterator, for any $i\le N$, move between its nonempty
+accepted $(k,h)$ classes in $O(i)$ time per move, including first class
+and exhaustion.
+\end{lemma}
+\begin{proof}
+At depth zero all vertices are cyclic.  At positive depth $h$, a longest
+path to the cycle uses $h$ transient vertices in addition to the $k$
+cyclic vertices, proving necessity.  For sufficiency attach a path of
+length $h$ to one cycle vertex and add surplus vertices as root leaves.
+This also proves~\eqref{rl:allowed-sizes}.
+
+For each $k\le N$, store the bit for $(k,0)\in P$ and the least positive
+accepted height $\mu_k$ with $k+\mu_k\le N$, or an infinity marker.
+A scan of the relevant input triangle takes $O(N^2)$ queries and stores
+only $O(N)$ words.  These row minima do not depend on $i$.
+At size $i$, a positive-height row is nonempty exactly when
+$\mu_k\le i-k$; the zero-height case is possible only at $k=i$.
+Thus empty rows are skipped by their metadata.  Inside a nonempty row,
+scan subsequent heights only up to $i-k$ to find the next accepted one.
+Between successive nonempty pairs there is at most one residual row
+scan of length $i$ and one scan of at most $i$ row minima.  The same
+bound covers first pair and exhaustion, with no list of all pairs stored.
+\end{proof}
+
+\begin{lemma}[Multisets from copyable catalogues]
+\label{rl:catalogue-composition}
+Suppose a size-$i$ component catalogue has $O(i)$ worst-case delay and
+an explicitly copyable $O(i)$-word state.  For a size partition
+$n=\sum_i p_i i$, all products of $p_i$-element component multisets can
+be generated in $O(n)$ delay and $O(n)$ space, including initialization
+and exhaustion, provided each used catalogue is nonempty.
+\end{lemma}
+\begin{proof}
+The deterministic output order of a catalogue defines a total order;
+numeric ranks and a stored component table are unnecessary.  Represent a
+$p_i$-element multiset by $p_i$ nondecreasing catalogue states.  To
+advance, try positions from right to left.  When one state advances,
+copy it to every later position.  A complete carry, including failed
+exhaustion tests and state copies, costs $O(p_i i)$.  Initializing or
+resetting the multiset has the same cost.  Cartesian-product carries
+over all sizes cost at most
+\[
+ \sum_i O(p_i i)=O(n).
+\]
+Stored states have that same total size.  Shared read-only metadata is
+kept once, and immutable current code buffers may be shared safely.
+Mutable token arrays and continuation records are copied explicitly.
+This is the ordinary combination-with-repetition order, so every
+component multiset and product occurs exactly once.
+\end{proof}
+
+\begin{theorem}[Arbitrary accepted component pairs]
+\label{rl:arbitrary-linear}
+Let $P$ be a read-only constant-time membership set of pairs $(k,h)$.
+For $n$-vertex functional digraphs whose every component satisfies $P$,
+both the connected and disconnected classes admit $O(n^2)$ preprocessing,
+$O(n)$ worst-case delay thereafter, and $O(n)$ additional workspace.
+The output uses the recursive-order representation.  One size-$N$ index
+can serve all target sizes $n\le N$, with $O(N)$ shared metadata and
+$O(n)$ local iterator state.
+\end{theorem}
+\begin{proof}
+Prepare the row metadata of Lemma~\ref{rl:component-sizes}.  Combining
+its $O(i)$ pair transitions with Corollary~\ref{rl:fixed-connected}
+gives an $O(i)$-delay accepted connected catalogue at every size $i$.
+The local state is $O(i)$ and explicit; all catalogues share the same
+row metadata and membership input.
+
+Compute $S$ from~\eqref{rl:allowed-sizes} and prepare its maximum-minimum
+index.  This adds $O(N|S|+N)\le O(N^2)$ preprocessing and $O(N)$ shared
+words.  Generate the $S$-partitions of $n$ by
+Theorem~\ref{rl:partition-linear}, and for each partition generate its
+component multisets by Lemma~\ref{rl:catalogue-composition}.  Every
+$S$-partition has a graph, so a partition transition consists only of
+one product exhaustion, one linear partition successor, and one linear
+product initialization.  It therefore costs $O(n)$.
+
+Every graph determines its component-size partition and, within each
+size, its component multiset.  The construction is consequently exhaustive
+and has no isomorphic repetitions.  The two shared indices occupy
+$O(N)$ words; all local states and current output total $O(n)$.
+For $N=n$ this is the asserted linear additional workspace.
+\end{proof}
+
+\begin{proposition}[The preprocessing distinction is necessary]
+\label{rl:oracle-lower-bound}
+In the arbitrary membership-oracle model, an inclusive first-output or
+empty-class certification bound of $o(n^2)$ is impossible in general.
+\end{proposition}
+\begin{proof}
+There are $\Theta(n^2)$ feasible positive pairs $(k,h)$ with $k+h\le n$.
+An oracle can reject every pair, or accept exactly one unqueried feasible
+pair.  In the latter case an accepted connected $n$-vertex component
+exists.  Until all relevant queries are resolved, an algorithm cannot
+distinguish an empty output class from that nonempty class.  The same
+argument applies to disconnected generation because that component is
+itself an accepted graph.  Thus the separated preprocessing statement
+must not be presented as linear delay including all pre-output work.
+\end{proof}
+
+\begin{corollary}[One common exact pair, without preprocessing]
+\label{rl:fixed-disconnected}
+When every component must have the same prescribed exact $(k,h)$,
+disconnected $n$-vertex graphs have $O(n)$ delay and $O(n)$ space,
+including initialization and exhaustion, with no quadratic preprocessing.
+\end{corollary}
+\begin{proof}
+If $h=0$, the only allowed component size is $k$, giving the single size
+partition of repeated $k$ when $k$ divides $n$.  If $h>0$, all component
+sizes are at least $L=k+h$.  Such partitions have a direct linear-time
+successor.  The smallest partition of $R\ge L$ with minimum at least
+$L$ is $L$ repeated $\lfloor R/L\rfloor-1$ times, followed by
+$L+(R\bmod L)$.  At a suffix pivot with total $R$ and current part $x$,
+put $a=x+1$.  If $R\ge2a$, choose $a$ and the smallest completion of
+$R-a$ with minimum $a$; otherwise the only possible larger first part
+is the one-part suffix $R$.  The rightmost pivot with $R>x$ is used.
+All scans and writes cost $O(n)$.  Apply
+Lemma~\ref{rl:catalogue-composition} with the fixed-pair connected
+catalogues.  No input-pair or max--min preprocessing is needed.
+\end{proof}
+
+\begin{corollary}[An exact global depth with arbitrary $P$]
+\label{rl:global-P}
+The class in Theorem~\ref{rl:arbitrary-linear} may additionally be
+restricted to exact global maximum depth $H$, retaining $O(n^2)$
+preprocessing, $O(n)$ subsequent delay, and $O(n)$ workspace.
+\end{corollary}
+\begin{proof}
+For $H>0$, split a graph uniquely into its components below height $H$
+and its nonempty multiset of components of height exactly $H$.  Prepare
+shared indices for the two restrictions $P\cap\{h<H\}$ and
+$P\cap\{h=H\}$.  For each size split $a+(n-a)$ with $n-a>0$, the two
+max--min arrays decide in constant time whether both graph catalogues
+are nonempty; their zero entries use the empty-partition sentinel.
+Scanning to the next feasible size split costs at most $O(n)$.
+The product of its two catalogues has next/reset cost and state size
+$O(a)+O(n-a)=O(n)$.  Every visited product is nonempty and the split is
+intrinsic, so the construction is duplicate-free.  For $H=0$, use only
+the depth-zero restriction.  A constant number of size-$n$ indices still
+costs $O(n^2)$ preprocessing and $O(n)$ words.
+\end{proof}
+
+\subsection{Simultaneous vertex, cycle, component and height parameters}
+\label{rl:joint-parameters}
+
+The arbitrary-$P$ result does not by itself impose additional totals of
+cyclic vertices or components.  Without an extra arbitrary $P$, these
+totals have a more direct structure.  Let $\mathcal B(n,K,m,b)$ be the
+class with $n$ vertices, $K$ cyclic vertices, $m$ components and every
+component depth at most $b$.  Let $\mathcal E(n,K,m,b)$ require every
+component depth exactly $b$.
+
+For nonempty graphs and $b\ge1$, $\mathcal B$ is nonempty exactly when
+$1\le m\le K\le n$; $\mathcal E$ additionally requires
+$n-K\ge bm$.  For $b=0$, both are cycle unions and require $n=K$.
+The empty graph is admitted exactly at $n=K=m=0$.  Necessity follows
+from one cycle per component and at least $b$ transient vertices per
+positive-depth component.  Sufficiency follows by assigning cycle
+lengths and attaching paths with surplus root leaves.
+
+\begin{lemma}[Resource partitions]
+\label{rl:resource-partitions}
+The following two structural families have $O(n)$ worst-case delay and
+$O(n)$ state: partitions of $K\le n$ into exactly $m$ positive parts,
+and nonnegative vectors $d_1,\ldots,d_m$ satisfying
+$\sum_j w_jd_j=T\le n$, when $w_j\ge1$ and $w_m=1$.
+\end{lemma}
+\begin{proof}
+For fixed-length partitions, a remaining sum $R$ with $q$ parts of
+minimum $L$ is feasible exactly when $qL\le R$.  Its smallest completion
+is $L$ repeated $q-1$ times followed by $R-(q-1)L$.  A successor scans
+rightmost pivots; at pivot $i$, put $a=p_i+1$ and accept precisely when
+$(m-i)a$ does not exceed its suffix sum.  Fill the suffix by the displayed
+smallest completion.  This costs $O(m)\le O(n)$, including exhaustion.
+
+For the weighted vectors, start with all nonfinal entries zero and final
+entry $T$.  In lexicographic order, choose $d_j$ from zero through the
+largest value compatible with the remaining budget.  Every prefix has
+a completion because the final weight is one.  Explicitly, scan from
+right to left for the first nonfinal coordinate whose later coordinates
+contain budget at least $w_j$.  Increase $d_j$ by one, set the later
+nonfinal coordinates to zero, and put their remaining budget in $d_m$.
+If none exists, the vector is last.  Suffix budgets are accumulated in
+one scan; resetting the suffix takes another, giving $O(m)$ time and
+$O(m)$ state.  No infeasible branch is traversed.
+\end{proof}
+
+\begin{theorem}[Per-component depth constraints with prescribed totals]
+\label{rl:resource-linear}
+Both $\mathcal B(n,K,m,b)$ and $\mathcal E(n,K,m,b)$ have $O(n)$
+worst-case delay and $O(n)$ workspace, including initialization and
+exhaustion, in the recursive-order representation.  States are explicit
+and copyable in $O(n)$ time.
+\end{theorem}
+\begin{proof}
+Handle infeasible and empty cases by the preceding arithmetic tests.
+Partition $K$ into the $m$ cycle lengths.  Within a group of equal cycle
+length $k$, of multiplicity $r$, put the transient counts in nondecreasing
+order $t_1\le\cdots\le t_r$.  For $b\ge1$, set baseline $D=0$ for
+$\mathcal B$ and $D=b$ for $\mathcal E$, and write uniquely
+\[
+ t_j=D+\sum_{\ell=1}^{j}d_\ell,\qquad d_\ell\ge0.
+\]
+The group's transient total is
+$rD+\sum_{\ell=1}^{r}(r-\ell+1)d_\ell$.  Across all groups this gives
+$m$ weights, each group contributing $r,r-1,\ldots,1$, and total budget
+$n-K-mD$.  The final weight is one.  Lemma~\ref{rl:resource-partitions}
+generates both the cycle partition and these delta vectors in linear
+delay, and every resulting type $(k,t)$ is feasible.
+
+For a type of total size $i=k+t$, the exact-depth catalogue is given by
+Corollary~\ref{rl:fixed-connected}.  For the bounded-depth catalogue,
+if $t=0$ its sole feasible depth is zero; if $t>0$ its feasible depths
+are exactly $1,\ldots,\min(b,t)$.  Visit these nonempty exact-depth
+catalogues in order.  Each transition and the local state cost $O(i)$;
+no dense $(k,h)$ scan is introduced.  For repeated identical types take
+component multisets and then their Cartesian product.  The argument of
+Lemma~\ref{rl:catalogue-composition}, now indexed by types rather than
+only sizes, gives total cost and state $\sum i=n$.
+
+Cycle-length multisets and, within each equal cycle length, transient-size
+multisets are intrinsic graph data.  Equal-type component multisets are
+the remaining choices.  The decomposition is therefore bijective.
+All structural choices have outputs, so a structural successor adds
+only $O(n)$ initialization to the linear catalogue delay.  For $b=0$
+all transient counts vanish and only the fixed-length cycle partition
+is needed.  Copying all scalar vectors and component states costs $O(n)$.
+\end{proof}
+
+\begin{theorem}[An exact global depth with prescribed totals]
+\label{rl:joint-linear}
+Nonempty functional digraphs with prescribed $n$ vertices, $K$ cyclic
+vertices, $m$ components and exact global maximum depth $H$ have
+$O(n)$ worst-case delay and $O(n)$ workspace, including initialization
+and exhaustion, in the recursive-order representation.
+\end{theorem}
+\begin{proof}
+For $H=0$, require $n=K$ and use the cycle-union case of
+Theorem~\ref{rl:resource-linear}.  Suppose $H\ge1$, put $T=n-K$, and
+split uniquely into low components of depth below $H$ and high components
+of depth exactly $H$.  Let $q$ be the number of high components, $r$
+their cyclic vertices and $s$ their total vertices.  Necessarily
+\[
+ 1\le q\le\min\{m,\lfloor T/H\rfloor\}.
+\]
+If $q=m$, the low graph is empty and the only split is $(r,s)=(K,n)$.
+If $q<m$, choose
+\[
+ q\le r\le K-(m-q).
+\]
+For $H=1$, the low graph consists of cycles, so $s=r+T$ is forced.
+For $H\ge2$, choose
+\[
+ r+Hq\le s\le r+T.
+\]
+The corresponding product is
+\[
+ \mathcal B(n-s,K-r,m-q,H-1)
+ \ \times\ \mathcal E(s,r,q,H).
+\]
+Every displayed product is nonempty.  The high part has at least $q$
+cyclic vertices and $Hq$ transient vertices.  For $H\ge2$, the low
+positive depth bound permits every nonnegative transient count; for
+$H=1$, the chosen value of $s$ makes its transient count zero.
+The cycle-count interval ensures enough cyclic vertices for its $m-q$
+components.  Conversely every graph of global height $H$ determines
+exactly one such $(q,r,s)$ and one pair of factors.
+
+The integer intervals can be traversed with constant scalar work per
+new split, and there are no empty split blocks.  The two catalogue
+costs and states from Theorem~\ref{rl:resource-linear} add to
+$O(s)+O(n-s)=O(n)$.  Product carries and resets satisfy the same bound.
+This proves the delay, space, exhaustion and uniqueness statements.
+\end{proof}
+
+Theorems~\ref{rl:arbitrary-linear} and~\ref{rl:joint-linear} describe
+different extensions.  We have not proved the same linear-delay bound
+for an arbitrary common $P$ imposed simultaneously with all totals
+$K,m,H$.  The output convention remains the recursive order defined
+above; the separate linear normalizer supplies the original DPT code
+when needed.  These distinctions isolate the remaining parameter-combination
+questions from the constructions proved here.

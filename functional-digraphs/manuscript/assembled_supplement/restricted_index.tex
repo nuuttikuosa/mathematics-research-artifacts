@@ -1,0 +1,140 @@
+\subsection{Indexing with simultaneous component and global restrictions}
+\label{sec:restricted-indexing}
+
+The preceding oracle construction also handles restrictions whose simultaneous
+imposition is not covered by the linear-delay enumeration theorem.  The result
+below is a generating-function composition consequence, for which no priority
+claim is made.  Its order is specified explicitly and differs from both the
+unrestricted indexing order above and the DPT reverse-search order.
+
+The additional idea is an inclusion--exclusion with only two terms.
+To enforce a maximum height \emph{exactly} $H$, count objects of height
+at most $H$ and subtract those of height less than $H$. During unranking,
+one bit records whether a height-$H$ component is still required. For
+example, after selecting a component of height $H$, the remaining
+components need only satisfy the upper bound; retaining the exact-height
+requirement would incorrectly insist on a second such component.
+All counts in a subtraction must use the same alphabet order and the
+same threshold. The proof spells this out for periodic cycles as well
+as for multisets.
+
+\begin{theorem}
+Let $P\subseteq\{1,\ldots,n\}\times\{0,\ldots,n-1\}$ be given by its
+membership table.  The isomorphism classes of nonempty functional digraphs
+with $n$ vertices, exactly $K$ cyclic vertices, exactly $m$ components,
+maximum depth exactly $H$, and $(k,h)\in P$ for every component of cycle
+length $k$ and depth $h$, admit counting, ranking, and unranking in polynomial
+bit time and polynomial space.  The ranking order is the parameter-first
+recursive order defined below.  In particular, this gives polynomial-delay
+enumeration of the class, and exact uniform sampling in expected polynomial
+bit time using fair random bits.
+\end{theorem}
+
+\begin{proof}
+We construct three tables in dependency order: height-refined rooted
+trees, cycle/depth-refined components, and multisets of components with
+global resource totals. Only the last stage has three additive resources,
+namely vertices, cyclic vertices, and components. Their number is fixed,
+so truncated multivariate coefficient arrays are polynomial in $n$.
+
+First order rooted trees by $(i,h,r)$, where $i$ is their size, $h$ their
+exact height, and $r$ their recursively defined rank within that parameter
+class.  Write $t_{i,h}$ for the class size.  The initial value is $t_{1,0}=1$,
+and other height-zero counts vanish.  For $h\geq1$,
+\[
+ t_{i,h}=[z^{i-1}]\left(
+ \prod_{\substack{j<i\\0\leq g<h}}(1-z^j)^{-t_{j,g}}
+ -\prod_{\substack{j<i\\0\leq g<h-1}}(1-z^j)^{-t_{j,g}}
+ \right).
+\]
+This counts the child multisets whose maximum height is exactly $h-1$.
+The table is computed in increasing size and has $O(n^2)$ entries.
+
+We use a general tail-count observation.  Let an ordered alphabet have a
+fixed-dimensional nonnegative resource vector $c(x)$ per letter, with its
+first coordinate positive.  Restrict to eligible letters and distinguish
+a predicate $B(x)$.  Let $F(R,L,b)$ count nondecreasing words of resource
+sum $R$, with letters at least $L$, requiring a $B$-letter when $b=1$.
+It is the difference $F_{\rm all}-bF_{\rm low}$, where the latter term
+forbids $B$-letters.  For positive first remaining resource, the next-letter
+rank contribution is
+\[
+ F(R,L,b)-F(R,x,b).
+\]
+For an eligible letter $x$, removal of one copy of the minimum gives
+\[
+ F(R,x,b)-F(R,x+1,b)
+   =F(R-c(x),x,b\land\neg B(x)).
+\]
+For an ineligible ordinal the left side is zero.  Thus binary search for
+the largest $x$ whose contribution does not exceed the residual rank
+selects a feasible letter, even when the eligible alphabet has gaps.
+The sentinel at the end of the alphabet has tail count zero.  Positivity
+of the first resource excludes ambiguities from proper prefixes.  At
+resource sum zero the empty continuation counts one precisely if $b=0$.
+
+For a tree of height $h$, take resources to be child sizes, allow heights
+below $h$, and use $B(x)=[\operatorname{height}(x)=h-1]$.  Tail counts are
+the same differences of Euler products with each parameter block replaced
+by its intersection with the ordinal tail.  This proves tree ranking and
+unranking in the stated order.  During unranking, select numeric child
+tokens first and recursively decode actual trees only after all these
+tokens have been chosen.
+
+Next, fix a component size $i$, cycle length $k$, and depth $h$.  Apply the
+weighted-cycle threshold automaton to the globally ordered tree alphabet.
+In one calculation allow heights at most $h$; in the other allow heights
+below $h$.  Both use \emph{the same global ordinals and the same threshold
+word}, including thresholds containing excluded letters.  Restriction
+changes only transition multiplicities: greater-than-barrier counts are
+interval intersections and the equality edge is retained exactly when
+its letter is allowed.  The finite-memory property and uniqueness of a
+closed state path for each periodic word are preserved by this restriction.
+Subtracting the two weighted Burnside sums therefore counts precisely the
+cycles containing a height-$h$ tree.  This subtraction applies to both
+total counts and threshold counts; their difference supplies ranking.
+The original full threshold is retained in every divisor term.  The usual
+prefix binary search supplies unranking, using arbitrary global ordinals
+as candidate thresholds.  For $h=0$ this recovers the unique pure $k$-cycle
+when $i=k$.
+
+Order component letters by $(i,k,h,r)$ using these within-class ranks.
+There are $O(n^3)$ parameter blocks.  Allow exactly the blocks with
+$h\leq H$ and $(k,h)\in P$, assign resource vector $(i,k,1)$, and set
+$B(x)=[h=H]$.  For an ordinal lower bound $L$, let $b_{i,k,h}(L)$ be the
+number of letters in that block at least $L$.  The all-letter tail count is
+\[
+ F_{\rm all}(R,Q,M,L)=
+ [z^R u^Q v^M]\prod_{\substack{h\leq H\\(k,h)\in P}}
+       (1-z^i u^k v)^{-b_{i,k,h}(L)}.
+\]
+Define $F_{\rm low}$ by excluding the blocks $h=H$.  The required tail
+count is $F_{\rm all}-bF_{\rm low}$.  The tail-count observation proves
+the multivariate telescoping rule, including repeated components and the
+update $b\leftarrow b\land[h<H]$.  Initialize $(R,Q,M)=(n,K,m)$ and $b=1$.
+
+Finally, each truncated product has at most $(n+1)^3$ coefficient cells,
+and each binomial factor requires at most $n+1$ terms.  Its coefficients
+are $\binom{b+j-1}{j}$ with $j\leq n$ and polynomial-bit $b$, computed
+without listing any of the $b$ letters.  Tree counts are at most $4^n$;
+the elementary labelled-function bound gives polynomial bit lengths for
+component and graph counts as well.  All intermediate positive coefficient
+counts also have polynomial bit length.  Thus the number and cost of
+coefficient and binary-search operations are polynomial.
+
+No recursive object decoding is performed for a binary-search candidate.
+After a numeric component word is selected, its decoded components have
+total size $n$; after a child word is selected, its decoded subtrees have
+the prescribed total size.  Hence the actual recursive tree decoding has
+only $O(n)$ calls, each with polynomial local work.  Ranking similarly
+processes each actual subtree before its parent.  This establishes the
+claimed bit-time and space bounds.  Consecutive ranks give polynomial
+delay, and a uniformly sampled rank gives the stated sampling consequence.
+\end{proof}
+
+The result does not assert linear delay for the joint restricted class.
+It excludes the empty graph, whose maximum depth requires a separate
+convention.  Removing an exact parameter restriction by summing its
+polynomially many feasible values preserves polynomial counting and
+indexing, after specifying the resulting order of parameter blocks.
+
