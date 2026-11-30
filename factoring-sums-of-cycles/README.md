@@ -1,5 +1,8 @@
 # The Complexity of Factoring Sums of Cycles
 
+Published on Hexagon as [hexagon:2611.01191](https://hexagonmath.org/2611.01191).
+[Version 1](https://hexagonmath.org/2611.01191v1) was published on 27 November 2026.
+
 Computational checks for Nuutti Kuosa's paper. The paper determines the decision and counting complexity of nontrivial direct-product factorization of finite permutation dynamical systems. These seven separately implemented finite checks exercise the algebraic construction, SAT correspondence, routing geometry, size parameters and characteristic-polynomial comparison used in the paper.
 
 The general results are proved in the paper. Passing these finite checks is supporting evidence, not a proof of the unbounded statements or formal verification. This directory contains scripts and reproduction files only; the manuscript is distributed separately.

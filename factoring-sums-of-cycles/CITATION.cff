@@ -9,10 +9,16 @@ authors:
     given-names: Nuutti
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
+  type: report
   title: "The Complexity of Factoring Sums of Cycles"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
+  url: "https://hexagonmath.org/2611.01191"
+  identifiers:
+    - type: other
+      value: "hexagon:2611.01191"
+      description: "Hexagon identifier"
+  notes: "Hexagon preprint; version 1 published 27 November 2026."
