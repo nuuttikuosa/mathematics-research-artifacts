@@ -92,7 +92,7 @@ def main():
         absent=set(keys)-set(bib)
         if absent: raise ValueError('Missing bibliography items: '+str(absent))
         (out/'references.tex').write_text('\n\n'.join(bib[k] for k in keys)+'\n',encoding='utf-8')
-    seed=aux_values(R/'reference_seeds'/'legacy_labels.tex')
+    seed={}
     um=stub(a/'external_labels.tex',crossm,R/'technical_appendices.aux','S-',seed)
     us=stub(b/'external_labels.tex',crosss,R/'hexagon_main.aux','M-',seed)
     pre=read('preamble.tex')

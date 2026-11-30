@@ -1,31 +1,16 @@
 {
   "status": "PASS",
-  "revision": "r20",
+  "revision": "r21",
   "documents": {
     "main": {
       "pages": 33,
-      "pdf_sha256": "16493efd56d7a21d9e5f9d49102b701b6b341321a8438efa3f8e4aec1fd6b8b1",
-      "visually_inspected_pages": [
-        3,
-        7,
-        17,
-        27,
-        28,
-        29
-      ]
+      "pdf_sha256": "55870aa16f623d0d8c2cd33287cf85eb5244e61dc6104e632d85019f455b673e",
+      "visually_inspected_pages": []
     },
     "technical": {
       "pages": 211,
-      "pdf_sha256": "652e4f8a9268265ad53186ffe440f8446190c92c5ff707afb438545e163c06bc",
-      "visually_inspected_pages": [
-        2,
-        5,
-        23,
-        48,
-        64,
-        97,
-        192
-      ]
+      "pdf_sha256": "b4259fa69140f3ceaf0cc7fdfabcad96bf6644dc85c48a7413727172aad253fe",
+      "visually_inspected_pages": []
     }
   },
   "compilation_layout_warnings": [],

@@ -1,7 +1,7 @@
 # Reference programs and bounded checks
 
 These files accompany *Generation and indexing near functional digraphs* and
-its technical companion (r20, 30 November 2026). They are reference implementations
+its technical companion (r21, 30 November 2026). They are reference implementations
 and finite comparison programs. `SOURCE_PROVENANCE.json` records their
 delivered relative paths and source hashes. `archived/support/` contains the
 algorithm modules and bounded checks used by the isolated six-test suite.

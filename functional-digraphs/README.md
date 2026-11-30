@@ -2,10 +2,10 @@
 
 **Nuutti Kuosa.** Exact excess, implicit weighted alphabets, and complete backgrounds.
 
-This folder contains the r20 manuscripts, their editable TeX sources and a
+This folder contains the r21 manuscripts, their editable TeX sources and a
 curated set of reference implementations and finite checks. It is the `functional-digraphs/` folder of
 [mathematics-research-artifacts](https://github.com/nuuttikuosa/mathematics-research-artifacts).
-The versioned reproduction snapshot is [functional-digraphs-r20](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r20/functional-digraphs).
+The versioned reproduction snapshot is [functional-digraphs-r21](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r21/functional-digraphs).
 The manuscripts have not yet been deposited in a publication archive;
 the citation files will be updated with permanent identifiers after deposit.
 
@@ -46,7 +46,7 @@ in every implementation of the older published bracelet recursion.
 
 ## Build or edit the papers
 
-The supplied PDFs are the verified r20 release files. To compile the editable
+The supplied PDFs are the verified r21 release files. To compile the editable
 sources, install Python and Tectonic or a TeX distribution with XeLaTeX and
 latexmk, then run:
 

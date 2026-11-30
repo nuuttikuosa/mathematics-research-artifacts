@@ -1,6 +1,6 @@
 # Building the two manuscripts
 
-The checked-in PDFs reproduce r20. No TeX installation is needed to read them.
+The checked-in PDFs reproduce r21. No TeX installation is needed to read them.
 The mathematical checks under `code/` do not require TeX either.
 
 ## Requirements
@@ -50,7 +50,7 @@ Changes made only to generated root or assembled files will be overwritten.
 
 `reference_seeds/*.tex` contain only cross-reference bootstrap labels. They are
 included to permit independent rebuilding; transient compilation files are not. They permit a
-fresh build to start from the verified r20 numbering; the build then refreshes
+fresh build to start from the verified r21 numbering; the build then refreshes
 the numbers from both newly compiled documents. External references are plain
 numbers, avoiding links that point to unrelated locations in the other PDF.
 

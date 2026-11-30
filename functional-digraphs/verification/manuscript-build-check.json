@@ -3,25 +3,25 @@
   "documents": {
     "hexagon_main": {
       "pages": 33,
-      "sha256": "16493efd56d7a21d9e5f9d49102b701b6b341321a8438efa3f8e4aec1fd6b8b1",
+      "sha256": "55870aa16f623d0d8c2cd33287cf85eb5244e61dc6104e632d85019f455b673e",
       "cited_references": 63
     },
     "technical_appendices": {
       "pages": 211,
-      "sha256": "652e4f8a9268265ad53186ffe440f8446190c92c5ff707afb438545e163c06bc",
+      "sha256": "b4259fa69140f3ceaf0cc7fdfabcad96bf6644dc85c48a7413727172aad253fe",
       "cited_references": 119
     }
   },
   "source_archives": {
     "main": {
-      "file": "functional_digraphs_hexagon_main_sources_20261130_r20.zip",
-      "sha256": "2769780d4a334f5fca1878a04e436d9bdf9bd1dc9e15e26d596638636e482293",
+      "file": "functional_digraphs_hexagon_main_sources_20261130_r21.zip",
+      "sha256": "cf337530f9a8f9bdc32befb2fdab428bf0fa9c0d5c12fab25f4b6567f77cc1b6",
       "files": 9,
       "independent_build_pixel_identical_at_72dpi": true
     },
     "technical": {
-      "file": "functional_digraphs_hexagon_technical_sources_20261130_r20.zip",
-      "sha256": "912c321f8e6d80a3dcd2a807a1824ad0632820e8fb6612136063c58016ca9966",
+      "file": "functional_digraphs_hexagon_technical_sources_20261130_r21.zip",
+      "sha256": "2b3a086bbfa08e58b016a6f18c96915dd0f1af7934cc7ca0f74b6998529d08af",
       "files": 48,
       "independent_build_pixel_identical_at_72dpi": true
     }
