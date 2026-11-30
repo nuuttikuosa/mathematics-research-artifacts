@@ -2,23 +2,26 @@
 
 **Nuutti Kuosa.** Exact excess, implicit weighted alphabets, and complete backgrounds.
 
-This r22 package contains the main manuscript, the published technical
-companion's sources and local PDF, and a
+This r23 package contains the main paper, a technical-companion update
+adding its reciprocal archive reference, editable sources, and a
 curated set of reference implementations and finite checks. It is the `functional-digraphs/` folder of
 [mathematics-research-artifacts](https://github.com/nuuttikuosa/mathematics-research-artifacts).
-The versioned reproduction snapshot is [functional-digraphs-r22](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r22/functional-digraphs).
-The technical companion is published as [hexagon:2611.01504](https://hexagonmath.org/2611.01504).
-The main paper is prepared for deposit and cites that companion. Its own
-archive identifier will be added after deposit.
+The versioned reproduction snapshot is [functional-digraphs-r23](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r23/functional-digraphs).
+The main paper has been submitted to Hexagon as [hexagon:2611.01515](https://hexagonmath.org/2611.01515).
+The technical companion is published as [hexagon:2611.01504](https://hexagonmath.org/2611.01504);
+this package prepares its next version with a reciprocal main-paper citation.
+Both citations use version-independent archive identifiers.
 
 ## Read the papers
 
-- [Main paper](pdf/main.pdf): 33 pages, including 64 cited references.
-- [Published technical appendices](https://hexagonmath.org/2611.01504): 209 pages in
-  [version 1](https://hexagonmath.org/2611.01504v1), including 119 cited references;
-  complete proofs, cost analyses and additional examples. The
-  [local XeTeX build](pdf/technical-appendices.pdf) has 211 pages from the
-  same sources; different engines produce different page breaks.
+- [Main paper](pdf/main.pdf): 33 pages, including 64 cited references;
+  archive identifier [hexagon:2611.01515](https://hexagonmath.org/2611.01515).
+- [Updated technical appendices](pdf/technical-appendices.pdf): 211 pages,
+  including 120 cited references; complete proofs, cost analyses and examples.
+  This update is prepared for the next version of [hexagon:2611.01504](https://hexagonmath.org/2611.01504).
+  The existing [version 1](https://hexagonmath.org/2611.01504v1) has 209 pages
+  in its server build and 119 references. Different TeX engines can produce
+  different page breaks.
 - [Reading and source guide](docs/READING_GUIDE.md): the relation between the
   main results, appendices and editable source files.
 
@@ -51,8 +54,8 @@ in every implementation of the older published bracelet recursion.
 
 ## Build or edit the papers
 
-The supplied PDFs are the updated main paper and the unchanged local build
-of the published technical companion. To compile the editable
+The supplied PDFs are the unchanged r22 main paper and the updated
+technical companion with its reciprocal citation. To compile the editable
 sources, install Python and Tectonic or a TeX distribution with XeLaTeX and
 latexmk, then run:
 
@@ -68,12 +71,11 @@ overwrite the release PDFs. Original fragments are under `manuscript/`;
 ## Cite and reuse
 
 [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) give the current
-author and manuscript citations. The companion citation uses the
-version-independent identifier hexagon:2611.01504; version 1 is the
-published source of the proofs cited by this main manuscript. The
-companion retains its original r21 reproduction link. A reciprocal
-reference can be added in a later companion version once the main paper
-has its own archive identifier.
+author and manuscript citations using the version-independent identifiers
+hexagon:2611.01515 (main paper) and hexagon:2611.01504 (technical companion).
+The main paper retains its r22 reproduction link; the updated companion
+links to r23. The reciprocal citation does not change mathematical statements
+or proofs. Earlier reproduction snapshots remain available under their tags.
 
 The original materials in this package, including the manuscripts, program
 source and reference outputs, are released under **CC0 1.0 Universal**, matching

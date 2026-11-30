@@ -8,8 +8,8 @@
     },
     "technical_appendices": {
       "pages": 211,
-      "sha256": "b4259fa69140f3ceaf0cc7fdfabcad96bf6644dc85c48a7413727172aad253fe",
-      "cited_references": 119
+      "sha256": "4878eb32b2383880be1fa4f65573f9c4c30f2221746f0066a7a2b6b75ceca547",
+      "cited_references": 120
     }
   },
   "source_archives": {
@@ -20,11 +20,11 @@
       "independent_build_pixel_identical_at_72dpi": true
     },
     "technical": {
-      "file": "functional_digraphs_hexagon_technical_sources_20261130_r21.zip",
-      "sha256": "2b3a086bbfa08e58b016a6f18c96915dd0f1af7934cc7ca0f74b6998529d08af",
+      "file": "functional_digraphs_hexagon_technical_sources_20261130_r23.zip",
+      "sha256": "95210ecf6d79e915e9c2c82be4e24f934c889e5a0737c1d45e15af76a6935d20",
       "files": 48,
       "independent_build_pixel_identical_at_72dpi": true
     }
   },
-  "scope": "Updated main compiled and independently rebuilt. Technical PDF and source archive retain the unchanged checked r21 files, corresponding to published companion version 1."
+  "scope": "Updated technical companion compiled and independently rebuilt. Main PDF and its nine-file source snapshot retain the checked r22 bytes."
 }

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the main paper for its statements, the technical companion for complete proofs, and this package for reproduction software."
 title: "Reproduction materials for Generation and indexing near functional digraphs"
 type: software
-version: "r22"
+version: "r23"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
 authors:
@@ -10,14 +10,15 @@ authors:
     given-names: Nuutti
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
-  title: "Generation and indexing near functional digraphs: Exact excess, implicit weighted alphabets, and complete backgrounds"
+  type: report
+  title: "Generation and indexing near functional digraphs"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
-  notes: "Manuscript revision r22; no permanent archive identifier has yet been assigned."
+  url: "https://hexagonmath.org/2611.01515"
+  notes: "Hexagon preprint hexagon:2611.01515."
 references:
   - type: report
     title: "Technical appendices: Companion to Generation and indexing near functional digraphs"

@@ -1,7 +1,8 @@
 # Building the two manuscripts
 
-The checked-in PDFs contain the r22 main paper and the unchanged r21 local
-build of the technical companion published as hexagon:2611.01504v1. No TeX installation is needed to read them.
+The checked-in PDFs contain the unchanged r22 main paper (hexagon:2611.01515)
+and the r23 technical-companion update prepared for the next version of
+hexagon:2611.01504. The update adds the reciprocal archive citation. No TeX installation is needed to read them.
 The mathematical checks under `code/` do not require TeX either.
 
 ## Requirements
