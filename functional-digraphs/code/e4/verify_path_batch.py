@@ -1,4 +1,4 @@
-"""Independent finite checks for the new E4 path-bounded batch proof.
+"""Independent finite checks for the E4 path-bounded batch proof.
 
 This is a deliberately explicit reference canonizer, not the claimed fast
 batch implementation.  Tuple trees, vertex permutations and full candidate

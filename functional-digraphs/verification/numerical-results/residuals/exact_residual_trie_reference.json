@@ -29,7 +29,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.002697
+      "seconds": 0.002789
     },
     {
       "name": "old_witness_acacacc",
@@ -57,7 +57,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.003041
+      "seconds": 0.003181
     },
     {
       "name": "fixed_x_family_m1",
@@ -87,7 +87,7 @@
       "all_suffix_checks": 5461,
       "common_child_and_quotient_checks": 5460,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.052344
+      "seconds": 0.052186
     },
     {
       "name": "fixed_x_family_m2",
@@ -119,7 +119,7 @@
       "all_suffix_checks": 87381,
       "common_child_and_quotient_checks": 87380,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.946644
+      "seconds": 1.00786
     },
     {
       "name": "positive_weights_1",
@@ -147,7 +147,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.002216
+      "seconds": 0.001891
     },
     {
       "name": "positive_weights_2",
@@ -175,7 +175,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.001806
+      "seconds": 0.001921
     },
     {
       "name": "positive_weights_3",
@@ -203,7 +203,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.001653
+      "seconds": 0.001756
     },
     {
       "name": "positive_weights_4",
@@ -231,7 +231,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.001682
+      "seconds": 0.00174
     },
     {
       "name": "positive_weights_empty",
@@ -259,7 +259,7 @@
       "all_suffix_checks": 364,
       "common_child_and_quotient_checks": 363,
       "equal_depth_minimization_verified": true,
-      "seconds": 0.001205
+      "seconds": 0.001301
     }
   ],
   "witness_distinctions": [

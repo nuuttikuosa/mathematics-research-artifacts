@@ -1,9 +1,8 @@
 {
   "status": "PASS",
-  "revision": "r18",
+  "revision": "r20",
   "main_cited_references": 63,
   "companion_cited_references": 119,
   "all_cross_references_resolved": true,
-  "technical_source_files": 44,
-  "tex_sources_have_no_textual_comments": true
+  "technical_source_files": 44
 }

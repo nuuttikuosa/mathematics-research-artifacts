@@ -2,8 +2,11 @@
 \usepackage[a4paper,margin=24mm]{geometry}
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
+\usepackage{iftex}
 %
+\ifXeTeX
 \DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\fi
 \usepackage[cmex10]{amsmath}
 \usepackage{amssymb,amsthm,mathtools}
 %
@@ -58,7 +61,7 @@
 \BeforeBeginEnvironment{proposition}{\Needspace{5\baselineskip}}
 \BeforeBeginEnvironment{corollary}{\Needspace{5\baselineskip}}
 \BeforeBeginEnvironment{proof}{\Needspace{4\baselineskip}}
-\hypersetup{pdfauthor={Nuutti Kuosa},pdftitle={Technical appendices to Generation and indexing near functional digraphs},pdfsubject={Complete proofs, cost analyses and additional examples}}
+\hypersetup{pdfauthor={Nuutti Kuosa},pdftitle={Technical appendices: Companion to Generation and indexing near functional digraphs},pdfsubject={Complete proofs, cost analyses and additional examples}}
 \newcommand{\mainref}[1]{\ref*{#1}}
 \input{assembled_supplement/external_labels.tex}
 \renewcommand{\DocumentShortTitle}{Technical appendices}
@@ -89,10 +92,10 @@
 \input{assembled_supplement/classic_response.tex}
 \input{assembled_supplement/linear_local.tex}
 \input{assembled_supplement/linear_arbitrary.tex}
-\input{assembled_supplement/inplace_support_restored.tex}
-\input{assembled_supplement/linear_bit_restored.tex}
-\input{assembled_supplement/rotation_adjacency_restored.tex}
-\input{assembled_supplement/partial_adjacency_restored.tex}
+\input{assembled_supplement/inplace_support.tex}
+\input{assembled_supplement/linear_bit.tex}
+\input{assembled_supplement/rotation_adjacency.tex}
+\input{assembled_supplement/partial_adjacency.tex}
 \input{assembled_supplement/koc_comparison.tex}
 \input{assembled_supplement/restricted_generation.tex}
 \input{assembled_supplement/dpt_tree_conversion.tex}
@@ -106,7 +109,7 @@
 \label{app:reductions}
 \input{assembled_supplement/sparse_canon.tex}
 \input{assembled_supplement/vertex_parent.tex}
-\input{assembled_supplement/kernel_equality_restored.tex}
+\input{assembled_supplement/kernel_equality.tex}
 \input{assembled_supplement/quadratic_excess.tex}
 \input{assembled_supplement/monotone_degree.tex}
 

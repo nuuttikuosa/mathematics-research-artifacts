@@ -1,16 +1,20 @@
 # Building the two manuscripts
 
-The checked-in PDFs reproduce r18. No TeX installation is needed to read them.
+The checked-in PDFs reproduce r20. No TeX installation is needed to read them.
 The mathematical checks under `code/` do not require TeX either.
 
 ## Requirements
 
 - Python 3.11 or later (the build wrapper uses the standard library).
 - Tectonic on `PATH`, or XeLaTeX and latexmk on `PATH`.
-- TeX packages used in `manuscript/preamble.tex`: geometry, babel, fontenc,
+- TeX packages used in `manuscript/preamble.tex`: geometry, babel, fontenc, iftex,
   amsmath, amssymb, amsthm, mathtools, booktabs, longtable, array, TikZ,
   needspace, etoolbox, hyperref and xurl, with the Latin Modern and Computer
   Modern fonts. Tectonic obtains missing resources through its normal bundle.
+
+The release PDFs use Tectonic (XeTeX). The italic font-shape adjustment is
+limited to XeTeX; other engines use their standard font setup. Different
+engines and font distributions may produce different page breaks.
 
 ## Commands
 
@@ -46,7 +50,7 @@ Changes made only to generated root or assembled files will be overwritten.
 
 `reference_seeds/*.tex` contain only cross-reference bootstrap labels. They are
 included to permit independent rebuilding; transient compilation files are not. They permit a
-fresh build to start from the verified r18 numbering; the build then refreshes
+fresh build to start from the verified r20 numbering; the build then refreshes
 the numbers from both newly compiled documents. External references are plain
 numbers, avoiding links that point to unrelated locations in the other PDF.
 

@@ -141,7 +141,7 @@
       ]
     }
   ],
-  "seconds": 0.13804640001035295,
+  "seconds": 0.1497127000184264,
   "script_sha256": "76e738edaf378e716274fb198f933403ed18c188705c2ec9bcccecc437bf04a5",
   "scope": "Brute cyclic minima verify finite family instances and old-state collisions. General exponential and linear-rank results require the written proof. No lower bound for every counting algorithm or for space to encode one state."
 }

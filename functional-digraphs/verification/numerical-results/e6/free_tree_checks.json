@@ -688,6 +688,6 @@
     "count_cases": 63,
     "rank_unrank_cases": 2235
   },
-  "elapsed_seconds": 0.629,
+  "elapsed_seconds": 0.639,
   "limitations": "Finite implementation audit; not a proof of complexity or correctness for arbitrary size."
 }

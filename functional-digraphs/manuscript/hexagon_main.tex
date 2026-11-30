@@ -2,8 +2,11 @@
 \usepackage[a4paper,margin=24mm]{geometry}
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
+\usepackage{iftex}
 %
+\ifXeTeX
 \DeclareFontShape{T1}{lmr}{m}{it}{<->ec-lmri10}{}
+\fi
 \usepackage[cmex10]{amsmath}
 \usepackage{amssymb,amsthm,mathtools}
 %

@@ -1,0 +1,230 @@
+{
+  "date": "2026-11-29",
+  "seed": 20261129,
+  "interpretation": "Finite correctness/interface evidence; not a complexity proof.",
+  "rotation": {
+    "cases": 9498,
+    "visits": 88565,
+    "callbacks": 414909,
+    "maximum_one_step": 19
+  },
+  "universes": {
+    "functional": [
+      {
+        "n": 0,
+        "count": 1,
+        "physical_assignments": 0,
+        "changed_assignments": 0,
+        "max_assignment_gap": 0
+      },
+      {
+        "n": 1,
+        "count": 1,
+        "physical_assignments": 1,
+        "changed_assignments": 1,
+        "max_assignment_gap": 1
+      },
+      {
+        "n": 2,
+        "count": 3,
+        "physical_assignments": 10,
+        "changed_assignments": 5,
+        "max_assignment_gap": 5
+      },
+      {
+        "n": 3,
+        "count": 7,
+        "physical_assignments": 29,
+        "changed_assignments": 17,
+        "max_assignment_gap": 7
+      },
+      {
+        "n": 4,
+        "count": 19,
+        "physical_assignments": 99,
+        "changed_assignments": 56,
+        "max_assignment_gap": 10
+      },
+      {
+        "n": 5,
+        "count": 47,
+        "physical_assignments": 253,
+        "changed_assignments": 137,
+        "max_assignment_gap": 12
+      },
+      {
+        "n": 6,
+        "count": 130,
+        "physical_assignments": 766,
+        "changed_assignments": 417,
+        "max_assignment_gap": 15
+      },
+      {
+        "n": 7,
+        "count": 343,
+        "physical_assignments": 2042,
+        "changed_assignments": 1065,
+        "max_assignment_gap": 18
+      },
+      {
+        "n": 8,
+        "count": 951,
+        "physical_assignments": 5901,
+        "changed_assignments": 3048,
+        "max_assignment_gap": 21
+      },
+      {
+        "n": 9,
+        "count": 2615,
+        "physical_assignments": 16509,
+        "changed_assignments": 8376,
+        "max_assignment_gap": 24
+      },
+      {
+        "n": 10,
+        "count": 7318,
+        "physical_assignments": 47341,
+        "changed_assignments": 23757,
+        "max_assignment_gap": 27
+      },
+      {
+        "n": 11,
+        "count": 20491,
+        "physical_assignments": 134667,
+        "changed_assignments": 66842,
+        "max_assignment_gap": 30
+      }
+    ],
+    "partial": [
+      {
+        "n": 0,
+        "count": 1
+      },
+      {
+        "n": 1,
+        "count": 2
+      },
+      {
+        "n": 2,
+        "count": 6
+      },
+      {
+        "n": 3,
+        "count": 16
+      },
+      {
+        "n": 4,
+        "count": 45
+      },
+      {
+        "n": 5,
+        "count": 121
+      },
+      {
+        "n": 6,
+        "count": 338
+      },
+      {
+        "n": 7,
+        "count": 929
+      },
+      {
+        "n": 8,
+        "count": 2598
+      },
+      {
+        "n": 9,
+        "count": 7261
+      }
+    ],
+    "labelled_oracle": [
+      {
+        "n": 0,
+        "labelled_functions": 1,
+        "labelled_partials": 1,
+        "function_classes": 1,
+        "partial_classes": 1
+      },
+      {
+        "n": 1,
+        "labelled_functions": 1,
+        "labelled_partials": 2,
+        "function_classes": 1,
+        "partial_classes": 2
+      },
+      {
+        "n": 2,
+        "labelled_functions": 4,
+        "labelled_partials": 9,
+        "function_classes": 3,
+        "partial_classes": 6
+      },
+      {
+        "n": 3,
+        "labelled_functions": 27,
+        "labelled_partials": 64,
+        "function_classes": 7,
+        "partial_classes": 16
+      },
+      {
+        "n": 4,
+        "labelled_functions": 256,
+        "labelled_partials": 625,
+        "function_classes": 19,
+        "partial_classes": 45
+      },
+      {
+        "n": 5,
+        "labelled_functions": 3125,
+        "labelled_partials": 7776,
+        "function_classes": 47,
+        "partial_classes": 121
+      }
+    ]
+  },
+  "lifetime": {
+    "n": 9,
+    "successors": 7260,
+    "retired_weakrefs": 1690,
+    "alive_after_release": 0,
+    "cyclic_gc_disabled": true
+  },
+  "rooted_tree_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 4,
+    "5": 9,
+    "6": 20,
+    "7": 48,
+    "8": 115,
+    "9": 286,
+    "10": 719,
+    "11": 1842
+  },
+  "ordered_word_counts": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 13,
+    "5": 35,
+    "6": 95,
+    "7": 262,
+    "8": 727,
+    "9": 2033,
+    "10": 5714,
+    "11": 16136
+  },
+  "source_sha256": {
+    "rotation_wiring.py": "d3070c9886ba9a4caf60754f4cb6e9e1ac2535fa230963fddee1d4efaa65f282",
+    "cfl_adjacency_cat.py": "1a9da2db51eb20e04254be9596ff87f0d23bd91fb6f71fc4389632e003064ab1",
+    "partial_adjacency_cat.py": "6b750d3a67b9639abdf0f159a22ba4a053369cb7927b96c2caa570229643e12f",
+    "cfl_all_functional_cat.py": "cc0758ca2651245d20505833106e99c43b5845f6fca302c119b059eebc51c357",
+    "weighted_word_dfs.py": "91ef4ec7905a259a823f62cae747e7081662e6f6efb7496d5911d33ddeb96c88",
+    "fixed_content_linear.py": "fb7127cc1e56db7a377bf9ef32395fbc413a59ad59eaf3f27c4fda479b10b760",
+    "independent_e3_audit.py": "4274505a9baf2097723fc71b9f970f393ad1d5eb62d7dfd4a3bfc774724198a3"
+  },
+  "elapsed_seconds": 4.94,
+  "status": "PASS"
+}

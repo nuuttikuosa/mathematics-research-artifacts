@@ -133,7 +133,7 @@ references identify this paper. Each document has its own bibliography.
 \end{document}
 '''
     (R/'hexagon_main.tex').write_text(doc,encoding='utf-8')
-    doc=pre+r'\hypersetup{pdfauthor={Nuutti Kuosa},pdftitle={Technical appendices to Generation and indexing near functional digraphs},pdfsubject={Complete proofs, cost analyses and additional examples}}'+'\n'+r'\newcommand{\mainref}[1]{\ref*{#1}}'+'\n'+r'\input{assembled_supplement/external_labels.tex}'+r'''
+    doc=pre+r'\hypersetup{pdfauthor={Nuutti Kuosa},pdftitle={Technical appendices: Companion to Generation and indexing near functional digraphs},pdfsubject={Complete proofs, cost analyses and additional examples}}'+'\n'+r'\newcommand{\mainref}[1]{\ref*{#1}}'+'\n'+r'\input{assembled_supplement/external_labels.tex}'+r'''
 \renewcommand{\DocumentShortTitle}{Technical appendices}
 \title{Technical appendices\\[1ex]
 \large Companion to Generation and indexing near functional digraphs}

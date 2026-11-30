@@ -705,6 +705,6 @@
     }
   ],
   "vacuous_cases": "n=0: unique empty word cannot lie strictly below threshold; q=0,n>0: no words; q=1 or n=1: all words reversal-fixed and E,B,B* empty.",
-  "elapsed_seconds": 35.079,
+  "elapsed_seconds": 37.875,
   "script_sha256": "18fe04e48626728523b9768e7703ef15828977d053fc4227413a17fabd9a3100"
 }

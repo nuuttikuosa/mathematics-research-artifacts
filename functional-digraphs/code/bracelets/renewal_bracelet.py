@@ -1,6 +1,6 @@
 """Forward-reset matrix renewal for arbitrary bracelet thresholds.
 
-Separate from frozen refined_bracelet.py. Equality words follow the
+Equality words follow the
 barrier/destination functional graph, not necessarily the threshold word.
 """
 from itertools import product
@@ -226,7 +226,7 @@ def tests():
             'arbitrary_vector_block_checks':blocks,'huge_mixed_symbolic_checks':huge,
             'small_rank_unrank_classes':index_classes,'huge_rank_unrank_roundtrips':huge_indices,
             'nondivisor_counterexample':{'threshold':'01000','ceiling':'01011','d':2,'old':counterexample[2][2],'new':ceiling_trace[2][2]},
-            'scope':'Exploratory matrix-renewal implementation; no edits to frozen verified prototype. Renewal compared against original tensor basis algorithm and independent huge-alphabet symbolic orbit counts.'}
+            'scope':'Matrix-renewal reference implementation compared against the tensor-basis algorithm and independent huge-alphabet symbolic orbit counts.'}
 
 
 if __name__=='__main__':

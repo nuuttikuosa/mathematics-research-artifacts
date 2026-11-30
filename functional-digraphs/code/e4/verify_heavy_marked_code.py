@@ -1,4 +1,4 @@
-"""Explicit finite oracle for the NEW heavy-order marked-spine graph code.
+"""Explicit finite oracle for the heavy-order marked-spine graph code.
 
 This tests intrinsic normalization, source metadata and stable marked anchors.
 It materializes all strings and is NOT the polylogarithmic batch algorithm.

@@ -6,10 +6,10 @@
       "classic_response.tex",
       "linear_local.tex",
       "linear_arbitrary.tex",
-      "inplace_support_restored.tex",
-      "linear_bit_restored.tex",
-      "rotation_adjacency_restored.tex",
-      "partial_adjacency_restored.tex",
+      "inplace_support.tex",
+      "linear_bit.tex",
+      "rotation_adjacency.tex",
+      "partial_adjacency.tex",
       "koc_comparison.tex",
       "restricted_generation.tex",
       "dpt_tree_conversion.tex",
@@ -23,7 +23,7 @@
     [
       "sparse_canon.tex",
       "vertex_parent.tex",
-      "kernel_equality_restored.tex",
+      "kernel_equality.tex",
       "quadratic_excess.tex",
       "monotone_degree.tex"
     ]

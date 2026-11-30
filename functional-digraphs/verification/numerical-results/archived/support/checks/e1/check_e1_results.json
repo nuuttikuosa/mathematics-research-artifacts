@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "max_n_connected": 10,
+  "connected_counts": {
+    "1": 1,
+    "2": 2,
+    "3": 4,
+    "4": 9,
+    "5": 20,
+    "6": 51,
+    "7": 125,
+    "8": 329,
+    "9": 862,
+    "10": 2311
+  },
+  "all_counts": {
+    "1": 1,
+    "2": 3,
+    "3": 7,
+    "4": 19,
+    "5": 47,
+    "6": 130,
+    "7": 343,
+    "8": 951,
+    "9": 2615,
+    "10": 7318
+  },
+  "rooted_tree_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 4,
+    "5": 9,
+    "6": 20,
+    "7": 48,
+    "8": 115,
+    "9": 286,
+    "10": 719
+  },
+  "trivial_boundary_instances": 1118,
+  "bp_vertex_checks": 34834,
+  "partition_successor_checks": 8124,
+  "disconnected_product_states": 11434,
+  "max_queried_plus_copied_mass_over_n": 2.0,
+  "restriction_instance_component_checks": 124956,
+  "weighted_tree_letter_capped_lcp_checks": 668,
+  "weighted_capped_lcp_max_scalar_comparison_cost_over_n": 0.6,
+  "elapsed_seconds": 0.2932090759277344,
+  "script_sha256": "c0a2c563d4fc4cf3c41da7d4e9a546c5611ede26ef9f853a1b778f4350bac1cc",
+  "scope": "Finite semantic reference only. No production module imported; Python catalogues and naive navigation are not an implementation or measurement of O(n)-bit RAM space. Does not establish historical priority."
+}

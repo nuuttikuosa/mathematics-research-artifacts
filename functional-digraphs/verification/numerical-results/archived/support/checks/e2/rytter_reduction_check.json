@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "period_words": 29523,
+  "binary_pattern_text_pairs": 32385,
+  "ternary_pattern_text_pairs": 44044,
+  "necklace_thresholds": 9218,
+  "full_cyclic_maxima_noncanonical_included": 88287,
+  "limitations": [
+    "The asymptotic guarantee uses Rytter Theorem 3 and Lemma 5, not these tests.",
+    "The general maximum-prefix adaptation and sentinel reduction are described in the technical companion.",
+    "Test harness constructs tuples/slices; algorithmic views need scalar offsets only.",
+    "Only the maximum over starts is returned; no full Z or prefix-match array is constructed."
+  ]
+}

@@ -1,15 +1,14 @@
 # Reference programs and bounded checks
 
 These files accompany *Generation and indexing near functional digraphs* and
-its technical companion (r18, 30 November 2026). They are reference implementations
+its technical companion (r20, 30 November 2026). They are reference implementations
 and finite comparison programs. `SOURCE_PROVENANCE.json` records their
-delivered relative paths and source hashes. The dated directories under `archived/`
-are retained because the isolated six-test suite resolves its dependencies
-through that layout; they are not additional manuscript versions to publish.
-The supported commands are the top-level runner and its listed tasks. Some
-archived support modules retain separate standalone stress-test entry points
-whose extra tools are not part of this dependency closure; importing the
-functions used by the supported suite does not run those entry points.
+delivered relative paths and source hashes. `archived/support/` contains the
+algorithm modules and bounded checks used by the isolated six-test suite.
+The supported commands are the top-level runner and its listed tasks.
+The identical `functional_digraphs.py` and `fixed_content_linear.py` copies
+in `support/linear_implementation/` and `support/fixed_content/experiments/`
+under `archived/` preserve the separate local import layouts of these checks.
 
 ## Run the checks
 
@@ -61,6 +60,5 @@ historical priority. Correctness and complexity claims are those of the
 manuscripts with their stated hypotheses and cost models.
 
 The mathematical algorithms are documented in the accompanying manuscripts.
-Use the supplied runner and its selected bounded configurations; not every
-historical standalone stress driver of an imported support module is included.
+Use the supplied runner and its selected bounded configurations.
 The source inventory and dependency ledger identify the packaged programs.

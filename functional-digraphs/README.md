@@ -2,11 +2,12 @@
 
 **Nuutti Kuosa.** Exact excess, implicit weighted alphabets, and complete backgrounds.
 
-This folder contains the r18 manuscripts, their editable TeX sources and a
+This folder contains the r20 manuscripts, their editable TeX sources and a
 curated set of reference implementations and finite checks. It is the `functional-digraphs/` folder of
 [mathematics-research-artifacts](https://github.com/nuuttikuosa/mathematics-research-artifacts).
-The mathematical content is frozen. No Hexagon identifier or DOI is assigned
-in this snapshot; the citations still describe unpublished manuscripts.
+The versioned reproduction snapshot is [functional-digraphs-r20](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r20/functional-digraphs).
+The manuscripts have not yet been deposited in a publication archive;
+the citation files will be updated with permanent identifiers after deposit.
 
 ## Read the papers
 
@@ -45,7 +46,7 @@ in every implementation of the older published bracelet recursion.
 
 ## Build or edit the papers
 
-The supplied PDFs are the verified r18 release files. To compile the editable
+The supplied PDFs are the verified r20 release files. To compile the editable
 sources, install Python and Tectonic or a TeX distribution with XeLaTeX and
 latexmk, then run:
 
@@ -61,9 +62,8 @@ overwrite the release PDFs. Original fragments are under `manuscript/`;
 ## Cite and reuse
 
 [CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) give the current
-author and manuscript citations. After archive deposit, replace the unpublished
-entries with the actual version-specific identifiers and update both papers'
-companion references. Do not invent an identifier or reuse one from another paper.
+author and manuscript citations. Permanent, version-specific archive references will be added to both
+manuscripts and the citation files after deposit.
 
 The original materials in this package, including the manuscripts, program
 source and reference outputs, are released under **CC0 1.0 Universal**, matching

@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "all_words": [
+      [
+        2,
+        14
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "includes_empty": true
+  },
+  "source_sha256": {
+    "inplace_fixed_content.py": "1b0aed2571c679e66b20f9a8b3b054703081fc512f57a7539e782779a5021848",
+    "truncated_lcp.py": "407c642b05f63c27a850d91972dbe9f488b9820f9a0d62dfbe164a479599e2f6",
+    "fixed_content_linear.py": "fb7127cc1e56db7a377bf9ef32395fbc413a59ad59eaf3f27c4fda479b10b760",
+    "functional_digraphs.py": "989b1b461694739fa7695b5a7135166c098825f7c5af9322ac691ea9fe097590"
+  },
+  "raw_words": 208718,
+  "canonical_words": 17972,
+  "child_queries": 441646,
+  "contents": 296,
+  "linear_steps": 17676,
+  "cursor_steps": 35944,
+  "cyclic_steps": 35944,
+  "max_swaps": 3,
+  "max_canonical_tests": 3,
+  "max_lcp_comparisons": 16,
+  "equality_examples": {
+    "False": {
+      "word": [
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "L": 1,
+      "child": [
+        0,
+        2,
+        1,
+        0,
+        2
+      ]
+    },
+    "True": {
+      "word": [
+        0,
+        1,
+        2,
+        0,
+        3
+      ],
+      "L": 1,
+      "child": [
+        0,
+        2,
+        1,
+        0,
+        3
+      ]
+    }
+  },
+  "status": "PASS",
+  "tagged_parity_words": 9832,
+  "limitations": [
+    "Finite tests supplement the proofs in the technical companion; they establish no asymptotic bound or historical priority.",
+    "No FMP implementation is tested; Python sorted is used only to test the mathematical tag reduction.",
+    "No invalid canonical-word or incorrect-parity API inputs are promised by the theorem.",
+    "Source hashes identify the tested program files."
+  ]
+}

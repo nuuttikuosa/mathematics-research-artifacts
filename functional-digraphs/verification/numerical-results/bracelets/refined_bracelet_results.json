@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "elapsed_seconds": 11.2,
+  "elapsed_seconds": 12.792,
   "regimes": [
     [
       [
@@ -447,5 +447,5 @@
     }
   ],
   "scope": "Finite independent validation of reset+exception Q application, D-only reflection recurrence, scalar all-length counts and actual ordinal indexing. Some all-weight entries are zero or outside the stated per-n threshold domain; no asymptotic or novelty conclusion is inferred from tests.",
-  "source_sha256": "9ae3d9f09f8f31412a1fdf0081c2c4e1231e057909249320de80989fd4f7a6ab"
+  "source_sha256": "50be9d8b4a973bbe234303e24ffe968103cf1da45085a448e2480fb221a6213b"
 }

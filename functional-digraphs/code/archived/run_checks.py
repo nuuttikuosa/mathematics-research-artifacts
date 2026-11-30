@@ -21,7 +21,7 @@ import time
 import traceback
 
 ROOT=Path(__file__).resolve().parent
-AUDIT=Path('overnight_20261127/archived_candidates_audit_20261129')
+AUDIT=Path('support/checks')
 TESTS=[AUDIT/'e1/check_e1.py',AUDIT/'e2/independent_checks.py',
        AUDIT/'e2/rytter_reduction_check.py',AUDIT/'e3/independent_e3_audit.py',
        AUDIT/'e5/check_e5.py',AUDIT/'e5/check_archival_e5.py']
@@ -56,7 +56,7 @@ def one(rel,out):
     assert inside(script,ROOT) and script.is_file()
     sys.dont_write_bytecode=True
     # Each test has its own fresh process: same module names cannot leak
-    # between V4 and working-implementation test runs.
+    # between the separate reference implementations.
     sys.path.insert(0,str(script.parent))
     for i,finder in enumerate(sys.meta_path):
         if finder is importlib.machinery.PathFinder:

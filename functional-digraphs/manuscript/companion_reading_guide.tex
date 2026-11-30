@@ -4,8 +4,7 @@
 This proof companion supports \emph{Generation and indexing near functional
 digraphs}. Sections~\mbox{S-A--S-H} and their theorem references are local to
 this document. References prefixed M- point to the separate main note.
-Each document has its own bibliography. Research history, reviewer
-correspondence and raw test records are supplied separately.
+Each document has its own bibliography.
 
 The companion can be read by topic. For the generation result (E4),
 start with the reductions in S-B and the worked search-tree example in
@@ -78,7 +77,20 @@ S-H & Source comparisons, original-paper repairs and later literature.\\
 \end{tabular}
 \end{center}
 
+\paragraph{Result labels.}
+E1 denotes linear delay with linear working bits (Section~\ref{sec:linear-bit-functional});
+E2 denotes in-place necklace support (Section~\ref{sec:inplace-necklaces});
+E3 denotes actual-array maintenance
+(Sections~\mbox{\ref{sec:rotation-adjacency-cat}--\ref{sec:partial-adjacency-cat}});
+E4 denotes exact-excess generation
+(Sections~\ref{app:reductions}--\ref{app:nearlinear});
+E5 denotes the $4k$ equality classification (Section~\ref{sec:four-k-equality});
+E6 denotes parameterized indexing
+(Sections~\ref{app:weighted}--\ref{app:undirected-index}).
+
 The proofs, oracle contracts and cost ledgers are needed together.
 Finite checks cover their recorded cases; they do not establish an
-asymptotic bound or historical priority. E1--E6 are research-archive
-identifiers, not six independent claims of novelty.
+asymptotic bound or historical priority. These labels do not represent
+six independent claims of novelty.
+Reference implementations and recorded checks are available in the
+\href{https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r20/functional-digraphs}{versioned reproduction package}.

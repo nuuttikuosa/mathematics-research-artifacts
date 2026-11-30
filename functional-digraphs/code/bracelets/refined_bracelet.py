@@ -1,7 +1,7 @@
 """Sparse threshold evaluation for implicit weighted bracelets.
 
-Research prototype for the 29 November 2026 refinement. No imports from
-earlier oracle implementations. The tests use direct word/group actions
+Reference implementation of sparse threshold evaluation.
+The tests use direct word/group actions
 and direct individual-letter tensor application as independent references.
 The optimized algorithm aggregates grades and never enumerates letters.
 """
@@ -183,7 +183,7 @@ class Threshold:
         return out
 
     def apply_tensor_prefix_suffix(self, vector):
-        """Earlier correct reset implementation retained only as audit reference."""
+        """Direct reset implementation used as an independent comparison reference."""
         ell, N, op = self.ell, self.N, self.arithmetic
         out = [[0]*(N+1) for _ in range(ell*ell)]
         products = [op.convolution(vector[s*ell], self.tails[s]) for s in self.order]

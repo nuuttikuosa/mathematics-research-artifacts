@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "elapsed_seconds": 17.694,
+  "elapsed_seconds": 17.419,
   "final_threshold_comparisons": 1333,
   "all_arbitrary_trace_coefficient_checks": 10366,
   "arbitrary_vector_block_checks": 994,
@@ -238,6 +238,6 @@
     "old": 3,
     "new": 1
   },
-  "scope": "Exploratory matrix-renewal implementation; no edits to frozen verified prototype. Renewal compared against original tensor basis algorithm and independent huge-alphabet symbolic orbit counts.",
-  "source_sha256": "5071c1513331d72e6b726ec23543e236060870592118317e29d25db4152e60d1"
+  "scope": "Matrix-renewal reference implementation compared against the tensor-basis algorithm and independent huge-alphabet symbolic orbit counts.",
+  "source_sha256": "5f75706d9ab3bb3f08e88675e759fab75c4d809af72a3bbe2fd7506a24a1f053"
 }

@@ -8,8 +8,8 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 31.485,
-      "source_sha256": "e3755abf9e7f3c4971cf413476550807f8c7f549ce58c8f3b57864f20711b58f"
+      "seconds": 28.031,
+      "source_sha256": "fd74d2b749e6dd96d726da570604664a36a2facc2b3bb6ce2fbba635380b388e"
     },
     {
       "name": "e4_projection",
@@ -17,7 +17,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 2.359,
+      "seconds": 2.406,
       "source_sha256": "903b1f8943acc2dbb4c477f933d5a28a98d1e60f94be26daae4288b7627a728d"
     },
     {
@@ -33,8 +33,8 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 5.281,
-      "source_sha256": "678740b626c7fe591fec8f0592e2aae8c7b40c9ba6c376e315092efbd0117f6a"
+      "seconds": 5.375,
+      "source_sha256": "f5fd936bdb4b5add5c8ac5a44361ab8ee265c5545f931fa1d442a91039b6456a"
     },
     {
       "name": "e4_loopless",
@@ -50,8 +50,8 @@
       ],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 1.688,
-      "source_sha256": "678740b626c7fe591fec8f0592e2aae8c7b40c9ba6c376e315092efbd0117f6a"
+      "seconds": 1.781,
+      "source_sha256": "f5fd936bdb4b5add5c8ac5a44361ab8ee265c5545f931fa1d442a91039b6456a"
     },
     {
       "name": "e4_heavy",
@@ -59,8 +59,8 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 3.906,
-      "source_sha256": "73bd903a84f992d3521573e42b06be819adc4c7627287a56c982a57f1474418c"
+      "seconds": 4.641,
+      "source_sha256": "705c021aca857ad4ad6bd353116cfadf2a45de3c1df1eea24ccd615907a8fe96"
     },
     {
       "name": "e6_graph_example",
@@ -68,7 +68,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.438,
+      "seconds": 0.375,
       "source_sha256": "ee82b125c0fe0e1755924583ada7e66dc2bad652eed365db795636e4dba068c2"
     },
     {
@@ -77,7 +77,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.937,
+      "seconds": 0.953,
       "source_sha256": "09216a3902b56160e28bfa31ae00162200e54bbe876767e07328e6ebf95d5676"
     },
     {
@@ -86,8 +86,8 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 11.5,
-      "source_sha256": "9ae3d9f09f8f31412a1fdf0081c2c4e1231e057909249320de80989fd4f7a6ab"
+      "seconds": 13.172,
+      "source_sha256": "50be9d8b4a973bbe234303e24ffe968103cf1da45085a448e2480fb221a6213b"
     },
     {
       "name": "bracelet_renewal",
@@ -95,8 +95,8 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 18.078,
-      "source_sha256": "5071c1513331d72e6b726ec23543e236060870592118317e29d25db4152e60d1"
+      "seconds": 17.734,
+      "source_sha256": "5f75706d9ab3bb3f08e88675e759fab75c4d809af72a3bbe2fd7506a24a1f053"
     },
     {
       "name": "residual_reference",
@@ -104,7 +104,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 1.297,
+      "seconds": 1.422,
       "source_sha256": "7e7742fd169a6133068cfd79aaf79f82b04056b3d9005e74e6c74b222fb65378"
     },
     {
@@ -113,7 +113,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 0.391,
+      "seconds": 0.36,
       "source_sha256": "76e738edaf378e716274fb198f933403ed18c188705c2ec9bcccecc437bf04a5"
     },
     {
@@ -122,7 +122,7 @@
       "arguments": [],
       "status": "PASS",
       "returncode": 0,
-      "seconds": 35.328,
+      "seconds": 38.062,
       "source_sha256": "18fe04e48626728523b9768e7703ef15828977d053fc4227413a17fabd9a3100"
     }
   ],
