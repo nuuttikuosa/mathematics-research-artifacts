@@ -4,7 +4,9 @@ Start with the main paper's literature comparison and statements. For E4,
 follow the reductions and projected-search example into the delay proofs.
 For E6, read the implicit-alphabet contract before the finite-slot and graph
 applications. The complete tree and unicyclic background uses the bracelet
-oracle in the technical companion.
+oracle in the [technical companion](https://hexagonmath.org/2611.01504). The published
+version 1 supplies the proofs cited by the main paper; section and theorem
+numbers agree with the local companion build despite different pagination.
 
 The 44 technical source files form the eight sections below. E1, E3 and E5
 are supporting appendix results; E2 supplies the required in-place support.

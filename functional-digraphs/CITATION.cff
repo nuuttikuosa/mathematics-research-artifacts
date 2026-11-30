@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the paper for mathematical results and this package for reproduction software. Permanent archive identifiers will be added after deposit."
+message: "Please cite the main paper for its statements, the technical companion for complete proofs, and this package for reproduction software."
 title: "Reproduction materials for Generation and indexing near functional digraphs"
 type: software
-version: "r21"
+version: "r22"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
 authors:
@@ -17,4 +17,14 @@ preferred-citation:
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
-  notes: "Manuscript revision r21; no permanent archive identifier has yet been assigned."
+  notes: "Manuscript revision r22; no permanent archive identifier has yet been assigned."
+references:
+  - type: report
+    title: "Technical appendices: Companion to Generation and indexing near functional digraphs"
+    authors:
+      - family-names: Kuosa
+        given-names: Nuutti
+        orcid: "https://orcid.org/0009-0003-4770-6289"
+    year: 2026
+    url: "https://hexagonmath.org/2611.01504"
+    notes: "Hexagon preprint hexagon:2611.01504."

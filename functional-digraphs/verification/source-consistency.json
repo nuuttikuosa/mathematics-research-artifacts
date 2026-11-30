@@ -1,8 +1,9 @@
 {
   "status": "PASS",
-  "revision": "r21",
-  "main_cited_references": 63,
+  "revision": "r22",
+  "main_cited_references": 64,
   "companion_cited_references": 119,
   "all_cross_references_resolved": true,
-  "technical_source_files": 44
+  "technical_source_files": 44,
+  "technical_minimal_source_files_unchanged": 48
 }

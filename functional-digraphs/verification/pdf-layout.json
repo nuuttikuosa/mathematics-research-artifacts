@@ -1,11 +1,51 @@
 {
   "status": "PASS",
-  "revision": "r21",
+  "revision": "r22",
   "documents": {
     "main": {
       "pages": 33,
-      "pdf_sha256": "55870aa16f623d0d8c2cd33287cf85eb5244e61dc6104e632d85019f455b673e",
-      "visually_inspected_pages": []
+      "pdf_sha256": "23414b59b8135155efd215936a9b3a845ea3305e1ca5e240d81a052652cabc05",
+      "visually_inspected_pages": [
+        2,
+        3,
+        30
+      ],
+      "contact_sheet_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "renderer": "Poppler, 110 dpi"
     },
     "technical": {
       "pages": 211,
@@ -14,5 +54,5 @@
     }
   },
   "compilation_layout_warnings": [],
-  "scope": "Compilation and selected-page visual checks; not a proof-validity check."
+  "scope": "Updated main: clean compilation, complete contact-sheet review and detailed review of changed citation pages. Technical PDF retained byte-identical to checked r21. Not a new proof audit."
 }

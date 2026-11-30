@@ -3,8 +3,8 @@
   "documents": {
     "hexagon_main": {
       "pages": 33,
-      "sha256": "55870aa16f623d0d8c2cd33287cf85eb5244e61dc6104e632d85019f455b673e",
-      "cited_references": 63
+      "sha256": "23414b59b8135155efd215936a9b3a845ea3305e1ca5e240d81a052652cabc05",
+      "cited_references": 64
     },
     "technical_appendices": {
       "pages": 211,
@@ -14,8 +14,8 @@
   },
   "source_archives": {
     "main": {
-      "file": "functional_digraphs_hexagon_main_sources_20261130_r21.zip",
-      "sha256": "cf337530f9a8f9bdc32befb2fdab428bf0fa9c0d5c12fab25f4b6567f77cc1b6",
+      "file": "functional_digraphs_hexagon_main_sources_20261130_r22.zip",
+      "sha256": "8e6b1b8aa96ed597c07315310177f3eeba543364e9383cfc6880f575f629ca39",
       "files": 9,
       "independent_build_pixel_identical_at_72dpi": true
     },
@@ -26,5 +26,5 @@
       "independent_build_pixel_identical_at_72dpi": true
     }
   },
-  "scope": "Compilation, bibliography consistency and independent minimal-source rebuilds."
+  "scope": "Updated main compiled and independently rebuilt. Technical PDF and source archive retain the unchanged checked r21 files, corresponding to published companion version 1."
 }

@@ -3,7 +3,7 @@
   "engine": "tectonic",
   "rounds": 1,
   "cross_document_references_stable": true,
-  "main_cited_references": 63,
+  "main_cited_references": 64,
   "companion_cited_references": 119,
   "technical_source_fragments": 44,
   "layout_warnings": {
