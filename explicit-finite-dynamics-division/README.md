@@ -2,6 +2,21 @@
 
 Reproduction materials for the computational checks in Nuutti Kuosa’s paper. The question is whether two given successor tables admit a quotient under synchronous direct product. Section 5 reports three experiments. Each has a corresponding script and reference output here.
 
+## Lean formalization
+
+The proofs have a separate [Lean repository](https://github.com/nuuttikuosa/finite-dynamics-division-lean),
+with registered entries for [Lemma 2](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000097&version=1),
+[Lemma 6](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000001&version=1), and
+[Theorem 1 and Corollary 3](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000040&version=1).
+These entries concern precisely the statements recorded for their pinned
+source commits; they do not certify every result of the revised paper.
+The binary prime-square extension has separate local source work and is not
+included in those three registrations. Consult the Lean repository for its
+current scope and source snapshots.
+
+The scripts below remain the computational reproduction materials. Their
+CC0 license is separate from the Lean repository's Apache-2.0 license.
+
 ## Reproduce the results
 
 Use Python 3.10 or newer. All scripts use the standard library. The reference run used CPython 3.12.14. From the directory containing this README, run
