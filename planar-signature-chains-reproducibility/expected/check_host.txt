@@ -1,0 +1,100 @@
+--- p=6
+  simple: True
+  min degree: 3
+  3-connected: True
+  planar: True
+  Euler V-E+F: 2
+  embedding has the listed face boundaries: True
+  face intersections are empty, a vertex, or a common edge: True
+  x: exactly one face contains the whole top track: True
+  x contains no bottom vertex: True
+  y: exactly one face contains the whole bottom track: True
+  x != y: True
+  each gamma a radial x-y path, length 2p, internal order p: True
+  pairwise internally disjoint: True
+  top vertices appear in seam order around x (so fan paths consecutive in rotation): True
+  dist_R(x,y) = 2p (fan paths are geodesics): True
+  J[Lambda] = corridor Y (edges): True
+  |V(J[Lambda])|: 212
+  first disc equals the initial run: True
+  each Lambda_a (a>=2) is one cell: True
+  consecutive paths linked (p disjoint paths in Lambda_a): True
+  A_a = corridor prefix Y_1...Y_{B+a-1}: True
+  parameters r=2p, k, q: (12, 60, 227)
+  b=2p<=r, |V(Lambda)|<=q, q>=2r, k>r: True
+  fan length m: 5
+--- p=7
+  simple: True
+  min degree: 3
+  3-connected: True
+  planar: True
+  Euler V-E+F: 2
+  embedding has the listed face boundaries: True
+  face intersections are empty, a vertex, or a common edge: True
+  x: exactly one face contains the whole top track: True
+  x contains no bottom vertex: True
+  y: exactly one face contains the whole bottom track: True
+  x != y: True
+  each gamma a radial x-y path, length 2p, internal order p: True
+  pairwise internally disjoint: True
+  top vertices appear in seam order around x (so fan paths consecutive in rotation): True
+  dist_R(x,y) = 2p (fan paths are geodesics): True
+  J[Lambda] = corridor Y (edges): True
+  |V(J[Lambda])|: 356
+  first disc equals the initial run: True
+  each Lambda_a (a>=2) is one cell: True
+  consecutive paths linked (p disjoint paths in Lambda_a): True
+  A_a = corridor prefix Y_1...Y_{B+a-1}: True
+  parameters r=2p, k, q: (14, 76, 379)
+  b=2p<=r, |V(Lambda)|<=q, q>=2r, k>r: True
+  fan length m: 7
+--- p=8
+  simple: True
+  min degree: 3
+  3-connected: True
+  planar: True
+  Euler V-E+F: 2
+  embedding has the listed face boundaries: True
+  face intersections are empty, a vertex, or a common edge: True
+  x: exactly one face contains the whole top track: True
+  x contains no bottom vertex: True
+  y: exactly one face contains the whole bottom track: True
+  x != y: True
+  each gamma a radial x-y path, length 2p, internal order p: True
+  pairwise internally disjoint: True
+  top vertices appear in seam order around x (so fan paths consecutive in rotation): True
+  dist_R(x,y) = 2p (fan paths are geodesics): True
+  J[Lambda] = corridor Y (edges): True
+  |V(J[Lambda])|: 560
+  first disc equals the initial run: True
+  each Lambda_a (a>=2) is one cell: True
+  consecutive paths linked (p disjoint paths in Lambda_a): True
+  A_a = corridor prefix Y_1...Y_{B+a-1}: True
+  parameters r=2p, k, q: (16, 93, 585)
+  b=2p<=r, |V(Lambda)|<=q, q>=2r, k>r: True
+  fan length m: 10
+--- p=9
+  simple: True
+  min degree: 3
+  3-connected: True
+  planar: True
+  Euler V-E+F: 2
+  embedding has the listed face boundaries: True
+  face intersections are empty, a vertex, or a common edge: True
+  x: exactly one face contains the whole top track: True
+  x contains no bottom vertex: True
+  y: exactly one face contains the whole bottom track: True
+  x != y: True
+  each gamma a radial x-y path, length 2p, internal order p: True
+  pairwise internally disjoint: True
+  top vertices appear in seam order around x (so fan paths consecutive in rotation): True
+  dist_R(x,y) = 2p (fan paths are geodesics): True
+  J[Lambda] = corridor Y (edges): True
+  |V(J[Lambda])|: 826
+  first disc equals the initial run: True
+  each Lambda_a (a>=2) is one cell: True
+  consecutive paths linked (p disjoint paths in Lambda_a): True
+  A_a = corridor prefix Y_1...Y_{B+a-1}: True
+  parameters r=2p, k, q: (18, 111, 854)
+  b=2p<=r, |V(Lambda)|<=q, q>=2r, k>r: True
+  fan length m: 13

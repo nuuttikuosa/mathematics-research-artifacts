@@ -1,0 +1,4 @@
+p=6: verified the two Rule 5.1 noose pieces in all 3 grid cells
+p=7: verified the two Rule 5.1 noose pieces in all 4 grid cells
+p=8: verified the two Rule 5.1 noose pieces in all 5 grid cells
+p=9: verified the two Rule 5.1 noose pieces in all 6 grid cells
