@@ -18,7 +18,7 @@ The tests were run on Windows 11 with CPython **3.12.16** and
 **NetworkX 3.7**. The corridor check uses the Python standard library.
 The host and corner checks use NetworkX.
 
-Create and activate a virtual environment from the repository root.
+From this directory, create and activate a virtual environment.
 
 ```sh
 python -m venv .venv
