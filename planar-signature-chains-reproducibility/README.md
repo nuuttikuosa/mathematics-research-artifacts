@@ -12,6 +12,12 @@ The five Python files in [anc/](anc/) are byte-for-byte copies of the
 archive’s ancillary files. Their hashes are in
 [anc-sha256.txt](anc-sha256.txt).
 
+From this directory, check the script hashes in a shell with `sha256sum`:
+
+```sh
+sha256sum -c anc-sha256.txt
+```
+
 ## Run the checks
 
 The tests were run on Windows 11 with CPython **3.12.16** and
@@ -43,4 +49,9 @@ python anc/check_corner.py 6 7 8 9
 | `check_host.py 6 7 8 9` | The hosts are planar and 3-connected. The radial path lengths are 12, 14, 16 and 18, and the fan piece counts are 5, 7, 10 and 13. The checks reconstruct the sectors and the prefix discs. | [check_host.txt](expected/check_host.txt) |
 | `check_corner.py 6 7 8 9` | Both Rule 5.1 pieces are recovered in every grid cell, across 18 grid cells in total. | [check_corner.txt](expected/check_corner.txt) |
 
-These runs check finite instances of the constructions in the note.
+## License and AI assistance
+
+The software and data in this directory use the repository's
+[CC0 1.0 license](../LICENSE). These checks were developed with AI assistance
+under the contributor's direction. They provide computational evidence for
+the finite instances tested. The paper gives the general proofs.
