@@ -1,0 +1,459 @@
+{
+  "families": [
+    {
+      "k": 2,
+      "s": 1,
+      "cap": 0,
+      "N": 35,
+      "h": 2,
+      "rank": 3,
+      "retained": 3,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 2,
+      "s": 1,
+      "cap": 3,
+      "N": 125,
+      "h": 2,
+      "rank": 3,
+      "retained": 4,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 3,
+      "s": 1,
+      "cap": 0,
+      "N": 372,
+      "h": 2,
+      "rank": 4,
+      "retained": 4,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 3,
+      "s": 1,
+      "cap": 3,
+      "N": 1395,
+      "h": 2,
+      "rank": 4,
+      "retained": 5,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 3,
+      "s": 2,
+      "cap": 0,
+      "N": 430,
+      "h": 4,
+      "rank": 7,
+      "retained": 7,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 3,
+      "s": 2,
+      "cap": 3,
+      "N": 1690,
+      "h": 4,
+      "rank": 7,
+      "retained": 7,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 1,
+      "cap": 0,
+      "N": 4693,
+      "h": 2,
+      "rank": 5,
+      "retained": 5,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 1,
+      "cap": 3,
+      "N": 18031,
+      "h": 2,
+      "rank": 5,
+      "retained": 6,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 2,
+      "cap": 0,
+      "N": 12120,
+      "h": 4,
+      "rank": 11,
+      "retained": 11,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 2,
+      "cap": 3,
+      "N": 48177,
+      "h": 4,
+      "rank": 11,
+      "retained": 11,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 3,
+      "cap": 0,
+      "N": 6239,
+      "h": 8,
+      "rank": 15,
+      "retained": 15,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 4,
+      "s": 3,
+      "cap": 3,
+      "N": 24905,
+      "h": 8,
+      "rank": 15,
+      "retained": 15,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 5,
+      "s": 1,
+      "cap": 0,
+      "N": 87810,
+      "h": 2,
+      "rank": 6,
+      "retained": 6,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 5,
+      "s": 1,
+      "cap": 3,
+      "N": 342459,
+      "h": 2,
+      "rank": 6,
+      "retained": 7,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 5,
+      "s": 2,
+      "cap": 0,
+      "N": 431844,
+      "h": 4,
+      "rank": 16,
+      "retained": 16,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 5,
+      "s": 2,
+      "cap": 3,
+      "N": 1723302,
+      "h": 4,
+      "rank": 16,
+      "retained": 16,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 5,
+      "s": 3,
+      "cap": 0,
+      "N": 482688,
+      "h": 8,
+      "rank": 26,
+      "retained": 26,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 5,
+      "s": 3,
+      "cap": 3,
+      "N": 1929888,
+      "h": 8,
+      "rank": 26,
+      "retained": 26,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 5,
+      "s": 4,
+      "cap": 0,
+      "N": 128884,
+      "h": 16,
+      "rank": 31,
+      "retained": 31,
+      "explicit_product_checked": true
+    },
+    {
+      "k": 5,
+      "s": 4,
+      "cap": 3,
+      "N": 515452,
+      "h": 16,
+      "rank": 31,
+      "retained": 31,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 1,
+      "cap": 0,
+      "N": 1735523,
+      "h": 2,
+      "rank": 7,
+      "retained": 7,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 1,
+      "cap": 3,
+      "N": 6821009,
+      "h": 2,
+      "rank": 7,
+      "retained": 8,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 2,
+      "cap": 0,
+      "N": 14303795,
+      "h": 4,
+      "rank": 22,
+      "retained": 22,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 2,
+      "cap": 3,
+      "N": 57153437,
+      "h": 4,
+      "rank": 22,
+      "retained": 22,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 3,
+      "cap": 0,
+      "N": 29576294,
+      "h": 8,
+      "rank": 42,
+      "retained": 42,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 3,
+      "cap": 3,
+      "N": 118289870,
+      "h": 8,
+      "rank": 42,
+      "retained": 42,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 4,
+      "cap": 0,
+      "N": 17198456,
+      "h": 16,
+      "rank": 57,
+      "retained": 57,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 6,
+      "s": 4,
+      "cap": 3,
+      "N": 68791868,
+      "h": 16,
+      "rank": 57,
+      "retained": 57,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 1,
+      "cap": 0,
+      "N": 42970020,
+      "h": 2,
+      "rank": 8,
+      "retained": 8,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 1,
+      "cap": 3,
+      "N": 169731579,
+      "h": 2,
+      "rank": 8,
+      "retained": 9,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 2,
+      "cap": 0,
+      "N": 549845342,
+      "h": 4,
+      "rank": 29,
+      "retained": 29,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 2,
+      "cap": 3,
+      "N": 2198210654,
+      "h": 4,
+      "rank": 29,
+      "retained": 29,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 3,
+      "cap": 0,
+      "N": 1888207425,
+      "h": 8,
+      "rank": 64,
+      "retained": 64,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 3,
+      "cap": 3,
+      "N": 7552507755,
+      "h": 8,
+      "rank": 64,
+      "retained": 64,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 4,
+      "cap": 0,
+      "N": 2021793260,
+      "h": 16,
+      "rank": 99,
+      "retained": 99,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 7,
+      "s": 4,
+      "cap": 3,
+      "N": 8087124482,
+      "h": 16,
+      "rank": 99,
+      "retained": 99,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 1,
+      "cap": 0,
+      "N": 1115296957,
+      "h": 2,
+      "rank": 9,
+      "retained": 9,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 1,
+      "cap": 3,
+      "N": 4418834779,
+      "h": 2,
+      "rank": 9,
+      "retained": 10,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 2,
+      "cap": 0,
+      "N": 20570643170,
+      "h": 4,
+      "rank": 37,
+      "retained": 37,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 2,
+      "cap": 3,
+      "N": 82258180613,
+      "h": 4,
+      "rank": 37,
+      "retained": 37,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 3,
+      "cap": 0,
+      "N": 107728752381,
+      "h": 8,
+      "rank": 93,
+      "retained": 93,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 3,
+      "cap": 3,
+      "N": 430907721855,
+      "h": 8,
+      "rank": 93,
+      "retained": 93,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 4,
+      "cap": 0,
+      "N": 190497001404,
+      "h": 16,
+      "rank": 163,
+      "retained": 163,
+      "explicit_product_checked": false
+    },
+    {
+      "k": 8,
+      "s": 4,
+      "cap": 3,
+      "N": 761986761069,
+      "h": 16,
+      "rank": 163,
+      "retained": 163,
+      "explicit_product_checked": false
+    }
+  ],
+  "explicit": 14,
+  "random": {
+    "seed": 12122026,
+    "trials": 1000,
+    "max_h": 16,
+    "max_rank": 12,
+    "zero_rows": 13124,
+    "genuine_cancellations": 314,
+    "selected_degree_histogram": {
+      "1": 605,
+      "3": 5,
+      "2": 371,
+      "0": 19
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fixtures": [
+    {
+      "N": 5760,
+      "count": 4,
+      "details": {
+        "heavy_2": 1,
+        "max_rank": 3,
+        "max_varying": 1,
+        "valid_local_models": 1,
+        "varying_models": 1
+      }
+    },
+    {
+      "N": 8190,
+      "count": 6,
+      "details": {
+        "heavy_2": 1,
+        "max_rank": 3,
+        "max_varying": 2,
+        "valid_local_models": 1,
+        "varying_models": 1
+      }
+    },
+    {
+      "N": 50,
+      "count": 1,
+      "details": {
+        "heavy_4": 1,
+        "max_rank": 4,
+        "max_varying": 0,
+        "valid_local_models": 1,
+        "varying_models": 0
+      }
+    }
+  ],
+  "partition_tests": {
+    "checked": 9520,
+    "heavy_0": 941,
+    "heavy_1": 2683,
+    "heavy_2": 993,
+    "heavy_3": 141,
+    "heavy_4": 2,
+    "max_rank": 4,
+    "max_varying": 0,
+    "valid_local_models": 4760,
+    "varying_models": 0,
+    "zero": 4760
+  }
+}

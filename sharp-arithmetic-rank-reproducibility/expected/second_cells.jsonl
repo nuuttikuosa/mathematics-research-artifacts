@@ -1,0 +1,5 @@
+{"shape": [3, 3], "families": 5, "admitted_pairs": 2545, "rank_by_cap": [0, 0, 0, 0, 1, 2, 3, 3]}
+{"shape": [4, 3], "families": 9, "admitted_pairs": 35423, "rank_by_cap": [0, 0, 0, 0, 1, 2, 3, 3]}
+{"shape": [5, 3], "families": 14, "admitted_pairs": 390680, "rank_by_cap": [0, 0, 0, 0, 1, 2, 3, 3]}
+{"shape": [4, 4], "families": 19, "admitted_pairs": 1023326, "rank_by_cap": [0, 0, 0, 0, 1, 2, 3, 4]}
+{"shape": [3, 3, 2], "families": 5, "admitted_pairs": 1310543, "rank_by_cap": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3]}

@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "antichains": 34,
+    "distinct_A_B": 13909,
+    "nonlinear": 76,
+    "nonunique": 1131,
+    "planted": 17238,
+    "rank_below_raw": 46991,
+    "ranks_and_counts": 69545
+  },
+  "five_rows": [
+    {
+      "N": 280,
+      "cap": 0,
+      "h": 5,
+      "ranks": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "N": 555,
+      "cap": 1,
+      "h": 5,
+      "ranks": [
+        1,
+        5,
+        7
+      ]
+    },
+    {
+      "N": 1105,
+      "cap": 3,
+      "h": 5,
+      "ranks": [
+        1,
+        5,
+        7
+      ]
+    }
+  ]
+}

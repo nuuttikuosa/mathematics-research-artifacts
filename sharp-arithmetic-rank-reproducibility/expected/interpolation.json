@@ -1,0 +1,10 @@
+{
+  "coefficient_calls": 1724,
+  "dimension_0": 1301,
+  "dimension_1": 311,
+  "dimension_2": 107,
+  "dimension_3": 5,
+  "grid_points": 32760,
+  "oracle_comparisons": 1720,
+  "worked_examples": 4
+}

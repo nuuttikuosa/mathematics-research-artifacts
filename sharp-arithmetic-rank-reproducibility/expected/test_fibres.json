@@ -1,0 +1,194 @@
+[
+  {
+    "name": "two varying groups",
+    "A": [
+      14,
+      21,
+      30
+    ],
+    "X": {
+      "1": 42,
+      "5": 1,
+      "7": 1,
+      "35": 1,
+      "6": 1,
+      "30": 1,
+      "11": 4
+    },
+    "cap": 3,
+    "c3": 3,
+    "N": 11050,
+    "heavy_counts": {
+      "14": 3,
+      "21": 3,
+      "30": 3
+    },
+    "rank": 4,
+    "fixed_choices": 1,
+    "low_states": 1,
+    "varying_groups": 2,
+    "free_periods": 5,
+    "free_classes": 5,
+    "compressed_nullity": 1,
+    "valid_aggregates": 6,
+    "weighted_count": 6,
+    "direct_count": 6,
+    "unique": false
+  },
+  {
+    "name": "varying and fixed groups",
+    "A": [
+      14,
+      21
+    ],
+    "X": {
+      "1": 12,
+      "6": 1,
+      "5": 2,
+      "15": 2,
+      "30": 2
+    },
+    "cap": 3,
+    "c3": 3,
+    "N": 4165,
+    "heavy_counts": {
+      "14": 2,
+      "21": 3
+    },
+    "rank": 3,
+    "fixed_choices": 2,
+    "low_states": 2,
+    "varying_groups": 1,
+    "free_periods": 4,
+    "free_classes": 3,
+    "compressed_nullity": 0,
+    "valid_aggregates": 2,
+    "weighted_count": 3,
+    "direct_count": 3,
+    "unique": false
+  },
+  {
+    "name": "same low masses",
+    "A": [
+      2,
+      385
+    ],
+    "X": {
+      "2": 1,
+      "22": 1,
+      "5": 2,
+      "7": 2,
+      "3": 4
+    },
+    "cap": 3,
+    "c3": 2,
+    "N": 23607,
+    "heavy_counts": {
+      "2": 1,
+      "385": 3
+    },
+    "rank": 2,
+    "fixed_choices": 16,
+    "low_states": 15,
+    "varying_groups": 0,
+    "free_periods": 1,
+    "free_classes": 1,
+    "compressed_nullity": 0,
+    "valid_aggregates": 1,
+    "weighted_count": 2,
+    "direct_count": 2,
+    "unique": false
+  },
+  {
+    "name": "unique without free periods",
+    "A": [
+      2,
+      385
+    ],
+    "X": {
+      "10": 1,
+      "1": 2,
+      "7": 2,
+      "11": 2,
+      "15": 2
+    },
+    "cap": 3,
+    "c3": 2,
+    "N": 30573,
+    "heavy_counts": {
+      "2": 0,
+      "385": 3
+    },
+    "rank": 1,
+    "fixed_choices": 4,
+    "low_states": 4,
+    "varying_groups": 0,
+    "free_periods": 0,
+    "free_classes": 0,
+    "compressed_nullity": 0,
+    "valid_aggregates": 1,
+    "weighted_count": 1,
+    "direct_count": 1,
+    "unique": true
+  },
+  {
+    "name": "cap four",
+    "A": [
+      14,
+      21
+    ],
+    "X": {
+      "1": 12,
+      "6": 1,
+      "5": 2,
+      "15": 2,
+      "30": 2
+    },
+    "cap": 4,
+    "c3": 3,
+    "N": 4165,
+    "heavy_counts": {
+      "14": 2,
+      "21": 3
+    },
+    "rank": 3,
+    "fixed_choices": 2,
+    "low_states": 2,
+    "varying_groups": 1,
+    "free_periods": 4,
+    "free_classes": 3,
+    "compressed_nullity": 0,
+    "valid_aggregates": 2,
+    "weighted_count": 3,
+    "direct_count": 3,
+    "unique": false
+  },
+  {
+    "name": "no light groups",
+    "A": [
+      2
+    ],
+    "X": {
+      "1": 7,
+      "3": 7,
+      "5": 7
+    },
+    "cap": 6,
+    "c3": 0,
+    "N": 128,
+    "heavy_counts": {
+      "2": 3
+    },
+    "rank": 3,
+    "fixed_choices": 1,
+    "low_states": 1,
+    "varying_groups": 0,
+    "free_periods": 6,
+    "free_classes": 3,
+    "compressed_nullity": 0,
+    "valid_aggregates": 1,
+    "weighted_count": 64,
+    "direct_count": 64,
+    "unique": false
+  }
+]
