@@ -4,7 +4,7 @@ Each folder contains the scripts, reference outputs and reproduction instruction
 
 | Paper | Reproduction instructions |
 | --- | --- |
-| Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |
+| Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division ([hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1)) | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |
 | Exact Stabilization of Tree-Decomposition Signatures in Open Ladders | [open-ladder-signature-stabilization](open-ladder-signature-stabilization/README.md) |
 | Quadratic Signature Chains in Planar Corridors and Radial-Geodesic Fans ([hexagon:2612.00822v1](https://hexagonmath.org/2612.00822v1)) | [planar-signature-chains-reproducibility](planar-signature-chains-reproducibility/README.md) |
 | Generation and indexing near functional digraphs ([main: hexagon:2611.01515](https://hexagonmath.org/2611.01515); [technical companion: hexagon:2611.01504](https://hexagonmath.org/2611.01504)) | [functional-digraphs](functional-digraphs/README.md) |
