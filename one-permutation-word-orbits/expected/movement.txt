@@ -1,0 +1,5 @@
+cycle types through 12 positions, powers checked 2139 odd-cycle powers 1081 even-cycle controls 1058
+15-cycle, attainable movements [0, 5, 6, 7]
+triangle, turns 105 positions 71 word orbits 22487462123032760704
+15 steps, cycles 23, fixed 15, Cayley 48, Hamming 56, movement 24
+triangle, cycle targets tested 74 including invalid endpoints

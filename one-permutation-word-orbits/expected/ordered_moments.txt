@@ -1,0 +1,6 @@
+ordered-copy sums [3, 5, 7] [[0, 1], [1, 2], [0, 2]] q 9 J 8 residue 177
+ordered-copy sums [3, 5, 7, 11] [[0, 1], [1, 2], [2, 3]] q 12 J 11 residue 2657
+ordered-copy sums [3, 5, 7, 11] [[0, 1], [0, 2], [0, 3]] q 13 J 12 residue 4961
+one fixed parent ordering, compatible extensions 3
+direct C, no ladder, vertices 3 wires 1635383 bits(C) 1635355 b 21870 bits(Y) 1504
+direct C, no ladder, vertices 4 wires 67782240 bits(C) 67782192 b 163840 bits(Y) 16501

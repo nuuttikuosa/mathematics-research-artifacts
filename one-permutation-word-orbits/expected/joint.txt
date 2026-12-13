@@ -1,0 +1,3 @@
+graphs without isolates 46 turns 47790 joint coefficients and fixed-point-free counts agree
+triangle, fixed-point-free powers 92 of 105
+K4, 34 vertices, 36 rings, grid 300 modulus 101 independent sets recovered 5

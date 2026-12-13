@@ -1,0 +1,17 @@
+tests 200 histograms 171253
+tests 400 histograms 387354
+tests 600 histograms 554933
+tests 800 histograms 722049
+tests 1000 histograms 937467
+tests 1200 histograms 1134594
+tests 1400 histograms 1353817
+tests 1600 histograms 1551801
+differential checks 1600 histograms 1551801 messages 62905
+path 36 primes positions 250949 period slots 2^36 width 1 precision 199 moments 6 states 9448 v2(diff) 97
+residue sha256 6245e859e8ca9b8c88fefb22a5a4bbd4125d6d3cfd2452fb62c1eba2aeb71da6
+path 72 primes positions 2772731 period slots 2^72 width 1 precision 622 moments 9 states 59064 v2(diff) 206
+residue sha256 84314391ef2b34baa48de9c256cdf457a3b064dd1bc753d366f2b59e8cd8e7cc
+path 120 primes positions 15935961 period slots 2^120 width 1 precision 1873 moments 16 states 614684 v2(diff) 350
+residue sha256 d014af84f1351bf0438d7b95a79b8b7cf2099c5ecfdda2bdcce28491d61d31be
+path 256 primes positions 205636777 period slots 2^256 width 1 precision 4049 moments 16 states 1316988 v2(diff) 752
+residue sha256 78c51e4257ccff02b0c93c47d0d3ccc57763a4891d160e07864f7cb717664381

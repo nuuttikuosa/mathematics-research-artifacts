@@ -1,0 +1,3 @@
+All cycle types, n=1..25: 9295 types and 412353 turns
+All joint coefficients, two CRT evaluations and exact density minima agree.
+Order truncation: 63 bounds verified, 27 positive tails.

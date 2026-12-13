@@ -1,0 +1,10 @@
+all powers (order, occupied coefficients) [(105, 8), (1155, 14), (1155, 13)]
+order 4 edges 6 L 3 old masks 64 slack primes 323 max even slack 320380 achievable k [1]
+order 4 edges 6 L 5 old masks 64 slack primes 688 max even slack 1649084 achievable k [1]
+order 6 edges 9 L 3 old masks 256 slack primes 496 max even slack 813508 achievable k [1, 2]
+order 6 edges 9 L 5 old masks 256 slack primes 1065 max even slack 4225536 achievable k [1, 2]
+order 8 edges 12 L 3 old masks 1024 slack primes 688 max even slack 1649084 achievable k [1, 2, 3, 4]
+order 8 edges 12 L 5 old masks 1024 slack primes 1486 max even slack 8632484 achievable k [1, 2, 3, 4]
+order 10 edges 15 L 3 old masks 4096 slack primes 897 max even slack 2920584 achievable k [1, 2, 3, 4]
+order 10 edges 15 L 5 old masks 4096 slack primes 1946 max even slack 15364406 achievable k [1, 2, 3, 4]
+independent-set threshold comparisons 56

@@ -1,0 +1,4 @@
+prime scale 1048576 gains [2160090, 2155324, 2162086, 2158536] local independent sets 196839
+tested global phase assignments 8192 compatible 83 top exponent 402584854 #assignments 7
+untruncated orbit inversions 168 nontrivial residues 168 linearization fails at next bit 0
+outside power-of-two normalization checks 3000

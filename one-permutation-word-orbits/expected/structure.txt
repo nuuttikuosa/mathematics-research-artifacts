@@ -1,0 +1,4 @@
+signed path matrices 101
+alternating port checks 4688 max source edges 12
+interpolation graphs 60 prime-labelled evaluations 10504
+enumerated independent sets 7418537 largest core order 30

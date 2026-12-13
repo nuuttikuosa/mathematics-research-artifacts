@@ -1,0 +1,64 @@
+{
+  "lemma4": [
+    {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "q": 9,
+      "J": 8,
+      "S_factor_eq_direct": true,
+      "N_mod_ok": true
+    },
+    {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "q": 12,
+      "J": 11,
+      "S_factor_eq_direct": true,
+      "N_mod_ok": true
+    },
+    {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "q": 13,
+      "J": 12,
+      "S_factor_eq_direct": true,
+      "N_mod_ok": true
+    }
+  ]
+}

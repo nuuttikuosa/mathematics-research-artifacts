@@ -1,0 +1,9 @@
+12 split graphs passed degree, girth, connectivity and separation checks
+core 28 pairs, label ranges (296196766696297, 296196766697059) (377801998361, 377801998901)
+matching prefix 13 covered width 96
+matching prefix 18 covered width 2633
+matching prefix 26 covered width 54307
+matching prefix 34 covered width 261803
+matching edges 284972 last prime 8481607 sum 6510431062543034882
+K4, d=2, all 72057594037927936 core endpoint assignments covered by path sums
+feasible k, inner [1] outer [1] independent sets [1]

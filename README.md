@@ -4,6 +4,7 @@ Each folder contains the scripts, reference outputs and reproduction instruction
 
 | Paper | Reproduction instructions |
 | --- | --- |
+| Counting Word Orbits of One Permutation | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
 | Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division ([hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1)) | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |
 | Exact Stabilization of Tree-Decomposition Signatures in Open Ladders | [open-ladder-signature-stabilization](open-ladder-signature-stabilization/README.md) |
 | Quadratic Signature Chains in Planar Corridors and Radial-Geodesic Fans ([hexagon:2612.00822v1](https://hexagonmath.org/2612.00822v1)) | [planar-signature-chains-reproducibility](planar-signature-chains-reproducibility/README.md) |

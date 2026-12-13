@@ -1,0 +1,4 @@
+Explicit permutation traversal: 2713 cycle types, 65316 powers, 13478 budgets
+Mixed and stress tests: 170 {'two_large': 119, 'forced_by_long': 30, 'higher_power_at_endpoint': 28, 'independent_large': 127}
+Relative errors: 88 checks. Nonzero tails (old, grouped): 50 71
+All checks passed.

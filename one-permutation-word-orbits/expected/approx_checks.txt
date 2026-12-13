@@ -1,0 +1,16 @@
+vector oracle == direct enumeration on 150 small inputs
+71^2,71*73,73^2: 7 comparisons, 0 mismatches
+L=200 family: 180 comparisons, 0 mismatches
+L=300 family: 180 comparisons, 0 mismatches
+L=500 family: 180 comparisons, 0 mismatches
+L=1000 family: 180 comparisons, 0 mismatches
+L=2000 family: 180 comparisons, 0 mismatches
+boundary/exponents: 48 comparisons, 0 mismatches
+TOTAL: 955 comparisons, 0 mismatches
+Strict check: 48 boundary oracle comparisons passed.
+relative error <= 2^-b in all 2000 checks; worst observed by b: {1: '3.5e-07', 2: '1.6e-07', 3: '2.9e-08', 4: '8.4e-09', 5: '5.7e-09', 6: '8.6e-10', 7: '1.7e-10', 8: '1.3e-10'}
+direct estimate mu{q does not divide a} <= (q-1) 2^(-q/2) held for every maximal prime power in 250 inputs
+L=1000: R=29, pair cycles=13, their total length=21069 (= 21 L), pair primes=8, log of their product=31 vs F(L)=2.8
+L=4000: R=48, pair cycles=81, their total length=487101 (= 122 L), pair primes=20, log of their product=91 vs F(L)=3.9
+L=16000: R=79, pair cycles=437, their total length=9744925 (= 609 L), pair primes=54, log of their product=289 vs F(L)=5.5
+Exact prime-power comparisons: 695 including odd: 486

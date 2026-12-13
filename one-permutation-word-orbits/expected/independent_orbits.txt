@@ -1,0 +1,10 @@
+Explicit action: 271 cycle types, 497042 words, 120217 orbits
+Prime necklaces: 49 checks, 23 strict underestimates
+Freeze boundary: 200 checks. Square-power examples: 2 checks.
+Path: L = 202500 vertices = 3 nonzero coefficients = 8
+Path: L = 360000 vertices = 3 nonzero coefficients = 8
+Path: L = 562500 vertices = 4 nonzero coefficients = 8
+Path: L = 810000 vertices = 5 nonzero coefficients = 9
+Path: L = 1440000 vertices = 7 nonzero coefficients = 11
+Path: L = 2560000 vertices = 8 nonzero coefficients = 12
+All checks passed.

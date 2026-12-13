@@ -1,0 +1,7 @@
+cubic vertices 6 edges 9 L 4 4L 16 core order 45 modulus 103 grid 546 kernel sets 78 independent sets 13
+cubic vertices 6 edges 9 L 10 4L 40 core order 117 modulus 211 grid 1554 kernel sets 222 independent sets 13
+cubic vertices 8 edges 12 L 4 4L 16 core order 56 modulus 103 grid 864 kernel sets 96 independent sets 35
+cubic vertices 8 edges 12 L 10 4L 40 core order 146 modulus 211 grid 2484 kernel sets 276 independent sets 35
+cubic vertices 10 edges 15 L 4 4L 16 core order 67 modulus 103 grid 1254 kernel sets 114 independent sets 81
+cubic vertices 10 edges 15 L 10 4L 40 core order 175 modulus 211 grid 3630 kernel sets 330 independent sets 81
+total grid points represented by factoring the old-vertex sum 10332
