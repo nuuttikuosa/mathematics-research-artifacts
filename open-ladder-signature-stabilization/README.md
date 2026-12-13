@@ -1,19 +1,28 @@
 # Exact Stabilization of Tree-Decomposition Signatures in Open Ladders
 
-These are the five Python scripts for the 10 December 2026 Hexagon submission
-package of Nuutti Kuosa’s paper. They check finite witnesses, allocation
-counts, and the two-track treewidth comparison. The paper gives proofs for
-all track counts.
+Nuutti Kuosa · [hexagon:2612.01073v1](https://hexagonmath.org/2612.01073v1) · 10 December 2026
 
-The files in [anc/](anc/) are byte-for-byte copies of the ancillary scripts
-in `HEXAGON_UPLOAD.zip` (SHA-256
-`1d127d3d35efca3a10e282c368fc4f61e54d2111ed8dab52975c639a90b8573a`).
+The five Python scripts in [anc/](anc/) check finite witnesses, allocation
+counts and the two-track treewidth comparison. They match the ancillary
+scripts in the article. The paper gives proofs for all track counts.
+[SHA-256 checksums](anc-sha256.txt) identify the individual scripts
+independently of how the source files are packaged.
 
 ## Run the checks
 
-From this directory, run the following commands with Python 3.10 or later.
-All five scripts use only the standard library. The results below were
-reproduced on Windows with CPython 3.12.16 and assertions enabled (the default).
+From this directory, run the following command using Python 3.10 or later
+with assertions enabled. Only the standard library is needed.
+
+```sh
+python -B verify.py
+```
+
+The driver verifies five file hashes, compares all six runs with the
+[reference outputs](expected/) and prints the two histogram totals.
+A successful run ends with `Matched 6 expected outputs.`
+The reference outputs were produced on Windows with CPython 3.12.16.
+
+To run the checks individually, use these commands.
 
 ```sh
 python anc/verify_small.py
@@ -50,5 +59,4 @@ At five tracks the two exceptional allocations have minimum error 3 and
 the allowance is 2. At six tracks every tested allocation has a branch
 within the allowance of 3.
 
-The scripts were developed with AI assistance under the contributor’s
-direction and use the repository’s [CC0 1.0 license](../LICENSE).
+The scripts and data use the repository’s [CC0 1.0 license](../LICENSE).

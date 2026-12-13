@@ -2,16 +2,19 @@ cff-version: 1.2.0
 message: "If you use these checks, please cite the accompanying paper by Nuutti Kuosa."
 title: "Reproduction materials for Counting Word Orbits of One Permutation"
 type: software
+version: "R6"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-version: "R5.1"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/one-permutation-word-orbits"
 authors:
   - family-names: Kuosa
     given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
   type: unpublished
   title: "Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026

@@ -1,0 +1,5 @@
+{"tracks": 5, "pivot": 1, "profiles": 3011, "splittable": 1131, "allocations": 3669, "histogram": [2856, 793, 20, 0, 0], "bad": 0}
+{"tracks": 5, "pivot": 2, "profiles": 1652, "splittable": 1130, "allocations": 6027, "histogram": [3289, 2599, 139, 0, 0], "bad": 0}
+{"tracks": 5, "pivot": 3, "profiles": 1652, "splittable": 1130, "allocations": 4246, "histogram": [2974, 1122, 148, 2, 0], "bad": 2}
+{"tracks": 5, "pivot": 4, "profiles": 1652, "splittable": 1130, "allocations": 6027, "histogram": [3289, 2599, 139, 0, 0], "bad": 0}
+{"tracks": 5, "pivot": 5, "profiles": 3011, "splittable": 1131, "allocations": 3669, "histogram": [2856, 793, 20, 0, 0], "bad": 0}

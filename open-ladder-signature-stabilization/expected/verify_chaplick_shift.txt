@@ -1,0 +1,5 @@
+t=3: the two augmented open ladders have treewidth 3 and 4.
+t=4: the two augmented open ladders have treewidth 4 and 5.
+t=5: the two augmented open ladders have treewidth 5 and 6.
+t=6: the two augmented open ladders have treewidth 6 and 7.
+t=7: the two augmented open ladders have treewidth 7 and 8.

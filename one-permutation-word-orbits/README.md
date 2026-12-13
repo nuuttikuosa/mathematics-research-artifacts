@@ -2,10 +2,11 @@
 
 *Deterministic approximation, exact weights and bit-flip quotients*
 
-Nuutti Kuosa · 13 December 2026 · R5.1
+Nuutti Kuosa · 13 December 2026 · R6
 
 This directory reproduces the finite checks in Section 9. The 14 Python files and the
-three-case input file in [anc/](anc/) also accompany the manuscript. To see the algorithm
+three-case input file in [anc/](anc/) are unchanged from the [R5.1 snapshot](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c435e56730bf4ed103367c9e019fc62730505006/one-permutation-word-orbits)
+linked in the paper. These files also accompany R6. To see the algorithm
 behind Theorem 7, start with `histogram(cycles, L)` in [audit_orbits.py](anc/audit_orbits.py).
 Its table counts distinct powers by the pair (cycle loss, number of moved positions).
 
@@ -29,10 +30,12 @@ Keep assertions enabled. Do not use `-O` or set `PYTHONOPTIMIZE`.
 Allow several minutes for the complete run. The driver checks the 15 file hashes,
 supplies the five `--large` flags listed below, and compares each program's output
 line by line with [expected/](expected/). A successful full run ends with
-`Matched 13 expected outputs.` The quick run checks `joint.py` and `movement.py`
+`Matched 14 expected outputs.` The quick run checks `joint.py` and `movement.py`
 and ends with `Matched 2 expected outputs.`
 
-There are 13 outputs because `approx_checks.py` runs `adversarial.py` as part of its check.
+The ancillary scripts produce 13 outputs because `approx_checks.py` runs
+`adversarial.py` as part of its check. The fourteenth output comes from
+the supplementary R6 check below.
 Keep [moments.json](anc/moments.json) with the programs. It gives the three labelled
 test graphs and precisions used by `ordered_moments.py`. The checks run offline.
 
@@ -47,7 +50,20 @@ To verify the ancillary files separately on systems with GNU coreutils, run
 `sha256sum -c anc-sha256.txt` from this directory. The manifest uses LF line endings.
 The same manifest can be checked against the extracted manuscript package.
 
-## Expected results
+## Supplementary R6 check
+
+The full run includes [check_r6.py](checks/check_r6.py). This additional
+script lives outside the article’s `anc/` directory. Run it separately with
+`python -B checks/check_r6.py` and compare with [its reference output](expected/check_r6.txt).
+
+For Lemma 3 the script checks the coordinate change and quotient circuit
+for one representative of every odd cycle type on 1 to 11 bits, every
+choice of flipped output and every word. It checks 428,570 cases there
+and another 491,520 for a relabelled 15-cycle. It also checks 160 modular
+examples and projection order for Lemma 4, and all 96 integers in the
+initial matching interval of Theorem 9.
+
+## Expected results for the ancillary scripts
 
 | Paper | Program in `anc/` | Selected check |
 | --- | --- | --- |
@@ -72,6 +88,5 @@ logarithms printed at the end of `approx_checks.py` are rounded illustrations.
 The inequalities tested there use exact arithmetic. These finite computations
 do not establish the asymptotic time, space or hardness results.
 
-The checks were developed with assistance from OpenAI Codex and Anthropic Claude
-under the contributor's direction. The software and data use the repository's
+The software and data use the repository's
 [CC0 1.0 license](../LICENSE). See [CITATION.cff](CITATION.cff) for citation details.

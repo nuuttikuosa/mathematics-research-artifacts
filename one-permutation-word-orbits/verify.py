@@ -26,8 +26,11 @@ def main():
             raise SystemExit(f"Checksum mismatch: {name}")
     print(f"Verified {len(manifest)} ancillary file hashes.", flush=True)
     jobs = JOBS[:2] if sys.argv[1:] else JOBS
-    for name in jobs:
-        path = ROOT / "anc" / (name + ".py")
+    paths = [ROOT / "anc" / (name + ".py") for name in jobs]
+    if not sys.argv[1:]:
+        paths.append(ROOT / "checks" / "check_r6.py")
+    for path in paths:
+        name = path.stem
         expected = (ROOT / "expected" / (name + ".txt")).read_text(encoding="utf-8")
         args = [sys.executable, "-B", str(path)]
         if name in LARGE:
@@ -41,7 +44,7 @@ def main():
             sys.stderr.write(child.stderr)
             raise SystemExit(f"Check failed for {name} (exit code {child.returncode}).")
         print("OK", name, flush=True)
-    print(f"Matched {len(jobs)} expected outputs.")
+    print(f"Matched {len(paths)} expected outputs.")
 
 
 if __name__ == "__main__":

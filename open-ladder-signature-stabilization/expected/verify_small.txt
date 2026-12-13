@@ -1,0 +1,5 @@
+p=2: 6 retained vertices, 8 torso edges, 5 bags, maximum size 3.
+p=3: 10 retained vertices, 23 torso edges, 6 bags, maximum size 5.
+p=4: 16 retained vertices, 47 torso edges, 7 bags, maximum size 7.
+p=5: 23 retained vertices, 79 torso edges, 12 bags, maximum size 9.
+All pinned sweeps and rejection certificates verified.

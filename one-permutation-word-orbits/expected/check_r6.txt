@@ -1,0 +1,4 @@
+Odd cycle types through 11 bits: 54 types, 443 flips, 428570 cases.
+15-cycle: 15 flips, 491520 cases. Total: 920090.
+Newton: 160 finite modular comparisons. Projection order tested.
+Matching: 26 distinct primes. All 96 initial sums covered.
