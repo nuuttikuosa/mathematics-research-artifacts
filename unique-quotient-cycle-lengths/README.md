@@ -1,5 +1,7 @@
 # Checking the finite examples
 
+Published on Hexagon as [hexagon:2611.00945v1](https://hexagonmath.org/2611.00945v1).
+
 These files reproduce the table for the first four through eight primes
 in *How Many Cycle Lengths Can a Unique Quotient Require?* They verify
 the exhibited optima by exact integer arithmetic. The two commands can

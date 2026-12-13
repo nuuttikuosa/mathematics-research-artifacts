@@ -1,5 +1,7 @@
 # Division of Explicit Finite Dynamical Systems Is NP-Complete
 
+Published on Hexagon as [hexagon:2611.00886v2](https://hexagonmath.org/2611.00886v2).
+
 Reproduction materials for the computational checks in Nuutti Kuosa’s paper. The question is whether two given successor tables admit a quotient under synchronous direct product. Section 5 reports three experiments. Each has a corresponding script and reference output here.
 
 ## Lean formalization

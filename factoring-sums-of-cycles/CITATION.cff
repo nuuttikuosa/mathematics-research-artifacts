@@ -4,21 +4,23 @@ title: "Reproduction materials for The Complexity of Factoring Sums of Cycles"
 type: software
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/factoring-sums-of-cycles"
 authors:
   - family-names: Kuosa
     given-names: Nuutti
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
   type: report
+  status: preprint
   title: "The Complexity of Factoring Sums of Cycles"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
-  url: "https://hexagonmath.org/2611.01191"
+  url: "https://hexagonmath.org/2611.01191v1"
   identifiers:
     - type: other
-      value: "hexagon:2611.01191"
+      value: "hexagon:2611.01191v1"
       description: "Hexagon identifier"
-  notes: "Hexagon preprint; version 1 published 27 November 2026."
+  notes: "Hexagon preprint, version 1 published 27 November 2026."

@@ -2,21 +2,25 @@ cff-version: 1.2.0
 message: "If you use these checks, please cite the accompanying paper by Nuutti Kuosa."
 title: "Reproduction materials for Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division"
 type: software
+version: "R6"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-version: "R6"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/sharp-arithmetic-rank-reproducibility"
 authors:
   - family-names: Kuosa
     given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
+  type: report
+  status: preprint
   title: "Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
   url: "https://hexagonmath.org/2612.01496v1"
   identifiers:
     - type: other
       value: "hexagon:2612.01496v1"
-      description: "Hexagon publication identifier"
+      description: "Hexagon identifier"

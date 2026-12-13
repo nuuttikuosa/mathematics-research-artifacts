@@ -1,21 +1,26 @@
 cff-version: 1.2.0
-message: "If you use these experiments, please cite the accompanying paper by Nuutti Kuosa."
-title: "Reproducibility materials for Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time"
+message: "If you use these checks, please cite the accompanying paper by Nuutti Kuosa."
+title: "Reproduction materials for Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time"
 type: software
-version: 1.0.0
+version: "1.0.0"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/finite-dynamics-factorisation"
 authors:
   - family-names: Kuosa
     given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
+  type: report
+  status: preprint
   title: "Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
+  url: "https://hexagonmath.org/2611.00849v1"
   identifiers:
     - type: other
-      value: "hexagon:2611.00849"
-      description: "Hexagon submission identifier"
+      value: "hexagon:2611.00849v1"
+      description: "Hexagon identifier"

@@ -1,9 +1,9 @@
 # Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division
 
-Finite checks for Nuutti Kuosa’s manuscript dated 13 December 2026 (R6).
+Finite checks for Nuutti Kuosa’s paper [hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1).
 The eight files under [anc/](anc/) are byte-for-byte copies of the Python
-scripts included in the Hexagon source package. Their hashes also match
-the 12 December R5 draft. The separate [equality check](checks/equality.py)
+scripts included in the Hexagon source package. Their hashes are in
+[anc-sha256.txt](anc-sha256.txt). The separate [equality check](checks/equality.py)
 covers Section 3.3.
 
 ## Run the checks
@@ -51,5 +51,4 @@ and do not implement the fixed-dimension integer solver. The finite checks
 support the examples and identities. They do not establish the asymptotic
 time or space bounds.
 
-The scripts were developed with AI assistance under the contributor’s
-direction. The software and data use the repository’s [CC0 1.0 license](../LICENSE).
+The software and data use the repository’s [CC0 1.0 license](../LICENSE).

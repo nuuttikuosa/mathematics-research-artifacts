@@ -1,5 +1,7 @@
 # Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time
 
+Published on Hexagon as [hexagon:2611.00849v1](https://hexagonmath.org/2611.00849v1).
+
 Computational material for Nuutti Kuosa's paper. Given a finite successor table, the paper asks for two connected systems with at least two states each whose synchronous product is isomorphic to the input. The experiments below compare local and global search procedures with independently generated answers, and exercise two boundary cases in the proof.
 
 This directory contains one article's materials in a multi-article repository. Run the commands from the directory containing this README. The software and generated data in this directory use the license at the root of the mathematics-research-artifacts repository. [Repository home](https://github.com/nuuttikuosa/mathematics-research-artifacts).
