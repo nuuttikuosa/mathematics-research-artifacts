@@ -4,9 +4,13 @@
 
 Nuutti Kuosa · 13 December 2026 · R6
 
-This directory reproduces the finite checks in Section 9. The 14 Python files and the
-three-case input file in [anc/](anc/) are unchanged from the [R5.1 snapshot](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c435e56730bf4ed103367c9e019fc62730505006/one-permutation-word-orbits)
-linked in the paper. These files also accompany R6. To see the algorithm
+Submitted to Hexagon as `hexagon:2612.01819`.
+
+The [R6 snapshot cited in the manuscript](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/3b1cc81551078e82d8c3cf05a05865edf31d623e/one-permutation-word-orbits)
+reproduces the finite checks in Section 9. The 14 Python files and the
+three-case input file in [anc/](anc/) accompany R6 and are unchanged from the
+[R5.1 snapshot](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c435e56730bf4ed103367c9e019fc62730505006/one-permutation-word-orbits).
+To see the algorithm
 behind Theorem 7, start with `histogram(cycles, L)` in [audit_orbits.py](anc/audit_orbits.py).
 Its table counts distinct powers by the pair (cycle loss, number of moved positions).
 
