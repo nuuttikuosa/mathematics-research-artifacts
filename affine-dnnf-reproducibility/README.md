@@ -1,6 +1,6 @@
 # When Does Approximation Save Space in DNNFs for Affine Systems?
 
-Nuutti Kuosa · Manuscript H1P6 · 14 December 2026
+Nuutti Kuosa · [Reproduction package v1.0.0](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/affine-dnnf-v1.0.0/affine-dnnf-reproducibility) · 14 December 2026
 
 These nine offline checks reproduce numerical bounds and test finite cases
 of the paper's constructions. Start with [parameters.py](checks/parameters.py)
@@ -96,11 +96,11 @@ asymptotic circuit bounds. The sparse sampler in the manuscript requires
 $r\ge 4\cdot10^{20}$ and sufficiently large admissible dimensions.
 The programs do not implement a general DNNF compiler.
 
-The [snapshot cited in the paper](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/0c01d2d8571f4174761ce2f065503e31874ac7f3/affine-dnnf-reproducibility)
-predates the addition of the Reproducibility section. This version of
-the runner recognizes both H1P6 and the final Hexagon source, including
-that section. The nine mathematical checks and their expected outputs
-are unchanged.
+The Reproducibility section cites the Git tag `affine-dnnf-v1.0.0`.
+The matching Hexagon archive is the first entry below. The runner also
+accepts two earlier source snapshots. One cites commit `0c01d2d8571f`
+and the original H1P6 predates the Reproducibility section. All three
+share the same mathematical text, nine checks and expected outputs.
 
 To verify the exact submission archive and run the checks, use
 
@@ -117,8 +117,10 @@ in a ZIP. Neither option is needed to run the nine checks.
 
 | Snapshot | File | SHA-256 |
 | --- | --- | --- |
-| Final Hexagon | `HEXAGON_UPLOAD.zip` | `83be8658f74ca58d3360886ea86da7b4642a78b91d6079b68e1ce7ae47b37807` |
-| Final Hexagon | `main.tex` | `fb4c55581114a34814bbefdecb5356d56429d7b3f11ce3a512b751e0a28925f0` |
+| Hexagon v1.0.0 | `HEXAGON_UPLOAD.zip` | `8be7a6bd956406bdf57201ed84f92378865037838a29342e0950c8943cbb1782` |
+| Hexagon v1.0.0 | `main.tex` | `11057cf9d967754ad07c401cdd21e7c48dd5da782b19c0bdb251f9e300c458fb` |
+| Commit-linked H1P6 | `HEXAGON_UPLOAD.zip` | `83be8658f74ca58d3360886ea86da7b4642a78b91d6079b68e1ce7ae47b37807` |
+| Commit-linked H1P6 | `main.tex` | `fb4c55581114a34814bbefdecb5356d56429d7b3f11ce3a512b751e0a28925f0` |
 | H1P6 | `Hexagon_H1P6.zip` | `17cc18b1471aa50496b495b70f25958fba668d4d8ac1aa12f53815b987ec9b8c` |
 | H1P6 | `main.tex` | `49bd7b33b885254fbcb9681a85e5eb4407a7d7beb5c6650f77a734ea0c2ad1bd` |
 
