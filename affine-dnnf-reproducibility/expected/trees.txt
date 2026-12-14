@@ -1,0 +1,4 @@
+Affine sets, 0 to 4 bits: 373 targets, 2845 tree evaluations
+Direct minimum AND count, at most 3 essential bits: 215 targets
+Parity, 5 and 6 bits, both right-hand sides: 2100 tree evaluations
+PASS: live states, pair fibres, synthesis, P/B/G/E, width and boundary cases

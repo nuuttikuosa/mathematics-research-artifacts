@@ -1,0 +1,6 @@
+Dyadic parameter cases: 2312 inner, 7429 cylinder
+GF(2)^{4}: 32 pairs (s,c), false multiplicity 16
+GF(4)^{3}: 256 pairs (s,c), false multiplicity 8
+GF(8)^{4}: 32768 pairs (s,c), false multiplicity 16
+Reduced triples t=1: M=128, N=16, L=64, F=32, F_*=64
+Reduced triples t=2: M=8192, N=1024, L=4096, F=1024, F_*=4096

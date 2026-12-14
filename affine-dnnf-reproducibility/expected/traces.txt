@@ -1,0 +1,2 @@
+Trace minima: 1792 cases, 19968 accepting (word, proof) pairs
+Distinct costs within a case: 144 cases, unsatisfiable roots: 256

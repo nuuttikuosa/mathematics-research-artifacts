@@ -1,0 +1,4 @@
+3 bits: 51 affine targets, 10015 pairs (C,A), 5 partitions
+Three-factor inequalities: 21267
+Weighted triple inequalities: 1373318 including 1210796 with empty blocks
+8 bits: |A|=31, V(0)=4111/496, both cutoffs retain 15 of 16 true positives

@@ -4,6 +4,7 @@ Each folder contains reproduction instructions and materials for a project by Nu
 
 | Paper | Reproduction instructions |
 | --- | --- |
+| When Does Approximation Save Space in DNNFs for Affine Systems? (H1P6 manuscript) | [affine-dnnf-reproducibility](affine-dnnf-reproducibility/README.md) |
 | Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division ([hexagon:2612.02103v1](https://hexagonmath.org/2612.02103v1)) | [prime-factors-state-costs](prime-factors-state-costs/README.md) |
 | Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients (R6, submitted as `hexagon:2612.01819`) | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
 | Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division ([hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1)) | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |

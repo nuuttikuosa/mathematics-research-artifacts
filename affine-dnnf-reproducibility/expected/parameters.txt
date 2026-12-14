@@ -1,0 +1,16 @@
+a_* in (0.056727658771, 0.056727658772)
+b_* in (0.113455004024, 0.113455004025)
+Sampling coefficients OK, n_0 <= 113r, W_0 <= 3X_wt + 267r, N <= 20000cr
+default gamma=0.056677
+  selector slack > 0.000050656771, error slack > 0.000101004024
+  relative error exponent >= 1/41000
+  I ratio 3056676991/2943323003 > 1.038512, competitor exponent 0.0192560
+  II ratio 4113353991/4000000003 > 1.028338, competitor exponent 0.0141690
+  split slack over (4+3rho)/20 = 0.00928599885
+alternative gamma=0.056727
+  selector slack > 0.000000656771, error slack > 0.000001004024
+  relative error exponent >= 1/5000000
+  I ratio 27538081/26515973 > 1.038546, competitor exponent 0.0192730
+  II ratio 4113453991/4000000003 > 1.028363, competitor exponent 0.0141815
+  split slack over (4+3rho)/20 = 0.00918599885
+Entropy box exponent 65/168, recompilation exponent 168/65

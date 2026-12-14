@@ -1,0 +1,4 @@
+exact reps=111110: AND=36 L=8 F=0 subsets=570 selections=16 max_K=2
+exact reps=011111: AND=36 L=8 F=0 subsets=570 selections=16 max_K=2
+approximate reps=111110: AND=38 L=7 F=1 subsets=586 selections=48 max_K=2
+approximate reps=011111: AND=38 L=7 F=1 subsets=586 selections=48 max_K=2

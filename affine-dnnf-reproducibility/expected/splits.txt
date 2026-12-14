@@ -1,0 +1,3 @@
+I: boxes=256 M=1024 F=768 F_star=1024 J_star=3 B_mean=4/3 B_max=2 Q=4
+II: boxes=4096 M=16384 F=12288 F_star=16384 J_star=3 B_mean=4/3 B_max=2 Q=4
+Uniform Ws: E[Q]=27/8

@@ -1,0 +1,4 @@
+Incidence reduction: 144 systems, 266432 extended assignments
+Two terminal families: 3 systems, all four slack syndromes each
+PASS: row and column weights, length, projection and unique lift
+PASS: CNF equivalence, width <= 3, at most 3 occurrences of each polarity

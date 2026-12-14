@@ -1,0 +1,4 @@
+k=3: |C|=64, (ell,r) choices=6, error below one=4, terms=144, accepted triples=312
+k=4: |C|=256, (ell,r) choices=9, error below one=5, terms=624, accepted triples=2416
+k=5: |C|=1024, (ell,r) choices=12, error below one=6, terms=2592, accepted triples=12000
+k=6: |C|=4096, (ell,r) choices=16, error below one=7, terms=10624, accepted triples=85440
