@@ -1,0 +1,12 @@
+target_tests 10516 empty_fibres 6880 max_count 78
+ordinary {'blocks': 6128, 'clauses': 332304, 'compiled': 3638, 'compiled_unsat': 2, 'models': 8696, 'nontrivial_blocks': 6128, 'reject': 6878, 'two_independent_choices': 100}
+free {'blocks': 6127, 'clauses': 169087, 'compiled': 3637, 'compiled_unsat': 1, 'models': 8696, 'nontrivial_blocks': 1900, 'reject': 6879, 'two_independent_choices': 100}
+restricted_anchor [6, 10] U [2]
+split free anchor 2 blocks 15 per_block 2 product 32768
+split ordinary anchor 2 blocks 15 per_block 2 product 32768
+split free anchor 6 blocks 10 per_block 8 product 1073741824
+split ordinary anchor 6 blocks 10 per_block 8 product 1073741824
+sizing_only free anchor 30 blocks 8 max_cnf_variables 474
+sizing_only ordinary anchor 30 blocks 8 max_cnf_variables 358
+two_block_example N=18 count=4
+PASS

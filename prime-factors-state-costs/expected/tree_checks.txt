@@ -1,0 +1,3 @@
+tagged 78 including_zero 50 repeated_tag_controls 2
+graphs 32767 cover_pairs 2213362 nonminimal_reference 1532260 small_reference 22977
+PASS

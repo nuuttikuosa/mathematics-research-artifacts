@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these checks, please cite the accompanying paper by Nuutti Kuosa."
+title: "Reproduction materials for Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division"
+type: software
+version: "R4"
+license: CC0-1.0
+repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/prime-factors-state-costs"
+authors:
+  - family-names: Kuosa
+    given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
+preferred-citation:
+  type: unpublished
+  title: "Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division"
+  authors:
+    - family-names: Kuosa
+      given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
+  year: 2026

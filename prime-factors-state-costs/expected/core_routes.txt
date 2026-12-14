@@ -1,0 +1,3 @@
+full two-bit permutations, layouts 96
+negative control: identity with digit-only lanes merges 4 signals into 1
+formula layouts 102 active lines 812358 test incidences 814212

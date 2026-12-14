@@ -1,0 +1,6 @@
+different ordered tuples 374752 private coordinate checks 8862
+rank,roots,branch,maxpower 3 2 2 1 decorated True last inverse (6912, 62, 2, 4) counts [4, 2]
+rank,roots,branch,maxpower 3 2 2 2 decorated False last inverse (33240, 126, 2, 4) counts [4, 2]
+rank,roots,branch,maxpower 3 2 1 3 decorated True last inverse (72896, 94, 2, 4) counts [4, 2]
+rank,roots,branch,maxpower 3 3 1 2 decorated False last inverse (36336, 182, 3, 8) counts [8, 4, 7, 0]
+rank,roots,branch,maxpower 4 2 1 2 decorated False last inverse (120064, 126, 2, 4) counts [4, 2]

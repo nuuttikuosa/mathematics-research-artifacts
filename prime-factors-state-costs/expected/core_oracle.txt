@@ -1,0 +1,14 @@
+star [15] masses 1..32 43819 partitions, 6622 targets
+star [15, 21] masses 1..32 43819 partitions, 12914 targets
+star [15, 35, 55] masses 1..32 43819 partitions, 24655 targets
+mass 70, two intermediate histograms 18 lifts (8, 7, 4, 144)
+diameter None edges 7 columns/retained/free/trials (1472, 115, 4, 16) counts [16, 8, 14, 8, 0]
+diameter 4 edges 11 columns/retained/free/trials (1216, 114, 4, 16) counts [16, 8, 14, 8, 0]
+diameter 4 edges 11 columns/retained/free/trials (1216, 114, 4, 16) counts [16, 8, 14, 8, 0]
+diameter 4 edges 10 columns/retained/free/trials (976, 114, 4, 16) counts [16, 8, 14, 8, 0]
+diameter 5 edges 11 columns/retained/free/trials (1216, 114, 4, 16) counts [16, 8, 14, 8, 0]
+diameter 2 edges 17 columns/retained/free/trials (1216, 114, 4, 16) counts [16, 8, 14, 8, 0]
+negative control: omitting both guard leaves allows a new period 15
+negative control: full fixed bundle gives 18 instead of 16 (256, 96, 7, 7200)
+old exceptional input, scale 2 quotient count 1
+old exceptional input, scale 3 quotient count 0

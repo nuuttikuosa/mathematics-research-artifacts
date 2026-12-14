@@ -1,0 +1,6 @@
+Gadget truth assignments 12
+Local active cells 5760
+Central edge False tag/cutoff cases 1296
+Additional shared leaves, central edge False tag/cutoff cases 1728
+Central edge True tag/cutoff cases 1296
+Additional shared leaves, central edge True tag/cutoff cases 1728

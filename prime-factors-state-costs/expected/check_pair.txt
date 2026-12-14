@@ -1,0 +1,4 @@
+A [21, 33, 65, 85, 437] weights 385 663 width 7614
+|A| 641 |B| 2132810838 |X| 3327318 target rows 63
+columns 30 rank 28 free [(168245, 1), (289731, 1)] combinations 4
+quotient classes 2 PASS

@@ -1,0 +1,3 @@
+families 303 cutoff_cases 2121
+signed_basis_products 18180 retaining_set_tests 10613
+PASS
