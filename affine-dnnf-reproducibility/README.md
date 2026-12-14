@@ -96,15 +96,31 @@ asymptotic circuit bounds. The sparse sampler in the manuscript requires
 $r\ge 4\cdot10^{20}$ and sufficiently large admissible dimensions.
 The programs do not implement a general DNNF compiler.
 
-The H1P6 source archive contains only `main.tex`. The checks are a separate
-supplement. To identify a local source copy, optionally pass
-`--source path/to/main.tex` or `--source path/to/Hexagon_H1P6.zip` to the
-runner. It compares the bytes of `main.tex` with the following SHA-256
-before running any checks.
+The [snapshot cited in the paper](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/0c01d2d8571f4174761ce2f065503e31874ac7f3/affine-dnnf-reproducibility)
+predates the addition of the Reproducibility section. This version of
+the runner recognizes both H1P6 and the final Hexagon source, including
+that section. The nine mathematical checks and their expected outputs
+are unchanged.
 
-```text
-49bd7b33b885254fbcb9681a85e5eb4407a7d7beb5c6650f77a734ea0c2ad1bd
+To verify the exact submission archive and run the checks, use
+
+```sh
+python -B run_checks.py --archive path/to/HEXAGON_UPLOAD.zip
 ```
+
+The `--archive` option requires the SHA-256 of both the ZIP and its
+root-level `main.tex` to match the same snapshot. To verify just the
+source, use `--source path/to/main.tex` or `--source path/to/HEXAGON_UPLOAD.zip`.
+With a repacked ZIP, `--source` reports a source-only match if the bytes
+of `main.tex` are intact. Both modes require a unique root-level `main.tex`
+in a ZIP. Neither option is needed to run the nine checks.
+
+| Snapshot | File | SHA-256 |
+| --- | --- | --- |
+| Final Hexagon | `HEXAGON_UPLOAD.zip` | `83be8658f74ca58d3360886ea86da7b4642a78b91d6079b68e1ce7ae47b37807` |
+| Final Hexagon | `main.tex` | `fb4c55581114a34814bbefdecb5356d56429d7b3f11ce3a512b751e0a28925f0` |
+| H1P6 | `Hexagon_H1P6.zip` | `17cc18b1471aa50496b495b70f25958fba668d4d8ac1aa12f53815b987ec9b8c` |
+| H1P6 | `main.tex` | `49bd7b33b885254fbcb9681a85e5eb4407a7d7beb5c6650f77a734ea0c2ad1bd` |
 
 See [CITATION.cff](CITATION.cff) for citation details. The software and
 data use the repository's [CC0 1.0 license](../LICENSE).
