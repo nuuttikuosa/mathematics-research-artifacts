@@ -4,7 +4,7 @@ Each folder contains reproduction instructions and materials for a project by Nu
 
 | Paper | Reproduction instructions |
 | --- | --- |
-| Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division (R4 manuscript) | [prime-factors-state-costs](prime-factors-state-costs/README.md) |
+| Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division ([hexagon:2612.02103v1](https://hexagonmath.org/2612.02103v1)) | [prime-factors-state-costs](prime-factors-state-costs/README.md) |
 | Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients (R6, submitted as `hexagon:2612.01819`) | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
 | Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division ([hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1)) | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |
 | Exact Stabilization of Tree-Decomposition Signatures in Open Ladders ([hexagon:2612.01073v1](https://hexagonmath.org/2612.01073v1)) | [open-ladder-signature-stabilization](open-ladder-signature-stabilization/README.md) |

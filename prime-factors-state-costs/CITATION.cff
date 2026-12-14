@@ -11,10 +11,16 @@ authors:
     given-names: Nuutti
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
+  type: report
+  status: preprint
   title: "Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
+  url: "https://hexagonmath.org/2612.02103v1"
+  identifiers:
+    - type: other
+      value: "hexagon:2612.02103v1"
+      description: "Hexagon identifier"
