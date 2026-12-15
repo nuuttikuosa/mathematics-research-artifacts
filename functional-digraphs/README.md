@@ -2,28 +2,23 @@
 
 **Nuutti Kuosa.** Exact excess, implicit weighted alphabets, and complete backgrounds.
 
-This r24 package clarifies that the main paper's linear-delay derivation
-uses an accelerated implementation of the original candidate scan.
-It retains the r23 technical companion with its reciprocal archive
-reference, editable sources, and a
-curated set of reference implementations and finite checks. It is the `functional-digraphs/` folder of
-[mathematics-research-artifacts](https://github.com/nuuttikuosa/mathematics-research-artifacts).
-The versioned reproduction snapshot is [functional-digraphs-r24](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r24/functional-digraphs).
-The main paper has been submitted to Hexagon as [hexagon:2611.01515](https://hexagonmath.org/2611.01515).
-The technical companion is published as [hexagon:2611.01504](https://hexagonmath.org/2611.01504);
-this package prepares its next version with a reciprocal main-paper citation.
-Both citations use version-independent archive identifiers.
+## Published papers
 
-## Read the papers
+| Published version | GitHub snapshot cited in the paper |
+| --- | --- |
+| Main paper [hexagon:2611.01515v1](https://hexagonmath.org/2611.01515v1) | [Main paper files](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r22/functional-digraphs) |
+| Technical appendices [hexagon:2611.01504v1](https://hexagonmath.org/2611.01504v1) | [Technical appendix files](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r21/functional-digraphs) |
 
-- [Main paper](pdf/main.pdf): 33 pages, including 64 cited references;
-  archive identifier [hexagon:2611.01515](https://hexagonmath.org/2611.01515).
-- [Updated technical appendices](pdf/technical-appendices.pdf): 211 pages,
-  including 120 cited references; complete proofs, cost analyses and examples.
-  This update is prepared for the next version of [hexagon:2611.01504](https://hexagonmath.org/2611.01504).
-  The existing [version 1](https://hexagonmath.org/2611.01504v1) has 209 pages
-  in its server build and 119 references. Different TeX engines can produce
-  different page breaks.
+## Later manuscripts in this directory
+
+The [later reproduction package](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r24/functional-digraphs)
+includes editable sources, reference implementations and finite checks.
+The bundled PDFs incorporate changes made after the two Hexagon deposits.
+
+- The [main manuscript](pdf/main.pdf) clarifies how the linear-delay
+  derivation uses an accelerated implementation of the original candidate scan.
+- The [technical appendices](pdf/technical-appendices.pdf) add a reciprocal
+  citation to the main paper. They give complete proofs, cost analyses and examples.
 - [Reading and source guide](docs/READING_GUIDE.md): the relation between the
   main results, appendices and editable source files.
 
@@ -56,11 +51,8 @@ in every implementation of the older published bracelet recursion.
 
 ## Build or edit the papers
 
-The supplied PDFs are the r24 main paper with its implementation
-clarification and the unchanged r23 technical companion with its
-reciprocal citation. To compile the editable
-sources, install Python and Tectonic or a TeX distribution with XeLaTeX and
-latexmk, then run:
+To compile the manuscripts included here, install Python and Tectonic or a
+TeX distribution with XeLaTeX and latexmk. Then run the build script.
 
 ```console
 python tools/build_papers.py
@@ -73,13 +65,8 @@ overwrite the release PDFs. Original fragments are under `manuscript/`;
 
 ## Cite and reuse
 
-[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) give the current
-author and manuscript citations using the version-independent identifiers
-hexagon:2611.01515 (main paper) and hexagon:2611.01504 (technical companion).
-The main paper links to the r24 reproduction snapshot; the unchanged
-technical companion links to r23. The main-paper clarification changes
-neither mathematical statements nor proofs. Earlier reproduction snapshots
-remain available under their tags.
+[CITATION.cff](CITATION.cff) and [CITATION.bib](CITATION.bib) cite both
+published Hexagon versions. For the software, cite the snapshot you used.
 
 The original materials in this package, including the manuscripts, program
 source and reference outputs, are released under **CC0 1.0 Universal**, matching

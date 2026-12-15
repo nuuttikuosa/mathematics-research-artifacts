@@ -11,21 +11,29 @@ authors:
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
   type: report
+  status: preprint
   title: "Generation and indexing near functional digraphs"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
-  url: "https://hexagonmath.org/2611.01515"
-  notes: "Hexagon preprint hexagon:2611.01515."
+  url: "https://hexagonmath.org/2611.01515v1"
+  identifiers:
+    - type: other
+      value: "hexagon:2611.01515v1"
+      description: "Hexagon identifier"
 references:
   - type: report
+    status: preprint
     title: "Technical appendices: Companion to Generation and indexing near functional digraphs"
     authors:
       - family-names: Kuosa
         given-names: Nuutti
         orcid: "https://orcid.org/0009-0003-4770-6289"
     year: 2026
-    url: "https://hexagonmath.org/2611.01504"
-    notes: "Hexagon preprint hexagon:2611.01504."
+    url: "https://hexagonmath.org/2611.01504v1"
+    identifiers:
+      - type: other
+        value: "hexagon:2611.01504v1"
+        description: "Hexagon identifier"

@@ -1,6 +1,6 @@
 # Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division
 
-Nuutti Kuosa · Manuscript R4 · 14 December 2026
+Nuutti Kuosa · [hexagon:2612.02103v1](https://hexagonmath.org/2612.02103v1) · 14 December 2026 · [Reproduction package](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/050dc02c1a85605804622f007482683711e97b6e/prime-factors-state-costs)
 
 This directory reproduces the finite checks in Section 10. For the one-way reduction
 in Corollary 14, start with [restricted_counts.py](checks/restricted_counts.py).
@@ -61,7 +61,7 @@ Keep [compile_blocks.py](checks/compile_blocks.py) beside `check.py` and
 For each number of leaves from 2 to 7, the program takes the first primes above
 5 in increasing order. Each nonempty proper prefix attaches to centre 3, and
 the remaining leaves attach to centre 5. This gives 21 splits in total, including
-the ten reported for 2–5 leaves in R4.
+the ten reported for 2–5 leaves in the paper.
 
 The test uses the anchor projection identity. At a leaf prime `t`, the projection
 through the 15-cycle fixes a multiplicity of 30 at length `15t`. The script

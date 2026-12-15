@@ -2,14 +2,12 @@
 
 *Deterministic approximation, exact weights and bit-flip quotients*
 
-Nuutti Kuosa · 13 December 2026 · R6
+Nuutti Kuosa · [hexagon:2612.01819v1](https://hexagonmath.org/2612.01819v1) · 13 December 2026
 
-Submitted to Hexagon as `hexagon:2612.01819`.
-
-The [R6 snapshot cited in the manuscript](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/3b1cc81551078e82d8c3cf05a05865edf31d623e/one-permutation-word-orbits)
+The [reproduction package cited in the paper](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/3b1cc81551078e82d8c3cf05a05865edf31d623e/one-permutation-word-orbits)
 reproduces the finite checks in Section 9. The 14 Python files and the
-three-case input file in [anc/](anc/) accompany R6 and are unchanged from the
-[R5.1 snapshot](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c435e56730bf4ed103367c9e019fc62730505006/one-permutation-word-orbits).
+three-case input file in [anc/](anc/) accompany the published paper and are unchanged from the
+[earlier package](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c435e56730bf4ed103367c9e019fc62730505006/one-permutation-word-orbits).
 To see the algorithm
 behind Theorem 7, start with `histogram(cycles, L)` in [audit_orbits.py](anc/audit_orbits.py).
 Its table counts distinct powers by the pair (cycle loss, number of moved positions).
@@ -39,7 +37,7 @@ and ends with `Matched 2 expected outputs.`
 
 The ancillary scripts produce 13 outputs because `approx_checks.py` runs
 `adversarial.py` as part of its check. The fourteenth output comes from
-the supplementary R6 check below.
+the supplementary check below.
 Keep [moments.json](anc/moments.json) with the programs. It gives the three labelled
 test graphs and precisions used by `ordered_moments.py`. The checks run offline.
 
@@ -54,9 +52,9 @@ To verify the ancillary files separately on systems with GNU coreutils, run
 `sha256sum -c anc-sha256.txt` from this directory. The manifest uses LF line endings.
 The same manifest can be checked against the extracted manuscript package.
 
-## Supplementary R6 check
+## Supplementary check
 
-The full run includes [check_r6.py](checks/check_r6.py). This additional
+The full run includes [the supplementary check](checks/check_r6.py). This additional
 script lives outside the article’s `anc/` directory. Run it separately with
 `python -B checks/check_r6.py` and compare with [its reference output](expected/check_r6.txt).
 

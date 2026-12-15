@@ -4,18 +4,20 @@
   "prepared_date": "2026-12-01",
   "author": "Nuutti Kuosa",
   "license": "CC0-1.0",
-  "publication_status": "Main paper submitted as hexagon:2611.01515. Technical companion published as hexagon:2611.01504; reciprocal-citation update prepared for its next version.",
+  "publication_status": "Both papers are published on Hexagon. The r24 package contains later manuscripts.",
   "publications": {
     "technical_companion": {
-      "identifier": "hexagon:2611.01504",
-      "url": "https://hexagonmath.org/2611.01504",
+      "identifier": "hexagon:2611.01504v1",
+      "url": "https://hexagonmath.org/2611.01504v1",
       "published_version_at_release": "hexagon:2611.01504v1",
-      "prepared_update": "reciprocal main-paper citation; prepared for the next Hexagon version"
+      "prepared_update": "The bundled r23 companion adds a reciprocal citation to the main paper.",
+      "cited_snapshot": "functional-digraphs-r21"
     },
     "main": {
-      "identifier": "hexagon:2611.01515",
-      "url": "https://hexagonmath.org/2611.01515",
-      "status": "submitted"
+      "identifier": "hexagon:2611.01515v1",
+      "url": "https://hexagonmath.org/2611.01515v1",
+      "status": "published",
+      "cited_snapshot": "functional-digraphs-r22"
     }
   },
   "revision_scope": "Main-paper clarification of the accelerated implementation and its attribution; mathematical statements and proofs unchanged.",
@@ -29,12 +31,12 @@
       "sha256": "4347cc086f6d93b709988fc235208b8b765ebde8151fdd0e903ece81a10e7fb5"
     },
     "CITATION.bib": {
-      "bytes": 535,
-      "sha256": "ce6fa1f35c9e88d8ca2b181feeba3a13df7a529ecffc611ffee6a3460ab5221f"
+      "bytes": 543,
+      "sha256": "a41fa3f6ae9231ed34f3abb092b31befb282e797c59d8fd6314169c149dbbf2e"
     },
     "CITATION.cff": {
-      "bytes": 1164,
-      "sha256": "89404e0fca4fcf0661d72916bbf0667ec822067c2cfe8d4ba880959a460fd7a1"
+      "bytes": 1336,
+      "sha256": "42189e91f301871b086dfe610561f68c08c178931f945535871d1213bf096f95"
     },
     "code/archived/portable_dependency_ledger.json": {
       "bytes": 8235,
@@ -217,8 +219,8 @@
       "sha256": "18fe04e48626728523b9768e7703ef15828977d053fc4227413a17fabd9a3100"
     },
     "code/README.md": {
-      "bytes": 4552,
-      "sha256": "d5ccbbc6fdfa6abcf64c0e05cf2899c9f89c499c7b9f23073e93ed2a8582d71d"
+      "bytes": 4606,
+      "sha256": "c6964dd1e1046cba7453929383e340cd31f891f379b690058e05c41ae36b8f14"
     },
     "code/residuals/check_residual_lower_bound.py": {
       "bytes": 3066,
@@ -717,8 +719,8 @@
       "sha256": "4878eb32b2383880be1fa4f65573f9c4c30f2221746f0066a7a2b6b75ceca547"
     },
     "README.md": {
-      "bytes": 4656,
-      "sha256": "a38902e004ee5e2f6d9604113769b769b15d3133df8c64b44e129f1a98fcd478"
+      "bytes": 3794,
+      "sha256": "74f07ad634ce16831f10ce3ecb58b8adb78437c961837b09125674d3551d486e"
     },
     "tools/build_papers.py": {
       "bytes": 5493,

@@ -11,15 +11,16 @@ authors:
     given-names: Nuutti
     orcid: "https://orcid.org/0009-0003-4770-6289"
 preferred-citation:
-  type: unpublished
-  status: submitted
+  type: report
+  status: preprint
   title: "Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients"
   authors:
     - family-names: Kuosa
       given-names: Nuutti
       orcid: "https://orcid.org/0009-0003-4770-6289"
   year: 2026
+  url: "https://hexagonmath.org/2612.01819v1"
   identifiers:
     - type: other
-      value: "hexagon:2612.01819"
-      description: "Hexagon submission identifier"
+      value: "hexagon:2612.01819v1"
+      description: "Hexagon identifier"

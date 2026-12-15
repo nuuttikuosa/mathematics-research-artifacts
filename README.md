@@ -6,7 +6,7 @@ Each folder contains reproduction instructions and materials for a project by Nu
 | --- | --- |
 | When Does Approximation Save Space in DNNFs for Affine Systems? ([hexagon:2612.02143v1](https://hexagonmath.org/2612.02143v1)) | [affine-dnnf-reproducibility](affine-dnnf-reproducibility/README.md) |
 | Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division ([hexagon:2612.02103v1](https://hexagonmath.org/2612.02103v1)) | [prime-factors-state-costs](prime-factors-state-costs/README.md) |
-| Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients (R6, submitted as `hexagon:2612.01819`) | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
+| Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients ([hexagon:2612.01819v1](https://hexagonmath.org/2612.01819v1)) | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
 | Sharp Arithmetic Rank Bounds and Exact Quasipolynomial Counting for Explicit Permutation Division ([hexagon:2612.01496v1](https://hexagonmath.org/2612.01496v1)) | [sharp-arithmetic-rank-reproducibility](sharp-arithmetic-rank-reproducibility/README.md) |
 | Exact Stabilization of Tree-Decomposition Signatures in Open Ladders ([hexagon:2612.01073v1](https://hexagonmath.org/2612.01073v1)) | [open-ladder-signature-stabilization](open-ladder-signature-stabilization/README.md) |
 | Quadratic Signature Chains in Planar Corridors and Radial-Geodesic Fans ([hexagon:2612.00822v1](https://hexagonmath.org/2612.00822v1)) | [planar-signature-chains-reproducibility](planar-signature-chains-reproducibility/README.md) |
@@ -17,6 +17,6 @@ Each folder contains reproduction instructions and materials for a project by Nu
 | Division of Explicit Finite Dynamical Systems Is NP-Complete ([hexagon:2611.00886v2](https://hexagonmath.org/2611.00886v2)) | [explicit-finite-dynamics-division](explicit-finite-dynamics-division/README.md) |
 | Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time ([hexagon:2611.00849v1](https://hexagonmath.org/2611.00849v1)) | [finite-dynamics-factorisation](finite-dynamics-factorisation/README.md) |
 
-The [functional digraphs release](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r24/functional-digraphs) is **r24**. Its archived `CITATION.cff` still lists the software version as r23. Please cite r24 for the package. The technical companion in that release is r23. The archive is preserved byte for byte.
+For the two functional digraphs papers, the [package guide](functional-digraphs/README.md#published-papers) links each published version to the GitHub snapshot it cites and identifies the later manuscripts in this repository.
 
 The scripts and data are available under [CC0 1.0](LICENSE).
