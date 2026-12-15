@@ -17,11 +17,11 @@ QUICK = ("parameters", "trees", "splits")
 # Key each snapshot by the SHA-256 of main.tex and pair it with its ZIP digest.
 SOURCES = {
     "49bd7b33b885254fbcb9681a85e5eb4407a7d7beb5c6650f77a734ea0c2ad1bd": (
-        "H1P6", "17cc18b1471aa50496b495b70f25958fba668d4d8ac1aa12f53815b987ec9b8c"),
+        "earlier manuscript draft", "17cc18b1471aa50496b495b70f25958fba668d4d8ac1aa12f53815b987ec9b8c"),
     "fb4c55581114a34814bbefdecb5356d56429d7b3f11ce3a512b751e0a28925f0": (
-        "commit-linked H1P6", "83be8658f74ca58d3360886ea86da7b4642a78b91d6079b68e1ce7ae47b37807"),
+        "draft with commit link", "83be8658f74ca58d3360886ea86da7b4642a78b91d6079b68e1ce7ae47b37807"),
     "11057cf9d967754ad07c401cdd21e7c48dd5da782b19c0bdb251f9e300c458fb": (
-        "Hexagon v1.0.0", "8be7a6bd956406bdf57201ed84f92378865037838a29342e0950c8943cbb1782"),
+        "Hexagon 2612.02143v1", "8be7a6bd956406bdf57201ed84f92378865037838a29342e0950c8943cbb1782"),
 }
 
 

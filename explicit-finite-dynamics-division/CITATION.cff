@@ -5,7 +5,7 @@ type: software
 version: "1.0.0"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/explicit-finite-dynamics-division"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/f7145d276719e9700345a68590a65b3215957b68/explicit-finite-dynamics-division"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

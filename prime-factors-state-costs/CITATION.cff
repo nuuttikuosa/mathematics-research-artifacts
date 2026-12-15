@@ -5,7 +5,7 @@ type: software
 version: "R4"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/prime-factors-state-costs"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/050dc02c1a85605804622f007482683711e97b6e/prime-factors-state-costs"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

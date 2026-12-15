@@ -2,6 +2,9 @@
   "package": "Generation and indexing near functional digraphs",
   "version": "r24",
   "prepared_date": "2026-12-01",
+  "metadata_updated_date": "2026-12-15",
+  "base_tag": "functional-digraphs-r24",
+  "metadata_update": "The main branch updates citations, reading and build instructions, and their checksums. The software, reference outputs and manuscripts match the tagged package.",
   "author": "Nuutti Kuosa",
   "license": "CC0-1.0",
   "publication_status": "Both papers are published on Hexagon. The r24 package contains later manuscripts.",
@@ -35,8 +38,8 @@
       "sha256": "a41fa3f6ae9231ed34f3abb092b31befb282e797c59d8fd6314169c149dbbf2e"
     },
     "CITATION.cff": {
-      "bytes": 1336,
-      "sha256": "42189e91f301871b086dfe610561f68c08c178931f945535871d1213bf096f95"
+      "bytes": 1454,
+      "sha256": "4a2d1a57ddaa9c4567e2e3830c474e0988460f5a97f0c3c570fa4ed2abdeeec2"
     },
     "code/archived/portable_dependency_ledger.json": {
       "bytes": 8235,
@@ -239,12 +242,12 @@
       "sha256": "ce2388b1f4459c819b494e865bfa61596fb119116ef21ab686a056a0357775c8"
     },
     "docs/BUILD.md": {
-      "bytes": 3177,
-      "sha256": "073b240ebce68d5db1fc1b63f5f1dd783c12930bd701e9ceeec4026effa991f6"
+      "bytes": 3352,
+      "sha256": "081f7678ac0a0edc7c8808a0a03e064fd40963826296dbb8fd108d066ba5c2a3"
     },
     "docs/READING_GUIDE.md": {
-      "bytes": 5191,
-      "sha256": "4d2d425b0b6b74756280b30ffcf75a12c4337a2e36b70d462f6ea56a8e20be99"
+      "bytes": 5384,
+      "sha256": "b9291eb1eb9ef00ef317d621baf6eb4d01a7401785448f48500e29e77a99fdf7"
     },
     "LICENSE": {
       "bytes": 7169,

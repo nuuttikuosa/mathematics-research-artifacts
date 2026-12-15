@@ -2,3 +2,9 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Reports from individual runs. The reference reports live in expected/.
+/explicit-finite-dynamics-division/exact_check.json
+/explicit-finite-dynamics-division/three_plane_cycles.json
+/explicit-finite-dynamics-division/check_checksum.json
+/explicit-finite-dynamics-division/check_routed.json

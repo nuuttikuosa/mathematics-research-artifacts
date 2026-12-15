@@ -2,11 +2,9 @@
 
 Published on Hexagon as [hexagon:2611.00945v1](https://hexagonmath.org/2611.00945v1).
 
-These files reproduce the table for the first four through eight primes
-in the paper. They verify
-the exhibited optima by exact integer arithmetic. The two commands can
-be run separately from this directory. They read the supplied inputs
-and print their results.
+The two independent checks reproduce the table in the paper for the first
+four through eight primes. They verify the optima using exact integer
+arithmetic. Run either check from this directory using the supplied inputs.
 
 ## The five individual examples
 

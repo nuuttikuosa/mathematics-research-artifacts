@@ -1,11 +1,14 @@
 # Building the two manuscripts
 
-The checked-in PDFs contain the r24 main paper (hexagon:2611.01515),
-clarifying the accelerated candidate-testing implementation, and the
-unchanged r23 technical-companion update prepared for the next version
-of hexagon:2611.01504. The companion adds the reciprocal archive citation.
-No TeX installation is needed to read them.
-The mathematical checks under `code/` do not require TeX either.
+The build compiles the later manuscripts included in this package.
+For the published versions and their original sources, see the main paper
+[hexagon:2611.01515v1](https://hexagonmath.org/2611.01515v1) and the technical
+appendices [hexagon:2611.01504v1](https://hexagonmath.org/2611.01504v1).
+
+The [bundled main manuscript](../pdf/main.pdf) clarifies the accelerated
+candidate scan. The [bundled appendices](../pdf/technical-appendices.pdf)
+add a citation to the main paper. You can read both PDFs and run the
+mathematical checks under `code/` without installing TeX.
 
 ## Requirements
 

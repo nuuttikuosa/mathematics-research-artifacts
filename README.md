@@ -33,7 +33,8 @@ python -B -m unittest discover -s tools -v
 
 The [audit](tools/check_repository.py) compares versioned Hexagon links in
 the table and package guides with each package's `CITATION.cff`. It also
-checks local README links and the file hashes in the package manifests.
+checks links in Markdown files, pinned software URLs and file hashes in
+the package manifests.
 It runs offline after installation. Use each paper's instructions above to
 reproduce the full calculations.
 

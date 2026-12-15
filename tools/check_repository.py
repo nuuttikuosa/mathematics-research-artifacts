@@ -1,7 +1,8 @@
-"""Check published paper references, local README links and package manifests."""
+"""Check published paper references, local Markdown links and package manifests."""
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -50,6 +51,17 @@ def check_paper(package, row):
     if (main.get("type") == "unpublished" and main.get("status") == "submitted"
             and "submitted" in row.lower() and not index_ids and not package_ids):
         return []
+    base_url = data["repository-code"].rstrip("/") + "/tree/"
+    package_url = data["url"]
+    ref = package_url.removeprefix(base_url).removesuffix("/" + package.name)
+    if (package_url != base_url + ref + "/" + package.name
+            or not re.fullmatch(r"[a-f0-9]{40}|[a-z0-9-]+-(?:v[0-9]+(?:[.][0-9]+)*|r[0-9]+)", ref)):
+        raise ValueError("Expected a pinned software URL for this package in CITATION.cff")
+    manifest = package / "MANIFEST.json"
+    if manifest.exists():
+        info = json.loads(manifest.read_bytes())
+        if info.get("version") != data.get("version") or info.get("base_tag") != ref:
+            raise ValueError("Software version or tag differs between CITATION.cff and MANIFEST.json")
     refs = [main] + [
         ref for ref in data.get("references", [])
         if ref.get("url", "").startswith("https://hexagonmath.org/")
@@ -91,16 +103,26 @@ def check_index(root):
     return len(seen), len(publications)
 
 
+def markdown_files(root):
+    for directory, folders, names in os.walk(root):
+        folders[:] = [d for d in folders if d not in
+                      {".git", ".venv", "__pycache__", "build", "node_modules"}]
+        for name in names:
+            if name.lower().endswith(".md"):
+                yield Path(directory) / name
+
+
 def check_local_links(root):
     count = 0
-    readmes = [root / "README.md"]
-    for cff in sorted(root.glob("*/CITATION.cff")):
-        readmes.extend(cff.parent.rglob("README.md"))
-    for path in readmes:
-        if any(part.startswith(".") for part in path.relative_to(root).parts):
-            continue
-        for _, link in LINK.findall(path.read_text(encoding="utf-8-sig")):
+    for path in markdown_files(root):
+        if path.is_symlink():
+            raise ValueError(f"Unexpected Markdown symlink: {path}")
+        for label, link in LINK.findall(path.read_text(encoding="utf-8-sig")):
             url = urlsplit(link)
+            if url.hostname == "hexagonmath.org" and re.match(r"/[0-9]{4}[.]", url.path):
+                match = PAPER.fullmatch(link)
+                if not match or ("hexagon:" in label and not label.endswith("hexagon:" + match[1])):
+                    raise ValueError(f"Invalid Hexagon citation in {path.relative_to(root)}: {link}")
             if url.scheme or url.netloc or not url.path:
                 continue
             target = (path.parent / unquote(url.path)).resolve()
@@ -150,7 +172,7 @@ def main():
     if actual != MANIFESTS.keys():
         raise ValueError(f"Check the manifest inventory: {sorted(actual ^ MANIFESTS.keys())}")
     files = sum(check_manifest(ROOT / name, size) for name, size in MANIFESTS.items())
-    print(f"PASS: {packages} packages, {papers} publications, {links} local README links, "
+    print(f"PASS: {packages} packages, {papers} publications, {links} local Markdown links, "
           f"{files} hashes in {len(actual)} manifests.")
 
 

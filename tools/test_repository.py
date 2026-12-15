@@ -47,6 +47,37 @@ class RepositoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Broken local link"):
             check_local_links(self.root)
 
+    def test_package_guide_links(self):
+        docs = self.root / "example" / "docs"
+        docs.mkdir(parents=True)
+        guide = docs / "BUILD.md"
+        guide.write_text("[Source](../missing.tex)", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Broken local link"):
+            check_local_links(self.root)
+        guide.write_text("[Paper](https://hexagonmath.org/2611.01515)", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid Hexagon citation"):
+            check_local_links(self.root)
+
+    def test_software_revision_and_url(self):
+        package = self.root / "functional-digraphs"
+        package.mkdir()
+        row = next(line for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+                   if line.startswith("|") and "(functional-digraphs/README.md)" in line)
+        (self.root / "README.md").write_text(row, encoding="utf-8")
+        for filename in ("README.md", "CITATION.cff", "MANIFEST.json"):
+            shutil.copyfile(ROOT / package.name / filename, package / filename)
+        path = package / "MANIFEST.json"
+        info = json.loads(path.read_bytes())
+        info["version"] = "wrong"
+        path.write_text(json.dumps(info), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Software version"):
+            check_index(self.root)
+        cff = package / "CITATION.cff"
+        cff.write_text(cff.read_text(encoding="utf-8").replace(info["base_tag"], "main"),
+                       encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "pinned software URL"):
+            check_index(self.root)
+
     def test_text_manifest(self):
         manifest = self.root / "SHA256SUMS"
         source = self.root / "sample"

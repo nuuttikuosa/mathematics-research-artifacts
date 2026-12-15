@@ -5,7 +5,7 @@ type: software
 version: "1.0.0"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/finite-dynamics-factorisation"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/ec14f7c4574deb3b1ba16815bc10884e087e61d9/finite-dynamics-factorisation"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

@@ -4,7 +4,7 @@ title: "Reproduction materials for Exact Stabilization of Tree-Decomposition Sig
 type: software
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/open-ladder-signature-stabilization"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/5e0a2bbcdeaf5681423b6df34e812039da9c8461/open-ladder-signature-stabilization"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

@@ -4,7 +4,7 @@ title: "Reproduction materials for Quadratic Signature Chains in Planar Corridor
 type: software
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/planar-signature-chains-reproducibility"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/c7e2941710cae9601f333959a2f12a263f852b96/planar-signature-chains-reproducibility"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

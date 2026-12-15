@@ -1,13 +1,18 @@
 # Reading and source guide
 
-Start with the main paper's literature comparison and statements. For E4,
+Start with the literature comparison and statements in the main paper
+[hexagon:2611.01515v1](https://hexagonmath.org/2611.01515v1). For E4,
 follow the reductions and projected-search example into the delay proofs.
 For E6, read the implicit-alphabet contract before the finite-slot and graph
 applications. The complete tree and unicyclic background uses the bracelet
-oracle in the [technical companion](https://hexagonmath.org/2611.01504). Its r23 update
-adds a reciprocal citation to the [main paper](https://hexagonmath.org/2611.01515).
-Mathematical statements, proofs, and section and theorem numbers remain
-unchanged; bibliography numbers shift to accommodate the added reference.
+oracle in the technical companion
+[hexagon:2611.01504v1](https://hexagonmath.org/2611.01504v1).
+
+The [manuscripts in this package](../README.md#later-manuscripts-in-this-directory)
+include a clarification of the accelerated candidate scan and a citation
+from the companion back to the main paper. The added citation shifts some
+bibliography numbers. The statements, proofs, section numbers and theorem
+numbers in the companion remain unchanged.
 
 The 44 technical source files form the eight sections below. E1, E3 and E5
 are supporting appendix results; E2 supplies the required in-place support.

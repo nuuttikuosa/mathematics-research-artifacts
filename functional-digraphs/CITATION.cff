@@ -2,9 +2,10 @@ cff-version: 1.2.0
 message: "Please cite the main paper for its statements, the technical companion for complete proofs, and this package for reproduction software."
 title: "Reproduction materials for Generation and indexing near functional digraphs"
 type: software
-version: "r23"
+version: "r24"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/functional-digraphs-r24/functional-digraphs"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

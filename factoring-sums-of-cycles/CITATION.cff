@@ -4,7 +4,7 @@ title: "Reproduction materials for The Complexity of Factoring Sums of Cycles"
 type: software
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/factoring-sums-of-cycles"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/b05e9d969eb68bebae05a12717e12e7b8f8e8e50/factoring-sums-of-cycles"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

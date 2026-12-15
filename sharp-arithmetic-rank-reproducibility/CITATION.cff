@@ -5,7 +5,7 @@ type: software
 version: "R6"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/sharp-arithmetic-rank-reproducibility"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/0de21233b9e2b1913826f1de2c8e70d87a5c89fd/sharp-arithmetic-rank-reproducibility"
 authors:
   - family-names: Kuosa
     given-names: Nuutti

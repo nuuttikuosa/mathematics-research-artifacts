@@ -5,7 +5,7 @@ type: software
 version: "R6"
 license: CC0-1.0
 repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
-url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/main/one-permutation-word-orbits"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/3b1cc81551078e82d8c3cf05a05865edf31d623e/one-permutation-word-orbits"
 authors:
   - family-names: Kuosa
     given-names: Nuutti
