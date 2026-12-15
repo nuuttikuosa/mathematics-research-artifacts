@@ -17,12 +17,17 @@ LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\n]+)\)")
 # Keep an independent inventory so dropping a manifest or line cannot silently pass.
 MANIFESTS = {
     "affine-dnnf-reproducibility/SHA256SUMS": 23,
+    "explicit-finite-dynamics-division/SHA256SUMS": 14,
+    "factoring-sums-of-cycles/SHA256SUMS": 19,
+    "finite-dynamics-factorisation/SHA256SUMS": 23,
     "functional-digraphs/MANIFEST.json": 208,
     "one-permutation-word-orbits/anc-sha256.txt": 15,
     "open-ladder-signature-stabilization/anc-sha256.txt": 5,
     "planar-signature-chains-reproducibility/anc-sha256.txt": 5,
     "prime-factors-state-costs/SHA256SUMS": 24,
     "sharp-arithmetic-rank-reproducibility/anc-sha256.txt": 8,
+    "two-cycle-division/SHA256SUMS": 47,
+    "unique-quotient-cycle-lengths/SHA256SUMS": 12,
 }
 
 

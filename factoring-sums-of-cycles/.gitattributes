@@ -1,0 +1,2 @@
+# Keep text files byte-identical across checkouts for SHA-256 verification.
+* text=auto eol=lf
