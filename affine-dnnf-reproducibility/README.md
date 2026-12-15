@@ -1,6 +1,6 @@
 # When Does Approximation Save Space in DNNFs for Affine Systems?
 
-Nuutti Kuosa · [Reproduction package v1.0.0](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/affine-dnnf-v1.0.0/affine-dnnf-reproducibility) · 14 December 2026
+Nuutti Kuosa · [hexagon:2612.02143v1](https://hexagonmath.org/2612.02143v1) · [Reproduction package v1.0.0](https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/affine-dnnf-v1.0.0/affine-dnnf-reproducibility) · 14 December 2026
 
 These nine offline checks reproduce numerical bounds and test finite cases
 of the paper's constructions. Start with [parameters.py](checks/parameters.py)
@@ -97,10 +97,17 @@ $r\ge 4\cdot10^{20}$ and sufficiently large admissible dimensions.
 The programs do not implement a general DNNF compiler.
 
 The Reproducibility section cites the Git tag `affine-dnnf-v1.0.0`.
-The matching Hexagon archive is the first entry below. The runner also
-accepts two earlier source snapshots. One cites commit `0c01d2d8571f`
-and the original H1P6 predates the Reproducibility section. All three
-share the same mathematical text, nine checks and expected outputs.
+The first two rows below identify the original submission ZIP and its
+`main.tex`. Hexagon repackaged the [published source](https://hexagonmath.org/src/2612.02143v1)
+without changing `main.tex`. To verify that download and run the checks, use
+
+```sh
+python -B run_checks.py --source path/to/hexagon-2612.02143v1-source.zip
+```
+
+The runner also accepts two earlier source snapshots. One cites commit
+`0c01d2d8571f` and the original H1P6 predates the Reproducibility section.
+All three share the same mathematical text, nine checks and expected outputs.
 
 To verify the exact submission archive and run the checks, use
 
