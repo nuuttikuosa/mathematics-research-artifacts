@@ -1,0 +1,2 @@
+# Only all_four.py uses NumPy.
+numpy==2.3.5

@@ -1,6 +1,6 @@
 # Mathematics research artifacts
 
-Each folder contains reproduction instructions and materials for a project by Nuutti Kuosa. The paper links point to the versions listed below. For citation details, see the project’s `CITATION.cff`.
+The table lists reproduction instructions and materials for projects by Nuutti Kuosa. The paper links point to the versions listed below. For citation details, see the project’s `CITATION.cff`.
 
 | Paper | Reproduction instructions |
 | --- | --- |
@@ -18,5 +18,28 @@ Each folder contains reproduction instructions and materials for a project by Nu
 | Finding Two Connected Factors of a Finite Dynamical System in Quasipolynomial Time ([hexagon:2611.00849v1](https://hexagonmath.org/2611.00849v1)) | [finite-dynamics-factorisation](finite-dynamics-factorisation/README.md) |
 
 For the two functional digraphs papers, the [package guide](functional-digraphs/README.md#published-papers) links each published version to the GitHub snapshot it cites and identifies the later manuscripts in this repository.
+
+## Repository checks
+
+[GitHub Actions](.github/workflows/repository-checks.yml) runs a short audit
+on pushes to `main` and on pull requests. To run it locally, use Python 3.12
+and an activated virtual environment at the repository root.
+
+```sh
+python -m pip install -r tools/requirements.txt
+python -B tools/check_repository.py
+python -B -m unittest discover -s tools -v
+```
+
+The [audit](tools/check_repository.py) compares versioned Hexagon links in
+the table and package guides with each package's `CITATION.cff`. It also
+checks local README links and the file hashes in the package manifests.
+It runs offline after installation. Use each paper's instructions above to
+reproduce the full calculations.
+
+When adding a paper, list the primary paper first and any companion papers
+in the same order in the table, package README and citation file. When adding
+a manifest or changing the number of files it covers, update `MANIFESTS`
+in the audit script and review the changed entries.
 
 The scripts and data are available under [CC0 1.0](LICENSE).

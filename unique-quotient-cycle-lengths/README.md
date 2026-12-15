@@ -1,9 +1,9 @@
-# Checking the finite examples
+# How Many Cycle Lengths Can a Unique Quotient Require?
 
 Published on Hexagon as [hexagon:2611.00945v1](https://hexagonmath.org/2611.00945v1).
 
 These files reproduce the table for the first four through eight primes
-in *How Many Cycle Lengths Can a Unique Quotient Require?* They verify
+in the paper. They verify
 the exhibited optima by exact integer arithmetic. The two commands can
 be run separately from this directory. They read the supplied inputs
 and print their results.
@@ -46,11 +46,14 @@ allowed marginal vectors of the added part. For each vector,
 
 ## The exact value of the four-prime maximum
 
-This step also needs NumPy. It was tested with NumPy 2.3.5. The calculation
-uses dense arrays of 9,261,000 integers per array, so allow several
-hundred megabytes of memory.
+Only `all_four.py` needs NumPy. For this calculation use Python 3.11 or
+later with the tested [NumPy version](requirements-all-four.txt).
+The calculation uses dense arrays of 9,261,000 integers per array, so allow
+several hundred megabytes of memory. From this directory, in an activated
+virtual environment, run both commands.
 
 ~~~console
+python -m pip install -r requirements-all-four.txt
 python -B all_four.py
 ~~~
 

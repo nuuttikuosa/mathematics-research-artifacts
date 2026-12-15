@@ -16,9 +16,12 @@ python -B verify.py
 
 Tested on Windows with CPython 3.12.16. Only the standard library is needed.
 Do not set `PYTHONOPTIMIZE` or use `-O`. Allow several minutes for exhaustive
-enumeration. The driver requires all eight scripts. It compares their parsed
-JSON or JSON Lines output with [expected/](expected/) and compares the
-additional check with [checks/equality.txt](checks/equality.txt) line by line.
+enumeration. Before running any program, the driver checks the names and
+SHA-256 hashes of all eight scripts against [anc-sha256.txt](anc-sha256.txt).
+It stops on missing, unexpected or duplicate entries and on any hash mismatch.
+It then compares the scripts' parsed JSON or JSON Lines output with
+[expected/](expected/). For the additional check, it compares the output
+with [checks/equality.txt](checks/equality.txt) line by line.
 A successful run ends with
 
 ```text

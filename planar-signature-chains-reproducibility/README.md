@@ -7,17 +7,12 @@ The five Python files in [anc/](anc/) reproduce the finite checks in
 They match the five scripts in the article’s source package. Their hashes
 are in [anc-sha256.txt](anc-sha256.txt).
 
-From this directory, check the script hashes in a shell with `sha256sum`:
-
-```sh
-sha256sum -c anc-sha256.txt
-```
-
 ## Run the checks
 
-The tests were run on Windows 11 with CPython **3.12.16** and
-**NetworkX 3.7**. The corridor check uses the Python standard library.
-The host and corner checks use NetworkX.
+For the full suite, use **Python 3.12 or later**, except 3.14.1, as required
+by [NetworkX 3.7](https://pypi.org/project/networkx/3.7/). The tests were run
+on Windows 11 with CPython 3.12.16. The corridor check alone uses only the
+Python standard library and runs on Python 3.10 or later.
 
 From this directory, create and activate a virtual environment.
 
@@ -31,6 +26,21 @@ In Windows PowerShell, create it with `python -m venv .venv`, then use
 
 ```sh
 python -m pip install -r requirements.txt
+python -B run_checks.py
+```
+
+Keep assertions enabled. [The runner](run_checks.py) verifies the five SHA-256
+hashes before executing any script. It compares all three outputs with the
+files in [expected/](expected/), normalizing line endings. A successful run
+ends with `Matched 3 expected outputs.` A missing or changed script, a failed
+command or an output mismatch gives a nonzero exit status.
+
+On systems with `sha256sum`, you can also check the hashes separately with
+`sha256sum -c anc-sha256.txt`.
+
+To inspect individual results, run the corresponding command below.
+
+```sh
 python anc/verify.py
 python anc/check_host.py 6 7 8 9
 python anc/check_corner.py 6 7 8 9

@@ -1,4 +1,5 @@
 """Reproduce the eight paper checks and the separate Section 3.3 check."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -9,6 +10,28 @@ PROGRAMS = (
     "audit_enum", "check_controls", "check_count", "interpolation",
     "local_weights", "second_cells", "test_fibres", "test_rank",
 )
+
+
+def check_files():
+    pending = {f"anc/{name}.py" for name in PROGRAMS}
+    available = {f"anc/{p.name}" for p in (ROOT / "anc").glob("*.py")}
+    if available != pending:
+        raise SystemExit(f"Unexpected or missing programs: {sorted(available ^ pending)}")
+
+    manifest = ROOT / "anc-sha256.txt"
+    for number, line in enumerate(manifest.read_text(encoding="ascii").splitlines(), 1):
+        digest, separator, name = line.partition("  ")
+        if not separator or name not in pending:
+            raise SystemExit(f"Invalid or duplicate entry in {manifest.name} at line {number}")
+        path = ROOT / name
+        if path.is_symlink() or not path.is_file():
+            raise SystemExit(f"Expected a regular file: {name}")
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"SHA-256 mismatch: {name}")
+        pending.remove(name)
+    if pending:
+        raise SystemExit(f"Missing SHA-256 hashes for {sorted(pending)}")
+    print(f"Verified {len(PROGRAMS)} ancillary file hashes.", flush=True)
 
 
 def run(script):
@@ -26,9 +49,7 @@ def parse(data, json_lines):
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions (no -O or PYTHONOPTIMIZE).")
-    available = {p.stem for p in (ROOT / "anc").glob("*.py")}
-    if available != set(PROGRAMS):
-        raise RuntimeError(f"Unexpected or missing programs: {sorted(available ^ set(PROGRAMS))}")
+    check_files()
     for name in PROGRAMS:
         json_lines = name == "second_cells"
         suffix = ".jsonl" if json_lines else ".json"
