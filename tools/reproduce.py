@@ -16,6 +16,7 @@ DRIVERS = {
     "explicit-finite-dynamics-division": ("reproduce.py",),
     "factoring-sums-of-cycles": ("reproduce.py",),
     "finite-dynamics-factorisation": ("reproduce.py",),
+    "fixed-divisor-reproducibility": ("run_checks.py",),
     "functional-digraphs": ("code/run_checks.py",),
     "one-permutation-word-orbits": ("verify.py",),
     "open-ladder-signature-stabilization": ("verify.py",),

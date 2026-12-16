@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these checks, please cite the accompanying paper by Nuutti Kuosa."
+title: "Reproduction materials for Division by a Fixed Finite Dynamical System: Decision, Uniqueness and Exact Counting"
+type: software
+version: "1.0.0"
+license: CC0-1.0
+repository-code: "https://github.com/nuuttikuosa/mathematics-research-artifacts"
+url: "https://github.com/nuuttikuosa/mathematics-research-artifacts/tree/fixed-divisor-v1.0.0/fixed-divisor-reproducibility"
+authors:
+  - family-names: Kuosa
+    given-names: Nuutti
+    orcid: "https://orcid.org/0009-0003-4770-6289"
+preferred-citation:
+  type: unpublished
+  status: in-preparation
+  title: "Division by a Fixed Finite Dynamical System: Decision, Uniqueness and Exact Counting"
+  authors:
+    - family-names: Kuosa
+      given-names: Nuutti
+      orcid: "https://orcid.org/0009-0003-4770-6289"
+  year: 2026

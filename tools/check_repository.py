@@ -19,6 +19,7 @@ MANIFESTS = {
     "affine-dnnf-reproducibility/SHA256SUMS": 23,
     "explicit-finite-dynamics-division/SHA256SUMS": 14,
     "factoring-sums-of-cycles/SHA256SUMS": 19,
+    "fixed-divisor-reproducibility/SHA256SUMS": 6,
     "finite-dynamics-factorisation/SHA256SUMS": 23,
     "functional-digraphs/MANIFEST.json": 208,
     "one-permutation-word-orbits/anc-sha256.txt": 15,
@@ -52,16 +53,17 @@ def check_paper(package, row):
     readme = (package / "README.md").read_text(encoding="utf-8-sig")
     index_ids = paper_links(row)
     package_ids = paper_links(readme)
-    # A GitHub package can precede the first public Hexagon version.
-    if (main.get("type") == "unpublished" and main.get("status") == "submitted"
-            and "submitted" in row.lower() and not index_ids and not package_ids):
-        return []
     base_url = data["repository-code"].rstrip("/") + "/tree/"
     package_url = data["url"]
     ref = package_url.removeprefix(base_url).removesuffix("/" + package.name)
     if (package_url != base_url + ref + "/" + package.name
             or not re.fullmatch(r"[a-f0-9]{40}|[a-z0-9-]+-(?:v[0-9]+(?:[.][0-9]+)*|r[0-9]+)", ref)):
         raise ValueError("Expected a pinned software URL for this package in CITATION.cff")
+    # A GitHub package can precede the first public Hexagon version.
+    status = main.get("status")
+    if (main.get("type") == "unpublished" and status in {"in-preparation", "submitted"}
+            and status.replace("-", " ") in row.lower() and not index_ids and not package_ids):
+        return []
     manifest = package / "MANIFEST.json"
     if manifest.exists():
         info = json.loads(manifest.read_bytes())

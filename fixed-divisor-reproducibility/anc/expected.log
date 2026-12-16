@@ -1,0 +1,8 @@
+C2+C3: copies, candidates, solutions 1 77 2
+C2+C3: copies, candidates, solutions 2 1575 3
+C2+C3: copies, candidates, solutions 3 17977 4
+C2+C3: copies, candidates, solutions 4 147273 5
+Examples passed
+Explicit maps {'divisors': 77, 'pairs': 42350, 'ambiguous': 1340, 'periodic_equality': 71, 'total_equality': 21, 'minimum_seen': 21}
+Permutations {'period_sets': 255, 'pairs': 691815, 'restrictions': 19218, 'minimum_seen': 2991}
+PASS

@@ -4,6 +4,7 @@ The table lists reproduction instructions and materials for projects by Nuutti K
 
 | Paper | Reproduction instructions |
 | --- | --- |
+| Division by a Fixed Finite Dynamical System: Decision, Uniqueness and Exact Counting (in preparation for Hexagon) | [fixed-divisor-reproducibility](fixed-divisor-reproducibility/README.md) |
 | When Does Approximation Save Space in DNNFs for Affine Systems? ([hexagon:2612.02143v1](https://hexagonmath.org/2612.02143v1)) | [affine-dnnf-reproducibility](affine-dnnf-reproducibility/README.md) |
 | Prime Factors, Optimal State Costs and a Tree-Diameter Classification for Explicit Permutation Division ([hexagon:2612.02103v1](https://hexagonmath.org/2612.02103v1)) | [prime-factors-state-costs](prime-factors-state-costs/README.md) |
 | Counting Word Orbits of One Permutation. Deterministic approximation, exact weights and bit-flip quotients ([hexagon:2612.01819v1](https://hexagonmath.org/2612.01819v1)) | [one-permutation-word-orbits](one-permutation-word-orbits/README.md) |
@@ -34,7 +35,7 @@ python -B -m unittest discover -s tools -v
 The [audit](tools/check_repository.py) compares versioned Hexagon links in
 the index and package guides with each package's `CITATION.cff`. It checks
 local Markdown links, software citation URLs and all file hashes listed in
-the twelve package manifests. It runs offline after installation.
+the thirteen package manifests. It runs offline after installation.
 
 ## Reproduce the calculations
 
